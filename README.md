@@ -1,12 +1,8 @@
 # Big Paper Audit
 
-**We audited 1,000 papers, checking about 14 claims per paper. In 97 papers, a material or critical error weakened or overturned a main claim.**
-
-Across all grades, we found 3,348 errors in 855 papers. Of those errors, 873 were material or critical. They appeared in 446 papers, nearly half the papers we audited.
+**Of the 1,000 papers we audited, about 85% had at least one error. Nearly half had a material or critical error.**
 
 [Watch the film](media/launch.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/launch.html) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt)
-
-[Reproduce the counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
 
 ## Five examples
 
@@ -19,6 +15,8 @@ Across all grades, we found 3,348 errors in 855 papers. Of those errors, 873 wer
 | [#154 · Astronomy](docs/cases/154.md) | In one analysis of Kepler-1625b, the published table favored a model with a moon over a planet-only model by about 7,369 to 1. The archived results gave about 27 to 1. |
 
 ## Explore the audit
+
+We found 3,348 publication errors in 855 papers. Of these, 873 were material or critical, affecting 446 papers. In 97 papers, a material or critical error weakened or overturned a main claim. [Reproduce the counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
 
 [Open the findings browser offline](docs/offline.md) · [Find the original sources](docs/sources.md) · [Download the public register](data/register.json) · [Read the data dictionary](docs/data-dictionary.md)
 

@@ -71,8 +71,6 @@ def paper_data(register):
     for label, (actual, expected) in counts.items():
         if actual != expected:
             raise ValueError(f"Register: expected {expected} {label}, found {actual}")
-    if max(discrepancies.values()) > 9:
-        raise ValueError("Register exceeds the opening grid's nine marks per paper")
     cases = {f["id"]: f for f in serious if f["novelty"] == "no_prior_found"}
     for fid in CASE_IDS:
         case = cases.get(fid)

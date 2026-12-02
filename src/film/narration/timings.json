@@ -1,18 +1,18 @@
 {
   "voice_id": "en_GB-alba-medium",
-  "script_sha256": "4a672fc13909c62ada22a6f57e4432bea18d108b8d764f4332a2c8cf03e742b9",
+  "script_sha256": "98a7eb9590ddc33c1a8e378bbefd6f395348b829941c210700eb311125b46f8e",
   "sample_rate_hz": 22050,
   "channels": 1,
-  "total_seconds": 97.511655,
+  "total_seconds": 80.889025,
   "scenes": [
     {
       "file": "01.wav",
-      "text": "We audited a thousand papers. In ninety-seven, we found material or critical errors that weakened or overturned a main claim. Altogether, we found errors in eight hundred and fifty-five papers. Four hundred and forty-six had material or critical errors. We checked about fourteen claims per paper and found problems in one thousand five hundred and thirty-one of them. Those claims came from six hundred and eighty-one papers. Let me show you five examples.",
-      "sha256": "cf6bbb2495862a6e6b029282892170b539a427371857a3f4707a140226ae1c3d",
-      "frames": 631462,
-      "duration_seconds": 28.637732,
+      "text": "We audited a thousand papers. About eighty-five per cent had at least one error. Nearly half of all the papers had a material or critical error. Let me show you five examples.",
+      "sha256": "047afa16fc72a007de0d092becf8b104f61d1777e9edf11923336d511e1e8bcd",
+      "frames": 264933,
+      "duration_seconds": 12.015102,
       "start_seconds": 0.0,
-      "end_seconds": 28.637732,
+      "end_seconds": 12.015102,
       "sentence_cues": [
         {
           "text": "We audited a thousand papers.",
@@ -20,34 +20,19 @@
           "end_seconds": 2.472562
         },
         {
-          "text": "In ninety-seven, we found material or critical errors that weakened or overturned a main claim.",
-          "start_seconds": 2.652562,
-          "end_seconds": 8.125397
+          "text": "About eighty-five per cent had at least one error.",
+          "start_seconds": 2.932562,
+          "end_seconds": 5.659819
         },
         {
-          "text": "Altogether, we found errors in eight hundred and fifty-five papers.",
-          "start_seconds": 8.305397,
-          "end_seconds": 12.820499
-        },
-        {
-          "text": "Four hundred and forty-six had material or critical errors.",
-          "start_seconds": 13.000499,
-          "end_seconds": 16.722766
-        },
-        {
-          "text": "We checked about fourteen claims per paper and found problems in one thousand five hundred and thirty-one of them.",
-          "start_seconds": 16.902766,
-          "end_seconds": 22.760952
-        },
-        {
-          "text": "Those claims came from six hundred and eighty-one papers.",
-          "start_seconds": 22.940952,
-          "end_seconds": 26.415646
+          "text": "Nearly half of all the papers had a material or critical error.",
+          "start_seconds": 6.119819,
+          "end_seconds": 9.513016
         },
         {
           "text": "Let me show you five examples.",
-          "start_seconds": 26.595646,
-          "end_seconds": 28.557732
+          "start_seconds": 9.973016,
+          "end_seconds": 11.935102
         }
       ]
     },
@@ -57,8 +42,8 @@
       "sha256": "09984b1d18b95c3055bee0be8214b9af0437acc92ab9b8e003fb3d34f443a7b3",
       "frames": 298431,
       "duration_seconds": 13.534286,
-      "start_seconds": 28.637732,
-      "end_seconds": 42.172018,
+      "start_seconds": 12.015102,
+      "end_seconds": 25.549388,
       "sentence_cues": [
         {
           "text": "First, ecology.",
@@ -93,8 +78,8 @@
       "sha256": "70936d82d9d2d4aa6ac9d5ab64f89e81e3778dde3cb0c27eaa62ad44c341f89e",
       "frames": 274623,
       "duration_seconds": 12.454558,
-      "start_seconds": 42.172018,
-      "end_seconds": 54.626576,
+      "start_seconds": 25.549388,
+      "end_seconds": 38.003946,
       "sentence_cues": [
         {
           "text": "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged.",
@@ -114,8 +99,8 @@
       "sha256": "ae64f854a065b2af2bcd363227622864b8197e9ac2bd19b5dd8a855cb2184559",
       "frames": 328832,
       "duration_seconds": 14.913016,
-      "start_seconds": 54.626576,
-      "end_seconds": 69.539592,
+      "start_seconds": 38.003946,
+      "end_seconds": 52.916961,
       "sentence_cues": [
         {
           "text": "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year.",
@@ -135,8 +120,8 @@
       "sha256": "877c3b906138c04ce6bee253ab56ac6eeb0269c5a94f0f2c68c68c08541467ef",
       "frames": 250622,
       "duration_seconds": 11.366077,
-      "start_seconds": 69.539592,
-      "end_seconds": 80.905669,
+      "start_seconds": 52.916961,
+      "end_seconds": 64.283039,
       "sentence_cues": [
         {
           "text": "In materials science, a computer search counted thirty-two billion possible four-ion combinations.",
@@ -161,8 +146,8 @@
       "sha256": "e799185855ec6949dc3ea3b30688c900386a1da97d851a9f354f950ce244b8d4",
       "frames": 233333,
       "duration_seconds": 10.581995,
-      "start_seconds": 80.905669,
-      "end_seconds": 91.487664,
+      "start_seconds": 64.283039,
+      "end_seconds": 74.865034,
       "sentence_cues": [
         {
           "text": "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one.",
@@ -182,8 +167,8 @@
       "sha256": "692b1ac3aa67c1b22b83741266b631ee2a60cb03ae11092f6316ae56abdfaa4f",
       "frames": 132829,
       "duration_seconds": 6.023991,
-      "start_seconds": 91.487664,
-      "end_seconds": 97.511655,
+      "start_seconds": 74.865034,
+      "end_seconds": 80.889025,
       "sentence_cues": [
         {
           "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
