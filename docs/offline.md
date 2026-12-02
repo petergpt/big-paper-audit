@@ -6,6 +6,8 @@
 
 The index embeds all four collections and works as a single file. External publications and data archives need an internet connection. Open `paper/index.html` for the illustrated paper, `paper/big-paper-audit.pdf` for print, or `guide/index.html` for the interactive field guide. The media folder contains the film, standalone player, case figures, captions and transcript.
 
+Open [the illustrated README](../readme/index.html) in a browser after extraction. The file includes the complete film, English captions, transcript, typeface and charts. The film plays when you press **Play**.
+
 ## Reproduce the public results
 
 From the extracted repository root, use Python 3.11 or later with its standard SQLite module. No packages or downloads are required.
@@ -39,3 +41,12 @@ The result is 14,408 checked claims across 1,000 papers, with 1,531 discrepancy 
 ## Rebuild the README charts
 
 From the repository root, run `python3 -B src/figures/build.py`. It reads `data/register.json` and writes desktop and mobile SVGs for individual publication years and decades, research field, claim coverage, finding type and severity by citation band to `media/figures/`.
+
+## Rebuild the illustrated README
+
+After updating the film, captions or charts, run these commands from the repository root. The preview exporter uses FFmpeg. The page builder uses Python with `beautifulsoup4` and `markdown-it-py`.
+
+```sh
+python3 -B src/film/export_readme_preview.py
+python3 -B src/illustrated_readme/build.py --root . --output readme/index.html
+```

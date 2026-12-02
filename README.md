@@ -1,13 +1,17 @@
 # Big Paper Audit
 
-**We audited 1,000 papers with GPT-6.2 Astra and Sol for an estimated $7,000.** 855 had errors. Of those, 446 had a material or critical error. In 97, an error undermined a main conclusion.
+**We audited 1,000 papers with GPT-6.2 Astra and Sol for an estimated $7,000.** 855 had errors. Of those, 446 had a material or critical error. In 97, an error undermined a main conclusion. In 46 of those 97 papers, at least one central claim was overturned.
 
-[Read Big Paper Audit (PDF)](paper/big-paper-audit.pdf) · [Download the illustrated paper (HTML)](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/paper/index.html) · [Watch the film](media/launch.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/launch.html) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt) · [Explore the charts](#the-audit-in-charts)
+[Read Big Paper Audit (PDF)](paper/big-paper-audit.pdf) · [Download the illustrated paper (HTML)](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/paper/index.html) · [Watch the film](media/launch.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/launch.html) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt) · [Download the illustrated README](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/readme/index.html) · [Explore the charts](#the-audit-in-charts)
 
-<picture>
-  <source media="(max-width: 600px)" srcset="media/figures/audit-overview-mobile.svg">
-  <img src="media/figures/audit-overview.svg" alt="Of 1,000 audited papers, 855 had an error of any severity, 446 had a material or critical error, and 97 had an error that undermined a main conclusion.">
-</picture>
+<!-- film-preview:start -->
+<a href="media/launch.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/readme/film-poster.png">
+    <img src="media/readme/film-preview.gif" alt="Animated excerpt from Big Paper Audit. Select to watch the full film with sound.">
+  </picture>
+</a>
+<!-- film-preview:end -->
 
 ## Run your own audit
 
@@ -18,6 +22,11 @@ Give your agent the illustrated paper and a DOI or file, then ask them to follow
 [Audit a paper or model claim](docs/run-an-audit.md) · [Find papers in a field](docs/find-papers.md) · [Compare two auditing agents](docs/compare-auditing-agents.md)
 
 ## The audit in charts
+
+<picture>
+  <source media="(max-width: 600px)" srcset="media/figures/audit-overview-mobile.svg">
+  <img src="media/figures/audit-overview.svg" alt="Of 1,000 audited papers, 855 had an error of any severity, 446 had a material or critical error, and 97 had an error that undermined a main conclusion.">
+</picture>
 
 The charts use the same public register as the explorer. Start with the papers by decade and field, then follow their claims and findings. [Open the interactive field guide offline](docs/offline.md)
 
