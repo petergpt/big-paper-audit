@@ -12,300 +12,141 @@
         "text": "with GPT-6.2 Astra and Sol."
       },
       {
-        "start": 4.605,
-        "end": 6.972,
-        "text": "855 had errors."
+        "start": 4.589,
+        "end": 8.064,
+        "text": "855 had at least a minor error."
       },
       {
-        "start": 7.257,
-        "end": 10.287,
-        "text": "446 had serious errors."
-      },
-      {
-        "start": 10.59,
-        "end": 13.799,
+        "start": 8.368,
+        "end": 11.576,
         "text": "In 97, an error undermined a main conclusion."
-      },
-      {
-        "start": 14.072,
-        "end": 16.05,
-        "text": "Here are 5 audit findings."
-      }
-    ],
-    [
-      {
-        "start": 0.115,
-        "end": 2.506,
-        "text": "Railways and telephones reached some countries"
-      },
-      {
-        "start": 2.506,
-        "end": 4.017,
-        "text": "decades before others."
-      },
-      {
-        "start": 4.22,
-        "end": 5.799,
-        "text": "How much could those delays explain"
-      },
-      {
-        "start": 5.799,
-        "end": 7.842,
-        "text": "about differences in income per person?"
-      },
-      {
-        "start": 8.078,
-        "end": 9.572,
-        "text": "Each dot is a country."
-      },
-      {
-        "start": 9.834,
-        "end": 13.061,
-        "text": "Across the graph is its income gap with the United States."
-      },
-      {
-        "start": 13.281,
-        "end": 15.696,
-        "text": "Up the graph is the gap the economists predicted"
-      },
-      {
-        "start": 15.696,
-        "end": 16.873,
-        "text": "from adoption delays."
-      },
-      {
-        "start": 17.093,
-        "end": 19.021,
-        "text": "The paper said those delays explained"
-      },
-      {
-        "start": 19.021,
-        "end": 20.669,
-        "text": "at least 25% of the gap."
-      },
-      {
-        "start": 20.88,
-        "end": 24.493,
-        "text": "The slope of their own line gives 15.5%."
-      },
-      {
-        "start": 24.719,
-        "end": 26.263,
-        "text": "Their spreadsheet agrees."
-      }
-    ],
-    [
-      {
-        "start": 0.103,
-        "end": 1.972,
-        "text": "Two statisticians chose a cutoff"
-      },
-      {
-        "start": 1.972,
-        "end": 4.701,
-        "text": "with exactly 5% of the probability below it."
-      },
-      {
-        "start": 4.915,
-        "end": 8.061,
-        "text": "Could a computer estimate that share\nfrom random samples?"
-      },
-      {
-        "start": 8.297,
-        "end": 11.281,
-        "text": "The paper reported that one method gave 15%,"
-      },
-      {
-        "start": 11.281,
-        "end": 12.702,
-        "text": "3 times too high."
-      },
-      {
-        "start": 12.94,
-        "end": 14.867,
-        "text": "We followed the formula in the paper"
-      },
-      {
-        "start": 14.867,
-        "end": 16.872,
-        "text": "and got 4.99%."
-      },
-      {
-        "start": 17.092,
-        "end": 18.857,
-        "text": "With the same number of draws,"
-      },
-      {
-        "start": 18.857,
-        "end": 21.437,
-        "text": "that method was the most accurate in this test."
-      }
-    ],
-    [
-      {
-        "start": 0.113,
-        "end": 2.987,
-        "text": "In a game, 4 people put money into a shared pot."
-      },
-      {
-        "start": 3.225,
-        "end": 4.966,
-        "text": "They could pay to punish each other."
-      },
-      {
-        "start": 5.181,
-        "end": 7.735,
-        "text": "The paper said 74% of punishments"
-      },
-      {
-        "start": 7.735,
-        "end": 9.535,
-        "text": "went from someone above the group average"
-      },
-      {
-        "start": 9.535,
-        "end": 10.817,
-        "text": "to someone below it."
-      },
-      {
-        "start": 11.044,
-        "end": 13.668,
-        "text": "In the records, 74% went"
-      },
-      {
-        "start": 13.668,
-        "end": 16.052,
-        "text": "from someone who gave more to someone who gave less."
-      },
-      {
-        "start": 16.279,
-        "end": 17.9,
-        "text": "Both could be below average."
-      },
-      {
-        "start": 18.126,
-        "end": 20.932,
-        "text": "Only 58% crossed the group average."
       }
     ],
     [
       {
         "start": 0.091,
-        "end": 2.835,
-        "text": "Chemists drew up a list of possible new materials."
+        "end": 2.003,
+        "text": "Each dot is one paper."
       },
       {
-        "start": 3.049,
-        "end": 5.743,
-        "text": "They reported that over 10 billion combinations"
-      },
-      {
-        "start": 5.743,
-        "end": 7.581,
-        "text": "of 4 ions passed their tests."
-      },
-      {
-        "start": 7.796,
-        "end": 10.172,
-        "text": "Their code searched different lists of elements."
-      },
-      {
-        "start": 10.387,
-        "end": 13.22,
-        "text": "The same 4 ions, in the same proportions,"
-      },
-      {
-        "start": 13.22,
-        "end": 14.729,
-        "text": "could turn up on several lists."
-      },
-      {
-        "start": 14.932,
-        "end": 16.766,
-        "text": "Counting each combination once"
-      },
-      {
-        "start": 16.766,
-        "end": 19.168,
-        "text": "leaves 5.7 billion candidates."
-      }
-    ],
-    [
-      {
-        "start": 0.103,
-        "end": 2.867,
-        "text": "A distant star dimmed as a planet passed in front of it."
-      },
-      {
-        "start": 3.093,
-        "end": 5.027,
-        "text": "Could a moon help explain the dip in light?"
-      },
-      {
-        "start": 5.258,
-        "end": 8.068,
-        "text": "In one test, astronomers compared a planet and moon"
-      },
-      {
-        "start": 8.068,
-        "end": 10.549,
-        "text": "with a planet alone whose crossing times could vary."
-      },
-      {
-        "start": 10.767,
-        "end": 12.787,
-        "text": "The paper said the data favoured the moon model"
-      },
-      {
-        "start": 12.787,
-        "end": 14.468,
-        "text": "by over 7,000 to 1."
-      },
-      {
-        "start": 14.694,
-        "end": 17.376,
-        "text": "That number matches an earlier calculation."
-      },
-      {
-        "start": 17.614,
-        "end": 21.086,
-        "text": "The final comparison still favours a moon, at 27 to 1."
-      }
-    ],
-    [
-      {
-        "start": 0.091,
-        "end": 3.084,
-        "text": "Each dot is one of the 1,000 papers we audited."
-      },
-      {
-        "start": 3.368,
-        "end": 6.484,
+        "start": 2.247,
+        "end": 5.364,
         "text": "Its colour shows the most serious error we found."
       },
       {
-        "start": 6.778,
-        "end": 10.366,
-        "text": "Now the same papers move into groups\nby citation count."
+        "start": 5.985,
+        "end": 9.538,
+        "text": "Watch the same papers move into groups by citation count."
       },
       {
-        "start": 10.644,
-        "end": 14.916,
-        "text": "Of the 180 papers cited at least 10,000 times,"
+        "start": 9.764,
+        "end": 13.442,
+        "text": "Even among the most cited papers, we found serious errors."
       },
       {
-        "start": 14.916,
-        "end": 17.64,
-        "text": "78 had a material or critical error."
+        "start": 13.656,
+        "end": 16.002,
+        "text": "Here are two examples from the audit."
+      }
+    ],
+    [
+      {
+        "start": 0.091,
+        "end": 3.328,
+        "text": "Why are average incomes higher in some countries than in others?"
       },
       {
-        "start": 17.985,
-        "end": 20.864,
-        "text": "Explore the papers and the evidence\nbehind each finding"
+        "start": 3.566,
+        "end": 6.933,
+        "text": "Two economists looked at when countries began using technologies"
       },
       {
-        "start": 20.864,
-        "end": 22.709,
+        "start": 6.933,
+        "end": 8.633,
+        "text": "like railways and telephones."
+      },
+      {
+        "start": 8.859,
+        "end": 10.577,
+        "text": "They said later adoption explained"
+      },
+      {
+        "start": 10.577,
+        "end": 13.143,
+        "text": "at least a quarter of the income gap between countries."
+      },
+      {
+        "start": 13.349,
+        "end": 14.743,
+        "text": "Yet their own spreadsheet gives"
+      },
+      {
+        "start": 14.743,
+        "end": 17.332,
+        "text": "15.5% of that gap."
+      },
+      {
+        "start": 17.558,
+        "end": 20.704,
+        "text": "We repeated the calculation and got the same answer."
+      },
+      {
+        "start": 20.919,
+        "end": 23.973,
+        "text": "Their model still links later adoption to lower incomes."
+      },
+      {
+        "start": 24.629,
+        "end": 27.682,
+        "text": "The paper overstated how much of the gap that explains."
+      }
+    ],
+    [
+      {
+        "start": 0.103,
+        "end": 3.331,
+        "text": "Chemists used a computer to look for possible new materials."
+      },
+      {
+        "start": 3.545,
+        "end": 6.355,
+        "text": "They reported that more than 10 billion combinations"
+      },
+      {
+        "start": 6.355,
+        "end": 8.306,
+        "text": "of four ions passed their tests."
+      },
+      {
+        "start": 8.509,
+        "end": 10.691,
+        "text": "But their code could count the same four ions"
+      },
+      {
+        "start": 10.691,
+        "end": 13.234,
+        "text": "in the same proportions again on a different list."
+      },
+      {
+        "start": 13.449,
+        "end": 16.34,
+        "text": "We kept their tests and counted each combination once."
+      },
+      {
+        "start": 16.555,
+        "end": 19.701,
+        "text": "That left 5.7 billion distinct candidates."
+      }
+    ],
+    [
+      {
+        "start": 0.068,
+        "end": 2.901,
+        "text": "You can explore the papers and check our calculations"
+      },
+      {
+        "start": 2.901,
+        "end": 4.814,
         "text": "in Big Paper Audit on GitHub."
       }
     ]

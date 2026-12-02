@@ -6,177 +6,86 @@ We audited 1,000 papers
 00:00:01.839 --> 00:00:04.462
 with GPT-6.2 Astra and Sol.
 
-00:00:04.785 --> 00:00:07.152
-855 had errors.
+00:00:04.769 --> 00:00:08.244
+855 had at least a minor error.
 
-00:00:07.437 --> 00:00:10.467
-446 had serious errors.
-
-00:00:10.770 --> 00:00:13.979
+00:00:08.548 --> 00:00:11.756
 In 97, an error undermined a main conclusion.
 
-00:00:14.252 --> 00:00:16.230
-Here are 5 audit findings.
+00:00:13.188 --> 00:00:15.100
+Each dot is one paper.
 
-00:00:18.140 --> 00:00:20.531
-Railways and telephones reached some countries
-
-00:00:20.531 --> 00:00:22.042
-decades before others.
-
-00:00:22.245 --> 00:00:23.824
-How much could those delays explain
-
-00:00:23.824 --> 00:00:25.867
-about differences in income per person?
-
-00:00:26.103 --> 00:00:27.597
-Each dot is a country.
-
-00:00:27.859 --> 00:00:31.086
-Across the graph is its income gap with the United States.
-
-00:00:31.306 --> 00:00:33.721
-Up the graph is the gap the economists predicted
-
-00:00:33.721 --> 00:00:34.898
-from adoption delays.
-
-00:00:35.118 --> 00:00:37.046
-The paper said those delays explained
-
-00:00:37.046 --> 00:00:38.694
-at least 25% of the gap.
-
-00:00:38.905 --> 00:00:42.518
-The slope of their own line gives 15.5%.
-
-00:00:42.744 --> 00:00:44.288
-Their spreadsheet agrees.
-
-00:00:46.211 --> 00:00:48.080
-Two statisticians chose a cutoff
-
-00:00:48.080 --> 00:00:50.809
-with exactly 5% of the probability below it.
-
-00:00:51.023 --> 00:00:54.169
-Could a computer estimate that share
-from random samples?
-
-00:00:54.405 --> 00:00:57.389
-The paper reported that one method gave 15%,
-
-00:00:57.389 --> 00:00:58.810
-3 times too high.
-
-00:00:59.048 --> 00:01:00.975
-We followed the formula in the paper
-
-00:01:00.975 --> 00:01:02.980
-and got 4.99%.
-
-00:01:03.200 --> 00:01:04.965
-With the same number of draws,
-
-00:01:04.965 --> 00:01:07.545
-that method was the most accurate in this test.
-
-00:01:09.471 --> 00:01:12.345
-In a game, 4 people put money into a shared pot.
-
-00:01:12.583 --> 00:01:14.324
-They could pay to punish each other.
-
-00:01:14.539 --> 00:01:17.093
-The paper said 74% of punishments
-
-00:01:17.093 --> 00:01:18.893
-went from someone above the group average
-
-00:01:18.893 --> 00:01:20.175
-to someone below it.
-
-00:01:20.402 --> 00:01:23.026
-In the records, 74% went
-
-00:01:23.026 --> 00:01:25.410
-from someone who gave more to someone who gave less.
-
-00:01:25.637 --> 00:01:27.258
-Both could be below average.
-
-00:01:27.484 --> 00:01:30.290
-Only 58% crossed the group average.
-
-00:01:32.199 --> 00:01:34.943
-Chemists drew up a list of possible new materials.
-
-00:01:35.157 --> 00:01:37.851
-They reported that over 10 billion combinations
-
-00:01:37.851 --> 00:01:39.689
-of 4 ions passed their tests.
-
-00:01:39.904 --> 00:01:42.280
-Their code searched different lists of elements.
-
-00:01:42.495 --> 00:01:45.328
-The same 4 ions, in the same proportions,
-
-00:01:45.328 --> 00:01:46.837
-could turn up on several lists.
-
-00:01:47.040 --> 00:01:48.874
-Counting each combination once
-
-00:01:48.874 --> 00:01:51.276
-leaves 5.7 billion candidates.
-
-00:01:53.170 --> 00:01:55.934
-A distant star dimmed as a planet passed in front of it.
-
-00:01:56.160 --> 00:01:58.094
-Could a moon help explain the dip in light?
-
-00:01:58.325 --> 00:02:01.135
-In one test, astronomers compared a planet and moon
-
-00:02:01.135 --> 00:02:03.616
-with a planet alone whose crossing times could vary.
-
-00:02:03.834 --> 00:02:05.854
-The paper said the data favoured the moon model
-
-00:02:05.854 --> 00:02:07.535
-by over 7,000 to 1.
-
-00:02:07.761 --> 00:02:10.443
-That number matches an earlier calculation.
-
-00:02:10.681 --> 00:02:14.153
-The final comparison still favours a moon, at 27 to 1.
-
-00:02:15.563 --> 00:02:18.556
-Each dot is one of the 1,000 papers we audited.
-
-00:02:18.840 --> 00:02:21.956
+00:00:15.344 --> 00:00:18.461
 Its colour shows the most serious error we found.
 
-00:02:22.250 --> 00:02:25.838
-Now the same papers move into groups
-by citation count.
+00:00:19.082 --> 00:00:22.635
+Watch the same papers move
+into groups by citation count.
 
-00:02:26.116 --> 00:02:30.388
-Of the 180 papers cited at least 10,000 times,
+00:00:22.861 --> 00:00:26.539
+Even among the most cited
+papers, we found serious errors.
 
-00:02:30.388 --> 00:02:33.112
-78 had a material or critical error.
+00:00:26.753 --> 00:00:29.099
+Here are two examples from the audit.
 
-00:02:33.457 --> 00:02:36.336
-Explore the papers and the evidence
-behind each finding
+00:00:30.991 --> 00:00:34.228
+Why are average incomes higher
+in some countries than in others?
 
-00:02:36.336 --> 00:02:38.181
+00:00:34.466 --> 00:00:37.833
+Two economists looked at when
+countries began using technologies
+
+00:00:37.833 --> 00:00:39.533
+like railways and telephones.
+
+00:00:39.759 --> 00:00:41.477
+They said later adoption explained
+
+00:00:41.477 --> 00:00:44.043
+at least a quarter of the income gap between countries.
+
+00:00:44.249 --> 00:00:45.643
+Yet their own spreadsheet gives
+
+00:00:45.643 --> 00:00:48.232
+15.5% of that gap.
+
+00:00:48.458 --> 00:00:51.604
+We repeated the calculation and got the same answer.
+
+00:00:51.819 --> 00:00:54.873
+Their model still links later adoption to lower incomes.
+
+00:00:55.529 --> 00:00:58.582
+The paper overstated how much of the gap that explains.
+
+00:01:00.503 --> 00:01:03.731
+Chemists used a computer to look
+for possible new materials.
+
+00:01:03.945 --> 00:01:06.755
+They reported that more than 10 billion combinations
+
+00:01:06.755 --> 00:01:08.706
+of four ions passed their tests.
+
+00:01:08.909 --> 00:01:11.091
+But their code could count the same four ions
+
+00:01:11.091 --> 00:01:13.634
+in the same proportions again on a different list.
+
+00:01:13.849 --> 00:01:16.740
+We kept their tests and counted each combination once.
+
+00:01:16.955 --> 00:01:20.101
+That left 5.7 billion distinct candidates.
+
+00:01:21.498 --> 00:01:24.331
+You can explore the papers and check our calculations
+
+00:01:24.331 --> 00:01:26.244
 in Big Paper Audit on GitHub.
 

@@ -73,7 +73,7 @@ def main():
         for key, n in sorted(sample.items()))
     sample_n = counts["papers"]
     headlines = [
-        ("had a publication error", "papersWithPublicationFindings", "cobalt"),
+        ("had at least a minor error in the publication", "papersWithPublicationFindings", "cobalt"),
         ("had a serious publication error", "papersWithMaterialOrCriticalPublicationFindings", "coral"),
         ("had an error that undermined a main conclusion",
          "papersWithCentralClaimWeakenedOrOverturned", "red"),
@@ -142,7 +142,7 @@ def main():
     if not case_ids:
         raise ValueError("The paper needs at least one selected case")
     rows = (
-        ("papersWithPublicationFindings", "had errors.", "cobalt"),
+        ("papersWithPublicationFindings", "had at least a minor error.", "cobalt"),
         ("papersWithMaterialOrCriticalPublicationFindings", "had serious errors (material or critical).", "coral"),
         ("papersWithCentralClaimWeakenedOrOverturned", "had an error that undermined a main conclusion.", "red"),
     )

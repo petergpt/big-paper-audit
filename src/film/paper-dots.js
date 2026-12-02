@@ -1,6 +1,6 @@
 // Equal-area marks on a shared grid, with one pair of positions per register ID.
 const paperDotBands = ["Under 1,000", "1,000–9,999", "10,000+", "No verified OpenAlex count"];
-const paperDotGrades = ["No error found", "Local", "Material", "Critical"];
+const paperDotGrades = ["No error found", "Local error", "Material error", "Critical error"];
 const paperDotGrid = {left: 372, top: 162, groupHeight: 104, rows: 8, pitch: 10.75};
 
 function makePaperDotLayout(papers) {
@@ -33,94 +33,73 @@ function makePaperDotLayout(papers) {
   return {dots, severityCounts, citationCounts, focusCount: dots.filter(d => d.focus).length, radius: 4.1};
 }
 
-function makePaperDotEnding(data) {
+function makePaperDotScene(data) {
   const layout = makePaperDotLayout(data.papers);
   const {cobalt, red, coral} = M.c;
   const inks = ["#7886b4", cobalt, coral, red];
-  const captions = data.scenes[6].captions;
-  function onset(words) {
-    const caption = captions.find(c => c.text.replace(/\s+/g, " ").startsWith(words));
-    if (!caption) throw new Error("Missing closing narration cue: " + words);
-    return caption.start;
-  }
-  const colourAt = onset("Its colour"), moveAt = onset("Now the same papers");
-  const groupAt = onset("Of the 180 papers"), subsetAt = onset("78 had");
-  const exploreAt = onset("Explore the papers");
+  const scene = data.scenes[1];
+  const moveAt = filmCue(scene, "Watch the same papers", "Now the same papers");
+  const focusAt = filmCue(scene, "Even among", "Of the 180 papers");
   const {top, groupHeight, rows, pitch, left} = paperDotGrid;
   const centre = i => top + i * groupHeight + (rows - 1) * pitch / 2;
   const maxSourceSpan = Math.ceil(Math.max(...layout.severityCounts) / rows) * pitch;
   const highEnd = left + (Math.ceil(layout.citationCounts[2] / rows) - 1) * pitch;
-  const number = n => n.toLocaleString("en-US");
+  // Finish the regrouping by the next spoken idea, even with a faster voice.
+  const focusFade = Math.min(.65, (focusAt - moveAt) / 5);
+  const travelTime = Math.min(3.1, focusAt - moveAt - focusFade);
+  const bandLabels = ["Under 1,000", "1,000–9,999", "10,000 or more", "No verified count"];
 
   function labels(ctx, byCitation, opacity) {
     if (opacity <= 0) return;
     ctx.save();
     ctx.globalAlpha *= opacity;
-    M.text(ctx, byCitation ? "Papers by citation count" : "Papers by worst publication error",
-      64, 73, 48, {weight: 750});
-    const counts = byCitation ? layout.citationCounts : layout.severityCounts;
-    counts.forEach((count, i) => {
-      const y = centre(i);
-      M.text(ctx, number(count), 64, y + 15, 44, {weight: 750});
-      if (byCitation && i === 3) {
-        M.text(ctx, "No verified", 164, y - 3, 24);
-        M.text(ctx, "OpenAlex count", 164, y + 24, 24);
-      } else {
-        M.text(ctx, (byCitation ? paperDotBands : paperDotGrades)[i], 164, y + 9, 25);
-      }
+    M.text(ctx, byCitation ? "Papers by citation count" : "Each paper’s most serious error",
+      64, 72, 50, {weight: 750});
+    const names = byCitation ? bandLabels : paperDotGrades;
+    names.forEach((label, i) => {
+      M.text(ctx, label, 64, centre(i) + 10, 31, {weight: 580});
     });
-    ctx.restore();
-  }
-
-  function legend(ctx, opacity) {
-    if (opacity <= 0) return;
-    ctx.save();
-    ctx.globalAlpha *= opacity;
-    const entries = ["No error found", "Local · 1–4", "Material · 5–7", "Critical · 8–10"];
-    [64, 309, 516, 754].forEach((x, i) => {
-      ctx.fillStyle = inks[i];
-      ctx.fillRect(x, 98, 16, 16);
-      M.text(ctx, entries[i], x + 25, 114, 23, {weight: 540});
-    });
-    ctx.restore();
-  }
-
-  return function ending(ctx, t) {
-    if (t >= exploreAt) {
-      M.text(ctx, "Explore the papers", 64, 279, 82, {weight: 780});
-      M.text(ctx, "github.com/petergpt/big-paper-audit", 68, 359, 46, {color: red, weight: 650});
-      return;
+    if (byCitation) {
+      // Carry the same four colours over after the row labels change.
+      [433, 657, 817, 1014].forEach((x, i) => {
+        ctx.fillStyle = inks[i];
+        ctx.beginPath();
+        ctx.arc(x, 109, 6, 0, 2 * Math.PI);
+        ctx.fill();
+        M.text(ctx, paperDotGrades[i], x + 15, 117, 24);
+      });
     }
-    labels(ctx, false, 1 - M.ease(t, moveAt, moveAt + .32));
-    labels(ctx, true, M.ease(t, moveAt + .32, moveAt + .74));
-    M.text(ctx, "1 dot = 1 paper", 1216, 72, 26, {align: "right", weight: 550});
-    legend(ctx, M.ease(t, colourAt, colourAt + .38));
+    ctx.restore();
+  }
+
+  return function drawDotScene(ctx, t) {
+    labels(ctx, false, 1 - M.ease(t, moveAt, moveAt + .35));
+    labels(ctx, true, M.ease(t, moveAt + .35, moveAt + .78));
+    M.text(ctx, "One dot per paper", 64, 117, 26, {weight: 550});
     M.line(ctx, 64, 134, 1216, 134, cobalt, 2);
-    const group = M.ease(t, groupAt, groupAt + .45);
-    const subset = M.ease(t, subsetAt, subsetAt + .38);
+    const focus = M.ease(t, focusAt - focusFade, focusAt);
     ctx.save();
     for (const dot of layout.dots) {
       const {source, target} = dot;
-      const delay = .34 * (source.x - left) / maxSourceSpan;
-      const progress = M.ease(t, moveAt + delay, moveAt + delay + 2.25);
-      const bend = (dot.band - dot.severity) * 5;
+      const delay = .12 * travelTime * (source.x - left) / maxSourceSpan;
+      const progress = M.ease(t, moveAt + delay, moveAt + delay + .88 * travelTime);
       const x = M.lerp(source.x, target.x, progress);
-      const y = M.lerp(source.y, target.y, progress) - 4 * progress * (1 - progress) * bend;
-      ctx.globalAlpha = dot.band !== 2 ? 1 - .73 * group : dot.focus ? 1 : 1 - .73 * subset;
+      const y = M.lerp(source.y, target.y, progress);
+      ctx.globalAlpha = dot.focus ? 1 : 1 - (dot.band === 2 ? .56 : .75) * focus;
       ctx.fillStyle = inks[dot.severity];
       ctx.beginPath();
       ctx.arc(x, y, layout.radius, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
-    if (subset > 0) {
+    if (focus > 0) {
       ctx.save();
-      ctx.globalAlpha *= subset;
+      ctx.globalAlpha *= focus;
       const y = centre(2);
-      M.line(ctx, highEnd + 13, y, highEnd + 57, y, red, 2);
-      M.text(ctx, number(layout.focusCount) + " of " + number(layout.citationCounts[2]),
-        highEnd + 71, y + 2, 39, {color: red, weight: 740});
-      M.text(ctx, "Material or critical error", highEnd + 72, y + 34, 24);
+      M.line(ctx, highEnd + 13, y, highEnd + 50, y, red, 2);
+      M.text(ctx, layout.focusCount + " of " + layout.citationCounts[2] + " papers",
+        highEnd + 65, y - 1, 40, {color: red, weight: 740});
+      M.text(ctx, "had a material or critical error", highEnd + 66, y + 32, 25);
       ctx.restore();
     }
   };

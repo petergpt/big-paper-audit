@@ -20,6 +20,7 @@ a {color: #253fa2; font-size: .95rem; text-underline-offset: .17em}
 .controls {padding: 0 5% 1rem}
 .sr-only {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
 :focus-visible {outline: 3px solid #b53a30; outline-offset: 3px}
+.credit-text {white-space: pre-wrap; overflow-wrap: anywhere; max-width: 72ch}
 summary {width: fit-content; padding: .4rem 0; cursor: pointer}
 summary, a {font-weight: 640}
 #chapters {max-width: 72ch; padding: 0}
@@ -36,7 +37,7 @@ button {font: inherit; color: inherit; text-decoration: underline; text-underlin
 <body>
 <main>
 <h1 class="sr-only">Big Paper Audit</h1>
-<canvas id="film" width="1280" height="720" role="img" aria-label="Big Paper Audit. An animated chart of the audit results and five examples."></canvas>
+<canvas id="film" width="1280" height="720" role="img" aria-label="Big Paper Audit. Audit results for 1,000 papers, followed by examples from economics and materials science."></canvas>
 <div class="controls">
 <nav aria-label="Film controls">
 <audio id="narration" controls preload="auto" src="__AUDIO_URL__" aria-label="Play or seek through the narrated film"></audio>
@@ -46,6 +47,12 @@ button {font: inherit; color: inherit; text-decoration: underline; text-underlin
 <summary>Transcript and chapters</summary>
 <ol id="chapters"></ol>
 </details>
+<details>
+<summary>Narration credit</summary>
+<p id="voice"></p>
+<p id="voice-credit" class="credit-text"></p>
+</details>
+<p id="voice-disclosure"></p>
 <p role="status" id="error" hidden></p>
 <noscript><p>The animation and chapter list require JavaScript. Use the audio controls above to hear the complete film offline.</p></noscript>
 </div>
@@ -80,26 +87,28 @@ function buildChapters() {
     jump.setAttribute("aria-label", "Seek to " + scene.name + " at " + stamp);
     jump.addEventListener("click", () => { audio.currentTime = start; });
     chapter.append(heading);
-    const item = caseTitles[i - 1];
+    const item = scene.findingId && caseTitles[i - 2];
     if (item) {
       const paper = filmData.papers.find(p => p.id === item.id);
-      appendText(chapter, "p", item.title);
+      const title = appendText(chapter, "p", "");
+      appendText(title, "a", item.title).href = "https://doi.org/" + item.id;
       const count = paper.citations.toLocaleString("en-US");
       const date = dates.format(new Date(paper.citationDate));
-      appendText(chapter, "p", item.author + " · " + item.journal + " · " + count +
-        " citations in " + paper.citationSource + " on " + date).className = "byline";
+      const byline = appendText(chapter, "p", item.author + " · " + item.journal + " · ");
+      byline.className = "byline";
+      appendText(byline, "a", count + " citations in " + paper.citationSource + " on " + date)
+        .href = paper.citationUrl;
     }
-    if (i === filmData.scenes.length - 1) {
+    if (i === 1) {
       const views = document.createElement("div");
       views.className = "chart-views";
-      const stops = [["Its colour", "View by error severity"], ["Of the 180 papers", "View by citation count"]];
+      const stops = [["Its colour", "View by error severity"], ["Even among", "View by citation count"]];
       for (const [phrase, label] of stops) {
-        const cue = scene.captions.find(c => c.text.startsWith(phrase));
-        if (cue) {
-          const view = appendText(views, "button", label);
-          view.type = "button";
-          view.addEventListener("click", () => { audio.currentTime = start + scene.lead + cue.start; });
-        }
+        const onset = filmCue(scene, phrase);
+        const view = appendText(views, "button", label);
+        view.type = "button";
+        const frame = scene.startFrame + Math.ceil((scene.lead + onset) * filmData.fps);
+        view.addEventListener("click", () => { audio.currentTime = frame / filmData.fps; });
       }
       chapter.append(views);
     }
@@ -128,7 +137,8 @@ window.renderFrame = function(frame) {
 };
 let lastFrame = -1;
 function syncFrame() {
-  const frame = Math.min(filmData.frames - 1, Math.floor(audio.currentTime * filmData.fps));
+  // Media elements quantize seeks to microseconds. Recover the intended frame at a cut.
+  const frame = Math.min(filmData.frames - 1, Math.floor((audio.currentTime + 0.000001) * filmData.fps));
   if (frame !== lastFrame) {
     window.renderFrame(frame);
     lastFrame = frame;
@@ -144,6 +154,10 @@ window.filmReady = Promise.all([
 ]).then(() => {
   syncFrame();
   buildChapters();
+  const {voice_id, credit, disclosure} = filmData.narration;
+  document.getElementById("voice").textContent = "Voice: " + voice_id;
+  document.getElementById("voice-credit").textContent = credit;
+  document.getElementById("voice-disclosure").textContent = disclosure;
   for (const name of ["seeked", "seeking", "pause", "loadedmetadata", "ended"]) {
     audio.addEventListener(name, syncFrame);
   }
@@ -346,14 +360,6 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-
-# Narration credit
-
-Synthetic narration with Piper’s Scottish female voice `en_GB-alba-medium`, based on the *Alba speech corpus* by Cassia Valentini-Botinhao and Junichi Yamagishi (University of Edinburgh, 2019). The corpus is licensed under Creative Commons Attribution 4.0 International. [Corpus](https://doi.org/10.7488/ds/2506) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-
-The selected Piper weights were fine-tuned from the medium US English Lessac base. Model revision `b4e358ffcb232591bf73a540e70f7de528e4174a`, ONNX SHA-256 `401369c4a81d09fdd86c32c5c864440811dbdcc66466cde2d64f7133a66ad03b`. [Pinned model card](https://huggingface.co/rhasspy/piper-voices/blob/b4e358ffcb232591bf73a540e70f7de528e4174a/en/en_GB/alba/medium/MODEL_CARD)
-
-The source package includes the seven narration recordings, their script and caption timings.
 </pre></template>
 </body>
 </html>

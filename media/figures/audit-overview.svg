@@ -6,7 +6,7 @@
 <text x="34" y="66" font-size="47" font-weight="700">We audited 1,000 papers.</text>
 <pattern id="ink0" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#253fa2"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#fff1dd" stroke-width="2" stroke-linecap="round"/></pattern>
 <text x="35" y="128" font-size="34" font-weight="700">855</text>
-<text x="116" y="128" font-size="26">Any error</text>
+<text x="116" y="128" font-size="26">At least a minor error</text>
 <rect x="36" y="143" width="707.94" height="25" fill="url(#ink0)"/>
 <pattern id="ink1" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f07962"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#b53a30" stroke-width="2" stroke-linecap="round"/></pattern>
 <text x="35" y="229" font-size="34" font-weight="700">446</text>

@@ -1,4 +1,4 @@
-"""Export the README charts and five paper figures from the published audit and film."""
+"""Export the README overview charts and the two case figures from the published film."""
 
 import argparse
 from html import escape
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 # Both layouts plot the same nested paper counts on a common scale.
 ROWS = (
-    ("any", "#253fa2", "#fff1dd", "Any error", ("Any error",)),
+    ("any", "#253fa2", "#fff1dd", "At least a minor error", ("At least a minor error",)),
     ("serious", "#f07962", "#b53a30", "Material or critical error", ("Material or critical error",)),
     ("main", "#b53a30", "#fff1dd", "Error undermined a main conclusion",
      ("Error undermined", "a main conclusion")),
@@ -86,10 +86,15 @@ def export(ffmpeg):
     player = (media / "launch.html").read_text(encoding="utf-8")
     marker = "const filmData = "
     timeline, _ = json.JSONDecoder().raw_decode(player, player.index(marker) + len(marker))
-    for fid, scene in zip(CASE_IDS, timeline["scenes"][1:-1], strict=True):
+    case_scenes = [scene for scene in timeline["scenes"] if scene.get("findingId") is not None]
+    if sorted(scene["findingId"] for scene in case_scenes) != sorted(CASE_IDS):
+        raise ValueError(f"Expected one film scene for each finding in {CASE_IDS}")
+    for scene in case_scenes:
+        fid = scene["findingId"]
         # Two frames before each cut, the chart is settled and narration has finished.
         frame = scene["startFrame"] + scene["frames"] - 2
-        subprocess.run([ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
+        subprocess.run([ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error",
+                        "-abort_on", "empty_output", "-y",
                         "-i", str(media / "launch.mp4"), "-vf",
                         f"select=eq(n\\,{frame}),crop=iw:590:0:0",
                         "-frames:v", "1", str(figures / f"finding-{fid}.png")], check=True)

@@ -43,8 +43,6 @@ DOCUMENTS = {
     "examples/500/sources.json": ("inputs-500", "Mammal input versions and credits"),
     "NOTICES.md": ("credits", "Rights and credits"),
     "src/film/narration/CREDIT.md": ("narration-credit", "Narration attribution"),
-    "src/film/narration/opening-sync.json": ("film-opening", "Opening cue times"),
-    "src/film/narration/closing-sync.json": ("film-closing", "Closing cue times"),
     "src/film/narration/caption-cues.json": ("film-cues", "Caption cues"),
     "src/film/narration/script.json": ("film-script", "Narration script"),
     "src/film/narration/timings.json": ("film-timing", "Narration timing"),
@@ -117,8 +115,7 @@ def source_document(path, anchor):
                 '<tr><th scope="row">Saved workbook regression</th><td>0.1545347</td></tr>'
                 '<tr><th scope="row">Line on the published axes</th><td>0.15490</td></tr></tbody></table>',
                 "html.parser")
-            image.parent.replace_with(graphic.table)
-            continue
+            image.parent.insert_after(graphic.table)
         if not filename.is_file() and filename.stem in {"finding-37", "finding-54"}:
             # These cases already have an embedded, accessible vector diagram.
             link = doc.new_tag("a", href="#case-" + filename.stem.split("-")[1])
@@ -295,7 +292,7 @@ def render_references(register, mark, prior_html, selected_ids=()):
                for path, (anchor, label) in DOCUMENTS.items()
                if path != "NOTICES.md"}
     credits = source_document("NOTICES.md", "credits")
-    for key in ("narration-credit", "film-opening", "film-closing", "film-cues", "film-script", "film-timing", "geist-license",
+    for key in ("narration-credit", "film-cues", "film-script", "film-timing", "geist-license",
                 "newsreader-license", "sourcesans-license", "mit-license"):
         credits += sources.pop(key)
     sources["credits"] = fold("credits", "Rights and credits", credits)

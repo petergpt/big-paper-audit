@@ -1,25 +1,31 @@
 # Rebuild the launch film
 
-The first frame shows the complete chart of 1,000 papers. Each bar is highlighted as its count is spoken. They show the 855 papers with an error of any severity, the 446 with a material or critical error and the 97 where an error undermined a main conclusion. The five comparisons that follow use the measurements in the case records. [Economics](../../docs/cases/56.md) · [Statistics](../../docs/cases/37.md) · [Social science](../../docs/cases/54.md) · [Materials science](../../docs/cases/67.md) · [Astronomy](../../docs/cases/154.md)
+The film opens on the results for all 1,000 audited papers. The three bars share a scale. The narration highlights the 855 papers with at least a minor error and the 97 where an error undermined a main conclusion. The middle bar shows the 446 papers with a material or critical publication finding.
 
-The closing chart follows one dot per paper from error severity to citation count. Colour records the highest grade of a publication finding on that paper. The eight papers without a verified citation count form their own group. Of the 180 papers with at least 10,000 citations, 78 had a material or critical publication finding.
+The second chapter follows the same 1,000 dots from error severity to citation count. Each dot keeps the colour of its paper’s most serious publication finding. The eight papers without a verified citation count form their own group. Of the 180 papers with at least 10,000 citations, 78 had a material or critical finding.
 
-The $7,000 estimate covers the original audit, the independent re-audit and their follow-up checks at standard API prices. [Cost calculation](../../docs/review-cost.md)
+## Two findings from the film
+
+In the economics chapter, the paper attributes at least a quarter of the income gap to later technology adoption. Its spreadsheet gives 15.5%, which the audit reproduced. [Economics case and calculation](../../docs/cases/56.md)
+
+In the materials science chapter, the paper reports more than ten billion candidates. Counting each combination of ions and proportions once leaves 5.7 billion distinct candidates. The film closes with the audit’s GitHub address. [Materials science case and calculation](../../docs/cases/67.md)
 
 ## Play the film
 
-Open the MP4 in a video player, or download the HTML file and open it in a browser. The HTML plays offline and includes the narration, fonts, graphics and subtitles. Its audio controls play, pause and seek through the animation. [MP4](../../media/launch.mp4) · [Standalone HTML](../../media/launch.html) · [Transcript](../../media/transcript.md) · [WebVTT captions](../../media/launch.vtt)
+Open the MP4 in a video player, or download the standalone HTML and open it in a browser. The HTML contains the narration, charts, fonts and subtitles. Under **Transcript and chapters**, each heading seeks to the start of its chapter. The second chapter includes separate buttons for the severity and citation views. The two case chapters link to the papers and their dated OpenAlex citation counts. [MP4](../../media/launch.mp4) · [Standalone HTML](../../media/launch.html) · [Transcript](../../media/transcript.md) · [WebVTT captions](../../media/launch.vtt)
 
 ## Build from source
 
-Use Python 3.11 or newer with Pillow, Node.js 18 or newer, Chrome or Chromium with headless mode, and FFmpeg 5.1 or newer with PNG decoding, image2pipe, libx264 and AAC. From the repository root, run
+Use Python 3.11 or newer with Pillow, Node.js 18 or newer, Chrome or Chromium with headless mode, and FFmpeg 5.1 or newer with PNG decoding, image2pipe, libx264 and AAC. Run this command from the repository root.
 
 ```sh
 python3 src/film/build_film.py data/register.json src/film/narration film-output/launch.mp4
 ```
 
-The command writes the MP4, a standalone HTML player, a Markdown transcript and WebVTT captions. Use `--chrome` or `--ffmpeg` to specify an executable path. The builder reads the public register, checks the counts and narration, then renders the HTML canvas once per video frame at 24 fps. It decodes the complete MP4 and verifies the frame count. Encoder, browser and font-rendering versions can affect the output bytes. [Published checksums](../../media/checksums.json)
+The command checks the register totals, validates each WAV against its recorded SHA-256 and PCM format, and writes the MP4, HTML, Markdown transcript and WebVTT. It renders the canvas at 24 frames per second and decodes the MP4 to verify its frame count. Use `--chrome` or `--ffmpeg` to select an executable. Encoder, browser and font-rendering versions can affect the output bytes. [Published checksums](../../media/checksums.json)
 
-[Player template](player.html) · [Opening chart and timeline](sequence.js) · [First two cases](case-pair.js) · [Economics scatterplot data](film-assets/figure6-workbook.csv) · [Last three cases](case-trio.js) · [Paper dots by severity and citations](paper-dots.js) · [Narration script](narration/script.json) · [Caption timing](narration/caption-cues.json) · [Credits](../../NOTICES.md)
+The narration directory supplies five mono 16-bit PCM WAVs at one sample rate. Its `timings.json` records the actual `voice_id`, script digest, WAV filenames, checksums, sample rate and frame counts. The opening prose paragraph of `CREDIT.md` appears beside the player controls unless the timings file supplies a separate `disclosure`. The player, transcript and MP4 carry the package’s voice attribution. [Narration script](narration/script.json) · [Timing manifest](narration/timings.json) · [Voice credit](narration/CREDIT.md)
 
-The film prints two spot inks on a cream background and labels each case with the paper’s OpenAlex citation count on 28 November 2026. To regenerate the README chart and five case figures from the published film, run `python3 src/film/export_figures.py` from the repository root.
+Chart and navigation cues use the display text in `caption-cues.json`. Each chapter has an ordered list of captions with `start` and `end` in seconds from the start of its WAV. The canvas receives time on that same clock. It matches caption prefixes after normalising whitespace. For example, the opening uses “855 had” and “In 97,”. The dots chapter starts moving at “Watch the same” and the citation-view button seeks to “Even among”. Each corresponding WebVTT time includes the chapter start and the audio lead-in. [Caption cues](narration/caption-cues.json) · [Timeline](sequence.js) · [Dot chart](paper-dots.js)
+
+To regenerate the desktop and mobile overview charts and the film figures for findings 56 and 67, run `python3 src/film/export_figures.py` with the published HTML and MP4 in `media/`. It identifies each case by its finding ID and writes the settled chart to its existing file in `media/figures/`. The earlier [statistics](../../docs/cases/37.md), [social science](../../docs/cases/54.md) and [astronomy](../../docs/cases/154.md) case pages include their own figures.

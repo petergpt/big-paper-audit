@@ -1,24 +1,30 @@
 # Big Paper Audit
 
 **00:00:00 · The audit**
-We audited a thousand papers with GPT-6.2 Astra and Sol. Eight hundred and fifty-five had errors. Four hundred and forty-six had serious errors. In ninety-seven, an error undermined a main conclusion. Here are five audit findings.
+We audited a thousand papers with GPT-6.2 Astra and Sol. Eight hundred and fifty-five had at least a minor error. In ninety-seven, an error undermined a main conclusion.
 
-**00:00:17 · Economics**
-Railways and telephones reached some countries decades before others. How much could those delays explain about differences in income per person? Each dot is a country. Across the graph is its income gap with the United States. Up the graph is the gap the economists predicted from adoption delays. The paper said those delays explained at least a quarter of the gap. The slope of their own line gives fifteen and a half per cent. Their spreadsheet agrees.
+**00:00:12 · The papers by citation count**
+Each dot is one paper. Its colour shows the most serious error we found. Watch the same papers move into groups by citation count. Even among the most cited papers, we found serious errors. Here are two examples from the audit.
 
-**00:00:45 · Statistics**
-Two statisticians chose a cutoff with exactly five per cent of the probability below it. Could a computer estimate that share from random samples? The paper reported that one method gave fifteen per cent, three times too high. We followed the formula in the paper and got four point nine nine per cent. With the same number of draws, that method was the most accurate in this test.
+**00:00:30 · Economics**
+Why are average incomes higher in some countries than in others? Two economists looked at when countries began using technologies like railways and telephones. They said later adoption explained at least a quarter of the income gap between countries. Yet their own spreadsheet gives fifteen and a half per cent of that gap. We repeated the calculation and got the same answer. Their model still links later adoption to lower incomes. The paper overstated how much of the gap that explains.
 
-**00:01:08 · Social science**
-In a game, four people put money into a shared pot. They could pay to punish each other. The paper said seventy-four per cent of punishments went from someone above the group average to someone below it. In the records, seventy-four per cent went from someone who gave more to someone who gave less. Both could be below average. Only fifty-eight per cent crossed the group average.
+**00:00:59 · Materials science**
+Chemists used a computer to look for possible new materials. They reported that more than ten billion combinations of four ions passed their tests. But their code could count the same four ions in the same proportions again on a different list. We kept their tests and counted each combination once. That left five point seven billion distinct candidates.
 
-**00:01:31 · Materials science**
-Chemists drew up a list of possible new materials. They reported that over ten billion combinations of four ions passed their tests. Their code searched different lists of elements. The same four ions, in the same proportions, could turn up on several lists. Counting each combination once leaves five point seven billion candidates.
-
-**00:01:52 · Astronomy**
-A distant star dimmed as a planet passed in front of it. Could a moon help explain the dip in light? In one test, astronomers compared a planet and moon with a planet alone whose crossing times could vary. The paper said the data favoured the moon model by over seven thousand to one. That number matches an earlier calculation. The final comparison still favours a moon, at twenty-seven to one.
-
-**00:02:15 · Papers by severity and citations**
-Each dot is one of the thousand papers we audited. Its colour shows the most serious error we found. Now the same papers move into groups by citation count. Of the hundred and eighty papers cited at least ten thousand times, seventy-eight had a material or critical error. Explore the papers and the evidence behind each finding in Big Paper Audit on GitHub.
+**00:01:21 · Explore the audit**
+You can explore the papers and check our calculations in Big Paper Audit on GitHub.
 
 https://github.com/petergpt/big-paper-audit
+
+## Narration
+
+Voice: en_GB-alba-medium
+
+# Narration credit
+
+The voice in all five scenes is AI-generated. Piper’s Scottish English Alba voice reads the narration.
+
+Alba is based on the *Alba speech corpus* by Cassia Valentini-Botinhao and Junichi Yamagishi (University of Edinburgh, 2019), licensed under Creative Commons Attribution 4.0 International. [Corpus](https://doi.org/10.7488/ds/2506) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Piper 1.4.2 synthesized the recordings with the model `en_GB-alba-medium`, fine-tuned from the medium US English Lessac base. The WAV files contain 22,050 Hz, 16-bit mono PCM. Caption times refer to the audio in each scene’s WAV file and use its own synthesis timings. [Pinned model card](https://huggingface.co/rhasspy/piper-voices/blob/b4e358ffcb232591bf73a540e70f7de528e4174a/en/en_GB/alba/medium/MODEL_CARD)

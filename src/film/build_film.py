@@ -32,11 +32,9 @@ ASSETS = HERE / "film-assets"
 CAPTION_FONT = "SourceSans3[wght].ttf"
 SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "paper-plot.js", "paper-dots.js", "sequence.js")
 FPS = 24
-SCENES = ("The audit", "Economics", "Statistics", "Social science",
-          "Materials science", "Astronomy", "Papers by severity and citations")
-CASE_IDS = (56, 37, 54, 67, 154)
+SCENES = ("The audit", "The papers by citation count", "Economics", "Materials science", "Explore the audit")
+CASE_IDS = (56, 67)
 REPO = "https://github.com/petergpt/big-paper-audit"
-CREDIT = "Alba synthetic voice, University of Edinburgh, CC BY 4.0. https://doi.org/10.7488/ds/2506"
 
 
 def paper_data(register):
@@ -82,7 +80,7 @@ def paper_data(register):
         if actual != expected:
             raise ValueError(f"Register: expected {expected} {label}, found {actual}")
     cases = {f["id"]: f for f in serious if f["novelty"] == "no_prior_found"}
-    for fid in CASE_IDS:
+    for fid in (56, 37, 54, 67, 154):  # The five published case records.
         case = cases.get(fid)
         if not case or not any((case["paperId"], cid) in affected for cid in case["claimIds"]):
             raise ValueError(f"Case #{fid} fails the published film's finding or claim checks")
@@ -102,7 +100,7 @@ def stamp(seconds):
 
 
 def caption_lines(text, font):
-    """Preserve the v14 subtitle line breaks even when building without its renderer."""
+    """Fit each supplied caption into the canvas subtitle area."""
     width = 1136
     if "\n" in text:
         lines = text.splitlines()
@@ -132,13 +130,19 @@ def narration(directory, audio):
     rows = timing["scenes"]
     rate = timing["sample_rate_hz"]
     captions = json.loads((directory / "caption-cues.json").read_bytes())["scenes"]
-    sync = json.loads((directory / "opening-sync.json").read_bytes())
-    if timing["voice_id"] != "en_GB-alba-medium" or hashlib.sha256(script).hexdigest() != timing["script_sha256"]:
-        raise ValueError("Narration voice or script differs from timings.json")
+    voice = timing["voice_id"]
+    if not isinstance(voice, str) or not voice.strip():
+        raise ValueError("Missing narration voice_id")
+    if hashlib.sha256(script).hexdigest() != timing["script_sha256"]:
+        raise ValueError("Narration script digest differs from timings.json")
     if len(rows) != len(SCENES) or len(captions) != len(rows) or json.loads(script) != [r["text"] for r in rows]:
-        raise ValueError("Narration, captions and script must describe the same seven scenes")
-    if (sync["sha256"], sync["file"], sync["sample_rate_hz"]) != (rows[0]["sha256"], rows[0]["file"], rate):
-        raise ValueError("opening-sync.json differs from the opening narration")
+        raise ValueError("Narration, captions and script must describe the same five scenes")
+
+    credit_file = directory / "CREDIT.md"
+    credit = credit_file.read_text(encoding="utf-8").strip() if credit_file.is_file() else timing.get("credit", "")
+    # The package's opening credit paragraph discloses the voice next to the audio controls.
+    first_paragraph = next((p.strip() for p in credit.split("\n\n") if p.strip() and not p.startswith("#")), "")
+    info = {"voice_id": voice, "credit": credit, "disclosure": timing.get("disclosure", first_paragraph)}
 
     font = ImageFont.truetype(str(ASSETS / CAPTION_FONT), 46)
     font.set_variation_by_axes([600])
@@ -161,11 +165,13 @@ def narration(directory, audio):
                 if len(pcm) != samples * 2:
                     raise ValueError(f"Incomplete PCM: {path}")
             duration = samples / rate
-            lead = 0.65 if 1 <= i <= len(CASE_IDS) else 0.18
+            lead = 0.65 if i in (2, 3) else 0.18
             tail = 2.6 if i == len(rows) - 1 else 1.05
             frames = math.ceil((lead + duration + tail) * FPS)
             scene_captions = []
             previous_end = 0
+            if not cues:
+                raise ValueError(f"Missing captions in {name}")
             for cue in cues:
                 start, end = cue["start"], cue["end"]
                 if not previous_end <= start < end <= duration + 0.001:
@@ -178,12 +184,16 @@ def narration(directory, audio):
             transcript.extend([f"**{stamp(clock / FPS)[:8]} · {name}**", row["text"], ""])
             scenes.append(dict(name=name, frames=frames, startFrame=clock, lead=lead,
                                duration=duration, captions=scene_captions))
+            if i in (2, 3):
+                scenes[-1]["findingId"] = CASE_IDS[i - 2]
             clock += frames
             track.writeframesraw(bytes(2 * round(lead * rate)))
             track.writeframesraw(pcm)
             # Round cumulative boundaries to avoid fractional-sample drift at 24 fps.
             track.writeframesraw(bytes(2 * (round(clock * rate / FPS) - track.getnframes())))
-    return scenes, sync, "\n".join(vtt) + "\n", "\n".join(transcript) + f"\n{REPO}\n"
+    transcript.extend([REPO, "", "## Narration", ""])
+    transcript.append(voice_attribution(info) + "\n")
+    return scenes, info, "\n".join(vtt) + "\n", "\n".join(transcript)
 
 
 def data_url(path, mime):
@@ -214,7 +224,16 @@ def player_html(data, audio):
     return re.sub("|".join(slots), lambda match: slots[match[0]], template)
 
 
-def encode(ffmpeg, chrome, html, audio, mp4, frames):
+def voice_attribution(info):
+    parts = ["Voice: " + info["voice_id"]]
+    if info["disclosure"] and info["disclosure"] not in info["credit"]:
+        parts.append(info["disclosure"])
+    if info["credit"]:
+        parts.append(info["credit"])
+    return "\n\n".join(parts)
+
+
+def encode(ffmpeg, chrome, html, audio, mp4, frames, info):
     cmd = [ffmpeg, "-nostdin", "-hide_banner", "-v", "error", "-xerror",
            "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "png", "-i", "pipe:0",
            "-i", str(audio), "-map", "0:v:0", "-map", "1:a:0",
@@ -222,7 +241,7 @@ def encode(ffmpeg, chrome, html, audio, mp4, frames):
            "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-pix_fmt", "yuv420p",
            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
            "-color_range", "tv", "-c:a", "aac", "-b:a", "96k", "-metadata:s:a:0", "language=eng",
-           "-metadata", "title=Big Paper Audit", "-metadata", "comment=" + CREDIT,
+           "-metadata", "title=Big Paper Audit", "-metadata", "comment=" + voice_attribution(info),
            "-movflags", "+faststart", str(mp4)]
     capture = ["node", str(HERE / "capture.mjs"), chrome, str(html), str(frames)]
     with subprocess.Popen(capture, stdout=subprocess.PIPE) as browser:
@@ -266,15 +285,15 @@ def build(args):
     with tempfile.TemporaryDirectory() as scratch, tempfile.TemporaryDirectory(dir=output.parent) as staging:
         stage = Path(staging)
         audio = Path(scratch) / "sound.wav"
-        scenes, sync, vtt, transcript = narration(args.narration, audio)
+        scenes, info, vtt, transcript = narration(args.narration, audio)
         frames = sum(s["frames"] for s in scenes)
-        data = dict(fps=FPS, frames=frames, scenes=scenes, papers=papers, openingSync=sync)
+        data = dict(fps=FPS, frames=frames, scenes=scenes, papers=papers, narration=info)
         html = stage / "film.html"
         html.write_text(player_html(data, audio), encoding="utf-8")
         (stage / "film.vtt").write_text(vtt, encoding="utf-8")
         (stage / "film.md").write_text(transcript, encoding="utf-8")
         mp4 = stage / "film.mp4"
-        encode(ffmpeg, chrome, html, audio, mp4, frames)
+        encode(ffmpeg, chrome, html, audio, mp4, frames, info)
         for suffix in (".html", ".vtt", ".md"):
             (stage / ("film" + suffix)).replace(output.with_suffix(suffix))
         mp4.replace(output)
