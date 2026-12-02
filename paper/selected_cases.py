@@ -1,8 +1,10 @@
 """Editorial copy and diagrams for the selected cases in the illustrated paper."""
+import csv
 from dataclasses import dataclass
 from datetime import date
 from html import escape
 from pathlib import Path
+from statistics import linear_regression
 
 
 @dataclass(frozen=True)
@@ -67,6 +69,45 @@ def diagram(caption, description, height, content):
         f'aria-label="{escape(description, quote=True)}" fill="currentColor">'
         f'{content}</svg></figure>'
     )
+
+
+def adoption_diagram():
+    # Replot the authors’ 127 complete TFP-sheet pairs. Both gaps are relative to the U.S.
+    source = Path(__file__).resolve().parent.parent / "src/film/film-assets/figure6-workbook.csv"
+    with source.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    observed = [float(r["observed_log_gdp_per_person_vs_us_2000"]) for r in rows]
+    predicted = [float(r["modelled_log_gdp_per_person_gap_from_timing_vs_us"]) for r in rows]
+    slope, intercept = linear_regression(observed, predicted)
+    if len(rows) != 127 or round(slope * 100, 2) != 15.45:
+        raise ValueError("Figure 6 no longer matches the verified workbook fit")
+
+    def x(gap):
+        return 36 + (gap + 4.5) * 62
+
+    def y(gap):
+        return 35 - gap * 59
+
+    shapes = ['<text x="3" y="15" font-size="16" font-weight="650">Gap predicted by adoption delays</text>']
+    for tick in (-2, -1, 0):
+        shapes.append(f'<path d="M34 {y(tick)}H322" stroke="#c5c9de"/>'
+                      f'<text x="27" y="{y(tick)+5}" text-anchor="end">{str(tick).replace("-", "−")}</text>')
+    for tick in (-4, -3, -2, -1, 0):
+        shapes.append(f'<path d="M{x(tick)} 153v4" stroke="currentColor"/>'
+                      f'<text x="{x(tick)}" y="175" text-anchor="middle">{str(tick).replace("-", "−")}</text>')
+    for row, actual, model in zip(rows, observed, predicted):
+        shapes.append(f'<circle cx="{x(actual):.2f}" cy="{y(model):.2f}" r="2.7" fill-opacity=".67">'
+                      f'<title>{escape(row["country"])} · actual {actual:.2f}, predicted {model:.2f}</title></circle>')
+    lo, hi = min(observed), max(observed)
+    shapes.append(f'<path d="M{x(lo):.2f} {y(intercept+slope*lo):.2f} '
+                  f'L{x(hi):.2f} {y(intercept+slope*hi):.2f}" stroke="var(--red)" stroke-width="3"/>'
+                  '<text x="181" y="199" text-anchor="middle" font-size="16" font-weight="650">Actual income gap with the U.S.</text>'
+                  '<path d="M34 217h23" stroke="var(--red)" stroke-width="3"/>'
+                  f'<text x="64" y="222" font-size="15">Spreadsheet fit · slope {slope:.4f}</text>')
+    return diagram("127 countries · gaps in log income per person",
+                   "Each dot compares actual and predicted income gaps with the U.S. "
+                   "The workbook fit rises by about 0.155 for each unit along the horizontal axis.",
+                   227, '<g font-size="15">' + "".join(shapes) + '</g>')
 
 
 def sampler_diagram():
@@ -136,34 +177,31 @@ def moon_diagram():
 
 CASES = (
     Case(
-        56, "Why are some countries richer than others?",
-        "The economists attributed at least a quarter of the gap in income per person to how soon countries adopted new technology.",
-        "Their graph and spreadsheet still link earlier adoption to higher income. By the authors’ measure, the share is about 15%.",
-        "A later study used the larger figure when it attributed 70% of the gap to when and how intensively countries used new technology.",
+        56, "How much of the income gap can adoption delays explain?",
+        "Railways and telephones reached some countries decades later than others. The paper said adoption delays explained at least a quarter of the income gap.",
+        "For each country, Figure 6 plots the actual income gap with the U.S. horizontally and the gap predicted from adoption delays vertically.",
+        "The published line gives a slope of 15.49%. The spreadsheet gives 15.45%. By the authors’ measure, both put the share at about 15.5%.",
         "Comin & Hobijn (2010), Fig. 6",
-        bars("Share attributed to technology adoption delays", 100, [
-            ("Paper’s reading of the graph", 25, "≈25%", "coral"),
-            ("Fit saved in the workbook", 15.4535, "15.45%", "cobalt"),
-        ]),
+        adoption_diagram(),
     ),
     Case(
-        37, "How well can random samples estimate a probability?",
-        "Two statisticians tested ways to estimate a probability when the answer was known. The target was 5%. They judged one method, importance sampling, inaccurate because it gave 15%.",
-        "With 200 draws, their formula gives an average of 4.99%.",
-        "With 160 random draws per method, the one they judged inaccurate comes first in this test.",
+        37, "Can a sampler recover a known probability?",
+        "The statisticians chose a cutoff with 5% of the probability below it. Table 2 reported that importance sampling estimated 15% below the cutoff.",
+        "With 200 draws, the formula printed in the paper gives an average of 4.99%.",
+        "When each method gets 160 random draws, importance sampling is the most accurate in this test.",
         "Gelfand & Smith (1990), Table 2", sampler_diagram(),
     ),
     Case(
-        54, "Who punishes low contributors?",
-        "Players put money in a shared pot and could pay to punish others. The authors said 74.2% of punishments came from above-average givers targeting someone below average.",
-        "Only 733 of 1,270 acts (57.7%) crossed the group average. In 74.2%, the punisher simply gave more than the recipient.",
-        "A smaller majority fits the idea that players enforced a group norm.",
+        54, "Who punished whom?",
+        "Four players put money in a shared pot and could pay to punish one another. The paper said 74.2% of punishments went from above-average to below-average givers.",
+        "In 942 of 1,270 acts (74.2%), the punisher gave more than the recipient. Both could be below average.",
+        "Only 733 of those 1,270 acts (57.7%) went from above the group average to below it.",
         "Fehr & Gächter (2002), p. 137", contributions_diagram(),
     ),
     Case(
         67, "How many possible materials passed the screen?",
         "A team searching for new materials reported that over ten billion combinations of four ions passed its screening rules.",
-        "The code counted the same ions in the same proportions more than once. Its 32.38 billion entries represent 5.66 billion distinct candidates.",
+        "The same four ions in the same proportions appeared on several lists of elements. Counting each combination once reduces 32.38 billion passing entries to 5.66 billion distinct candidates.",
         "Which of those candidates form real materials remains open.",
         "Davies et al. (2016), Table 1",
         bars("Four-ion candidates passing both filters", 35, [
@@ -173,9 +211,9 @@ CASES = (
     ),
     Case(
         154, "Does this planet have a moon?",
-        "In one analysis of dips in a distant star’s light, the evidence reportedly favored a planet with a moon by about 7,369 to 1 over a lone planet with varying transit times.",
-        "That number matches an earlier calculation. The final evidence ratio is about 27 to 1.",
-        "The moon still leads, with weaker support. The audit reproduced eight other comparisons.",
+        "A distant star dimmed as a planet crossed it. In one test, the paper favored a planet with a moon over a lone planet with variable crossing times by about 7,369 to 1.",
+        "That number matches an earlier fit. The final fit favors the moon model by about 27 to 1.",
+        "The audit reproduced the eight other evidence comparisons.",
         "Teachey & Kipping (2018), Table 1", moon_diagram(),
     ),
 )

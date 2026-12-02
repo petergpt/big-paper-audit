@@ -18,117 +18,165 @@ In 97, an error undermined a main conclusion.
 00:00:14.252 --> 00:00:16.230
 Here are 5 audit findings.
 
-00:00:18.418 --> 00:00:20.865
-Why are some countries richer than others?
+00:00:18.140 --> 00:00:20.531
+Railways and telephones reached some countries
 
-00:00:21.080 --> 00:00:23.275
-Two economists attributed at least 25%
+00:00:20.531 --> 00:00:22.042
+decades before others.
 
-00:00:23.275 --> 00:00:24.853
-of the gap in income per person
+00:00:22.245 --> 00:00:23.824
+How much could those delays explain
 
-00:00:24.853 --> 00:00:26.746
-to delays in adopting new technology.
+00:00:23.824 --> 00:00:25.867
+about differences in income per person?
 
-00:00:26.961 --> 00:00:29.770
-Their spreadsheet puts the share at 15%.
+00:00:26.103 --> 00:00:27.597
+Each dot is a country.
 
-00:00:30.008 --> 00:00:32.159
-A second study used the larger figure.
+00:00:27.859 --> 00:00:31.086
+Across the graph is its income gap with the United States.
 
-00:00:34.277 --> 00:00:35.926
-Two statisticians compared ways
+00:00:31.306 --> 00:00:33.721
+Up the graph is the gap the economists predicted
 
-00:00:35.926 --> 00:00:38.492
-to estimate probabilities from random samples.
+00:00:33.721 --> 00:00:34.898
+from adoption delays.
 
-00:00:38.706 --> 00:00:41.237
-The answer in one test was 5%.
+00:00:35.118 --> 00:00:37.046
+The paper said those delays explained
 
-00:00:41.449 --> 00:00:44.166
-They reported that one method gave 15%.
+00:00:37.046 --> 00:00:38.694
+at least 25% of the gap.
 
-00:00:44.404 --> 00:00:47.412
-Its own formula gives 4.99%.
+00:00:38.905 --> 00:00:42.518
+The slope of their own line gives 15.5%.
 
-00:00:47.632 --> 00:00:49.304
+00:00:42.744 --> 00:00:44.288
+Their spreadsheet agrees.
+
+00:00:46.211 --> 00:00:48.080
+Two statisticians chose a cutoff
+
+00:00:48.080 --> 00:00:50.809
+with exactly 5% of the probability below it.
+
+00:00:51.023 --> 00:00:54.169
+Could a computer estimate that share
+from random samples?
+
+00:00:54.405 --> 00:00:57.389
+The paper reported that one method gave 15%,
+
+00:00:57.389 --> 00:00:58.810
+3 times too high.
+
+00:00:59.048 --> 00:01:00.975
+We followed the formula in the paper
+
+00:01:00.975 --> 00:01:02.980
+and got 4.99%.
+
+00:01:03.200 --> 00:01:04.965
 With the same number of draws,
 
-00:00:49.304 --> 00:00:50.976
-the method they judged inaccurate
+00:01:04.965 --> 00:01:07.545
+that method was the most accurate in this test.
 
-00:00:50.976 --> 00:00:52.857
-was the most accurate in this test.
+00:01:09.471 --> 00:01:12.345
+In a game, 4 people put money into a shared pot.
 
-00:00:54.756 --> 00:00:57.369
-In a game, players put money into a shared pot
+00:01:12.583 --> 00:01:14.324
+They could pay to punish each other.
 
-00:00:57.369 --> 00:00:58.959
-and could pay to punish each other.
+00:01:14.539 --> 00:01:17.093
+The paper said 74% of punishments
 
-00:00:59.178 --> 00:01:02.417
-The paper said that in 74% of punishments,
+00:01:17.093 --> 00:01:18.893
+went from someone above the group average
 
-00:01:02.417 --> 00:01:04.136
-someone who gave above the group average
+00:01:18.893 --> 00:01:20.175
+to someone below it.
 
-00:01:04.136 --> 00:01:05.638
-punished someone below it.
+00:01:20.402 --> 00:01:23.026
+In the records, 74% went
 
-00:01:05.853 --> 00:01:07.815
-We counted 58%.
+00:01:23.026 --> 00:01:25.410
+from someone who gave more to someone who gave less.
 
-00:01:08.088 --> 00:01:10.631
-Most punishments still fit that pattern.
+00:01:25.637 --> 00:01:27.258
+Both could be below average.
 
-00:01:10.846 --> 00:01:13.353
-Players gave more when punishment was possible.
+00:01:27.484 --> 00:01:30.290
+Only 58% crossed the group average.
 
-00:01:15.252 --> 00:01:17.714
-A chemistry team searching for new materials
+00:01:32.199 --> 00:01:34.943
+Chemists drew up a list of possible new materials.
 
-00:01:17.714 --> 00:01:20.152
-reported that over 10 billion combinations
+00:01:35.157 --> 00:01:37.851
+They reported that over 10 billion combinations
 
-00:01:20.152 --> 00:01:22.427
-of four ions passed its screening rules.
+00:01:37.851 --> 00:01:39.689
+of 4 ions passed their tests.
 
-00:01:22.637 --> 00:01:24.239
-The code counted the same ions
+00:01:39.904 --> 00:01:42.280
+Their code searched different lists of elements.
 
-00:01:24.239 --> 00:01:26.129
-in the same proportions more than once.
+00:01:42.495 --> 00:01:45.328
+The same 4 ions, in the same proportions,
 
-00:01:26.333 --> 00:01:28.167
+00:01:45.328 --> 00:01:46.837
+could turn up on several lists.
+
+00:01:47.040 --> 00:01:48.874
 Counting each combination once
 
-00:01:28.167 --> 00:01:30.569
+00:01:48.874 --> 00:01:51.276
 leaves 5.7 billion candidates.
 
-00:01:32.438 --> 00:01:35.480
-Was there a moon orbiting a planet
-outside our solar system?
+00:01:53.170 --> 00:01:55.934
+A distant star dimmed as a planet passed in front of it.
 
-00:01:35.720 --> 00:01:37.960
-In one comparison of starlight measurements,
+00:01:56.160 --> 00:01:58.094
+Could a moon help explain the dip in light?
 
-00:01:37.960 --> 00:01:40.097
-astronomers reported that the evidence
+00:01:58.325 --> 00:02:01.135
+In one test, astronomers compared a planet and moon
 
-00:01:40.097 --> 00:01:42.395
-favoured a moon by over 7,000 to 1.
+00:02:01.135 --> 00:02:03.616
+with a planet alone whose crossing times could vary.
 
-00:01:42.621 --> 00:01:45.303
+00:02:03.834 --> 00:02:05.854
+The paper said the data favoured the moon model
+
+00:02:05.854 --> 00:02:07.535
+by over 7,000 to 1.
+
+00:02:07.761 --> 00:02:10.443
 That number matches an earlier calculation.
 
-00:01:45.541 --> 00:01:49.198
-Their final result still favours a moon,
-at 27 to 1.
+00:02:10.681 --> 00:02:14.153
+The final comparison still favours a moon, at 27 to 1.
 
-00:01:50.638 --> 00:01:53.517
+00:02:15.563 --> 00:02:18.556
+Each dot is one of the 1,000 papers we audited.
+
+00:02:18.840 --> 00:02:21.956
+Its colour shows the most serious error we found.
+
+00:02:22.250 --> 00:02:25.838
+Now the same papers move into groups
+by citation count.
+
+00:02:26.116 --> 00:02:30.388
+Of the 180 papers cited at least 10,000 times,
+
+00:02:30.388 --> 00:02:33.112
+78 had a material or critical error.
+
+00:02:33.457 --> 00:02:36.336
 Explore the papers and the evidence
 behind each finding
 
-00:01:53.517 --> 00:01:55.363
+00:02:36.336 --> 00:02:38.181
 in Big Paper Audit on GitHub.
 

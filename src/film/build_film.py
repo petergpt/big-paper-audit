@@ -13,6 +13,7 @@ output bytes.
 import argparse
 import base64
 from collections import Counter
+import csv
 import hashlib
 from io import BytesIO
 import json
@@ -29,10 +30,10 @@ from PIL import ImageFont
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "film-assets"
 CAPTION_FONT = "SourceSans3[wght].ttf"
-SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "paper-plot.js", "sequence.js")
+SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "paper-plot.js", "paper-dots.js", "sequence.js")
 FPS = 24
 SCENES = ("The audit", "Economics", "Statistics", "Social science",
-          "Materials science", "Astronomy", "Explore the audit")
+          "Materials science", "Astronomy", "Papers by severity and citations")
 CASE_IDS = (56, 37, 54, 67, 154)
 REPO = "https://github.com/petergpt/big-paper-audit"
 CREDIT = "Alba synthetic voice, University of Edinburgh, CC BY 4.0. https://doi.org/10.7488/ds/2506"
@@ -50,16 +51,23 @@ def paper_data(register):
     serious = [f for f in publication if f["grade"] >= 5]
     main = {f["paperId"] for f in serious if f["impact"] in ("weakened", "overturned")
             and any((f["paperId"], cid) in central for cid in f["claimIds"])}
-    material = {f["paperId"] for f in serious}
+    max_grade = {}
+    for finding in publication:
+        pid = finding["paperId"]
+        max_grade[pid] = max(max_grade.get(pid, 0), finding["grade"])
     errors = Counter(f["paperId"] for f in publication)
     papers = [
-        {"id": p["id"], "field": p["field"], "main": p["id"] in main, "serious": p["id"] in material,
+        {"id": p["id"], "field": p["field"], "main": p["id"] in main, "serious": max_grade.get(p["id"], 0) >= 5,
+         "maxPublicationGrade": max_grade.get(p["id"], 0), "citationBand": p["citationBand"],
          "any": p["id"] in errors, "discrepancies": discrepancies[p["id"]],
          "checked": checked[p["id"]], "publicationErrors": errors[p["id"]]}
         for p in register["papers"]
     ]
     counts = {
         "papers": (len(papers), 1000),
+        "papers cited at least 10,000 times": (sum(p["citationBand"] == "10,000+" for p in papers), 180),
+        "such papers with a material or critical publication finding": (
+            sum(p["citationBand"] == "10,000+" and p["serious"] for p in papers), 78),
         "distinct papers": (len({p["id"] for p in papers}), 1000),
         "checked claims": (checked.total(), 14408),
         "papers with an affected main claim": (sum(p["main"] for p in papers), 97),
@@ -183,6 +191,11 @@ def data_url(path, mime):
 
 
 def player_html(data, audio):
+    with (ASSETS / "figure6-workbook.csv").open(encoding="utf-8", newline="") as source:
+        points = [[row["workbook_code"], float(row["observed_log_gdp_per_person_vs_us_2000"]),
+                   float(row["modelled_log_gdp_per_person_gap_from_timing_vs_us"])]
+                  for row in csv.DictReader(source)]
+    data = {**data, "economicsPoints": points}
     template = (HERE / "player.html").read_text(encoding="utf-8")
     scripts = "\n;\n".join((HERE / name).read_text(encoding="utf-8") for name in SCRIPTS)
     if re.search(r"</script\b", scripts, re.IGNORECASE):

@@ -44,6 +44,7 @@ DOCUMENTS = {
     "NOTICES.md": ("credits", "Rights and credits"),
     "src/film/narration/CREDIT.md": ("narration-credit", "Narration attribution"),
     "src/film/narration/opening-sync.json": ("film-opening", "Opening cue times"),
+    "src/film/narration/closing-sync.json": ("film-closing", "Closing cue times"),
     "src/film/narration/caption-cues.json": ("film-cues", "Caption cues"),
     "src/film/narration/script.json": ("film-script", "Narration script"),
     "src/film/narration/timings.json": ("film-timing", "Narration timing"),
@@ -97,7 +98,12 @@ def source_document(path, anchor):
         title["id"] = anchor + "--" + slug(title.get_text())
         title.name = "h4" if title.name == "h1" else "h5"
     for link in doc.find_all("a", href=True):
-        link["href"] = local_link(source, link["href"])
+        if path == "docs/cases/56.md" and link["href"] == "../../src/film/film-assets/figure6-workbook.csv":
+            csv_path = source.parent / link["href"]
+            link["download"] = csv_path.name
+            link["href"] = "data:text/csv;base64," + b64encode(csv_path.read_bytes()).decode("ascii")
+        else:
+            link["href"] = local_link(source, link["href"])
     for image in doc.find_all("img", src=True):
         filename = (source.parent / image["src"]).resolve()
         if filename.suffix != ".png" or not filename.is_relative_to(ROOT / "media/figures"):
@@ -289,7 +295,7 @@ def render_references(register, mark, prior_html, selected_ids=()):
                for path, (anchor, label) in DOCUMENTS.items()
                if path != "NOTICES.md"}
     credits = source_document("NOTICES.md", "credits")
-    for key in ("narration-credit", "film-opening", "film-cues", "film-script", "film-timing", "geist-license",
+    for key in ("narration-credit", "film-opening", "film-closing", "film-cues", "film-script", "film-timing", "geist-license",
                 "newsreader-license", "sourcesans-license", "mit-license"):
         credits += sources.pop(key)
     sources["credits"] = fold("credits", "Rights and credits", credits)

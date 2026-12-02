@@ -2,8 +2,8 @@
   "voice_id": "en_GB-alba-medium",
   "channels": 1,
   "sample_rate_hz": 22050,
-  "total_seconds": 105.471293,
-  "script_sha256": "3983b0291a2350f4d8748fbdb4fe251deb5dce1dec8abc2eebe216da373174a4",
+  "total_seconds": 148.205896,
+  "script_sha256": "a3bf34a253ab128bb9391f295cdcfa01f8b70b71b5ba22c0dde8e2369fe365cb",
   "scenes": [
     {
       "file": "01.wav",
@@ -43,179 +43,244 @@
     },
     {
       "file": "02.wav",
-      "text": "Why are some countries richer than others? Two economists attributed at least a quarter of the gap in income per person to delays in adopting new technology. Their spreadsheet puts the share at fifteen per cent. A second study used the larger figure.",
-      "sha256": "c2b7af83d96192ea37071ede715d9f034b225aa209b9dea502651643cd777fe0",
-      "frames": 313418,
-      "duration_seconds": 14.213968,
+      "text": "Railways and telephones reached some countries decades before others. How much could those delays explain about differences in income per person? Each dot is a country. Across the graph is its income gap with the United States. Up the graph is the gap the economists predicted from adoption delays. The paper said those delays explained at least a quarter of the gap. The slope of their own line gives fifteen and a half per cent. Their spreadsheet agrees.",
+      "sha256": "2d787a3420cd2dde87186dc86cfdebd72391a67719f8d2f93440b607760f20a0",
+      "frames": 580873,
+      "duration_seconds": 26.343447,
       "sentence_cues": [
         {
-          "text": "Why are some countries richer than others?",
+          "text": "Railways and telephones reached some countries decades before others.",
           "start_seconds": 0.044989,
-          "end_seconds": 2.840408
+          "end_seconds": 4.016735
         },
         {
-          "text": "Two economists attributed at least a quarter of the gap in income per person to delays in adopting new technology.",
-          "start_seconds": 3.020408,
-          "end_seconds": 8.720952
+          "text": "How much could those delays explain about differences in income per person?",
+          "start_seconds": 4.196735,
+          "end_seconds": 7.842268
         },
         {
-          "text": "Their spreadsheet puts the share at fifteen per cent.",
-          "start_seconds": 8.900952,
-          "end_seconds": 11.745397
+          "text": "Each dot is a country.",
+          "start_seconds": 8.022268,
+          "end_seconds": 9.572426
         },
         {
-          "text": "A second study used the larger figure.",
-          "start_seconds": 11.925397,
-          "end_seconds": 14.133968
+          "text": "Across the graph is its income gap with the United States.",
+          "start_seconds": 9.752426,
+          "end_seconds": 13.06127
+        },
+        {
+          "text": "Up the graph is the gap the economists predicted from adoption delays.",
+          "start_seconds": 13.24127,
+          "end_seconds": 16.873469
+        },
+        {
+          "text": "The paper said those delays explained at least a quarter of the gap.",
+          "start_seconds": 17.053469,
+          "end_seconds": 20.66898
+        },
+        {
+          "text": "The slope of their own line gives fifteen and a half per cent.",
+          "start_seconds": 20.84898,
+          "end_seconds": 24.49288
+        },
+        {
+          "text": "Their spreadsheet agrees.",
+          "start_seconds": 24.67288,
+          "end_seconds": 26.263447
         }
       ],
       "start_seconds": 16.129887,
-      "end_seconds": 30.343855
+      "end_seconds": 42.473333
     },
     {
       "file": "03.wav",
-      "text": "Two statisticians compared ways to estimate probabilities from random samples. The answer in one test was five per cent. They reported that one method gave fifteen per cent. Its own formula gives four point nine nine per cent. With the same number of draws, the method they judged inaccurate was the most accurate in this test.",
-      "sha256": "be1e8b523af840d8b2508f8005ce822dca0cdbc88a14a727cc9f2524c5bd7b9f",
-      "frames": 418836,
-      "duration_seconds": 18.99483,
+      "text": "Two statisticians chose a cutoff with exactly five per cent of the probability below it. Could a computer estimate that share from random samples? The paper reported that one method gave fifteen per cent, three times too high. We followed the formula in the paper and got four point nine nine per cent. With the same number of draws, that method was the most accurate in this test.",
+      "sha256": "a398d7dff96884c34c264e846c128eb61981e3a37d81bf84289ffdcd6cb21646",
+      "frames": 474439,
+      "duration_seconds": 21.516508,
       "sentence_cues": [
         {
-          "text": "Two statisticians compared ways to estimate probabilities from random samples.",
+          "text": "Two statisticians chose a cutoff with exactly five per cent of the probability below it.",
           "start_seconds": 0.044989,
-          "end_seconds": 4.54966
+          "end_seconds": 4.70059
         },
         {
-          "text": "The answer in one test was five per cent.",
-          "start_seconds": 4.72966,
-          "end_seconds": 7.295011
+          "text": "Could a computer estimate that share from random samples?",
+          "start_seconds": 4.88059,
+          "end_seconds": 8.061497
         },
         {
-          "text": "They reported that one method gave fifteen per cent.",
-          "start_seconds": 7.475011,
-          "end_seconds": 10.223583
+          "text": "The paper reported that one method gave fifteen per cent, three times too high.",
+          "start_seconds": 8.241497,
+          "end_seconds": 12.701678
         },
         {
-          "text": "Its own formula gives four point nine nine per cent.",
-          "start_seconds": 10.403583,
-          "end_seconds": 13.46966
+          "text": "We followed the formula in the paper and got four point nine nine per cent.",
+          "start_seconds": 12.881678,
+          "end_seconds": 16.871746
         },
         {
-          "text": "With the same number of draws, the method they judged inaccurate was the most accurate in this test.",
-          "start_seconds": 13.64966,
-          "end_seconds": 18.91483
+          "text": "With the same number of draws, that method was the most accurate in this test.",
+          "start_seconds": 17.051746,
+          "end_seconds": 21.436508
         }
       ],
-      "start_seconds": 30.343855,
-      "end_seconds": 49.338685
+      "start_seconds": 42.473333,
+      "end_seconds": 63.989841
     },
     {
       "file": "04.wav",
-      "text": "In a game, players put money into a shared pot and could pay to punish each other. The paper said that in seventy-four per cent of punishments, someone who gave above the group average punished someone below it. We counted fifty-eight per cent. Most punishments still fit that pattern. Players gave more when punishment was possible.",
-      "sha256": "5392c88160cb9eef06d08bb21c8df276deaf28788d41afa84bea24efbbeb5cf9",
-      "frames": 414173,
-      "duration_seconds": 18.783356,
+      "text": "In a game, four people put money into a shared pot. They could pay to punish each other. The paper said seventy-four per cent of punishments went from someone above the group average to someone below it. In the records, seventy-four per cent went from someone who gave more to someone who gave less. Both could be below average. Only fifty-eight per cent crossed the group average.",
+      "sha256": "27e2cb3b3fcc07fbeb785520917fe6c5746530a5097478fa247612f4a21e6466",
+      "frames": 463325,
+      "duration_seconds": 21.012472,
       "sentence_cues": [
         {
-          "text": "In a game, players put money into a shared pot and could pay to punish each other.",
+          "text": "In a game, four people put money into a shared pot.",
           "start_seconds": 0.044989,
-          "end_seconds": 4.308798
+          "end_seconds": 2.986531
         },
         {
-          "text": "The paper said that in seventy-four per cent of punishments, someone who gave above the group average punished someone below it.",
-          "start_seconds": 4.488798,
-          "end_seconds": 10.98839
+          "text": "They could pay to punish each other.",
+          "start_seconds": 3.166531,
+          "end_seconds": 4.966077
         },
         {
-          "text": "We counted fifty-eight per cent.",
-          "start_seconds": 11.16839,
-          "end_seconds": 13.165306
+          "text": "The paper said seventy-four per cent of punishments went from someone above the group average to someone below it.",
+          "start_seconds": 5.146077,
+          "end_seconds": 10.817234
         },
         {
-          "text": "Most punishments still fit that pattern.",
-          "start_seconds": 13.345306,
-          "end_seconds": 15.980771
+          "text": "In the records, seventy-four per cent went from someone who gave more to someone who gave less.",
+          "start_seconds": 10.997234,
+          "end_seconds": 16.052109
         },
         {
-          "text": "Players gave more when punishment was possible.",
-          "start_seconds": 16.160771,
-          "end_seconds": 18.703356
+          "text": "Both could be below average.",
+          "start_seconds": 16.232109,
+          "end_seconds": 17.899864
+        },
+        {
+          "text": "Only fifty-eight per cent crossed the group average.",
+          "start_seconds": 18.079864,
+          "end_seconds": 20.932472
         }
       ],
-      "start_seconds": 49.338685,
-      "end_seconds": 68.122041
+      "start_seconds": 63.989841,
+      "end_seconds": 85.002313
     },
     {
       "file": "05.wav",
-      "text": "A chemistry team searching for new materials reported that over ten billion combinations of four ions passed its screening rules. The code counted the same ions in the same proportions more than once. Counting each combination once leaves five point seven billion candidates.",
-      "sha256": "89452633bfd814ae3ad52b05aaeb72a61d42326adf9a3ffa9f0d50250ca03c79",
-      "frames": 341755,
-      "duration_seconds": 15.499093,
+      "text": "Chemists drew up a list of possible new materials. They reported that over ten billion combinations of four ions passed their tests. Their code searched different lists of elements. The same four ions, in the same proportions, could turn up on several lists. Counting each combination once leaves five point seven billion candidates.",
+      "sha256": "e0091bc47aeb59dc7e3ae910d3355ded0420f404ccb8c5d57787537a97d155a3",
+      "frames": 424426,
+      "duration_seconds": 19.248345,
       "sentence_cues": [
         {
-          "text": "A chemistry team searching for new materials reported that over ten billion combinations of four ions passed its screening rules.",
+          "text": "Chemists drew up a list of possible new materials.",
           "start_seconds": 0.044989,
-          "end_seconds": 7.277234
+          "end_seconds": 2.834512
         },
         {
-          "text": "The code counted the same ions in the same proportions more than once.",
-          "start_seconds": 7.457234,
-          "end_seconds": 10.979365
+          "text": "They reported that over ten billion combinations of four ions passed their tests.",
+          "start_seconds": 3.014512,
+          "end_seconds": 7.58127
+        },
+        {
+          "text": "Their code searched different lists of elements.",
+          "start_seconds": 7.76127,
+          "end_seconds": 10.172063
+        },
+        {
+          "text": "The same four ions, in the same proportions, could turn up on several lists.",
+          "start_seconds": 10.352063,
+          "end_seconds": 14.728617
         },
         {
           "text": "Counting each combination once leaves five point seven billion candidates.",
-          "start_seconds": 11.159365,
-          "end_seconds": 15.419093
+          "start_seconds": 14.908617,
+          "end_seconds": 19.168345
         }
       ],
-      "start_seconds": 68.122041,
-      "end_seconds": 83.621134
+      "start_seconds": 85.002313,
+      "end_seconds": 104.250658
     },
     {
       "file": "06.wav",
-      "text": "Was there a moon orbiting a planet outside our solar system? In one comparison of starlight measurements, astronomers reported that the evidence favoured a moon by over seven thousand to one. That number matches an earlier calculation. Their final result still favours a moon, at twenty-seven to one.",
-      "sha256": "5a9bd58e83a8079b3c157bc0b03ca460162d7903ca23c963df9d95c159658da0",
-      "frames": 373095,
-      "duration_seconds": 16.920408,
+      "text": "A distant star dimmed as a planet passed in front of it. Could a moon help explain the dip in light? In one test, astronomers compared a planet and moon with a planet alone whose crossing times could vary. The paper said the data favoured the moon model by over seven thousand to one. That number matches an earlier calculation. The final comparison still favours a moon, at twenty-seven to one.",
+      "sha256": "274b69929442f0bd3768bc383b71d808413e282b869c041882cb7f8e57b106c1",
+      "frames": 466706,
+      "duration_seconds": 21.165805,
       "sentence_cues": [
         {
-          "text": "Was there a moon orbiting a planet outside our solar system?",
+          "text": "A distant star dimmed as a planet passed in front of it.",
           "start_seconds": 0.044989,
-          "end_seconds": 3.121633
+          "end_seconds": 2.866667
         },
         {
-          "text": "In one comparison of starlight measurements, astronomers reported that the evidence favoured a moon by over seven thousand to one.",
-          "start_seconds": 3.301633,
-          "end_seconds": 10.036871
+          "text": "Could a moon help explain the dip in light?",
+          "start_seconds": 3.046667,
+          "end_seconds": 5.027256
+        },
+        {
+          "text": "In one test, astronomers compared a planet and moon with a planet alone whose crossing times could vary.",
+          "start_seconds": 5.207256,
+          "end_seconds": 10.548617
+        },
+        {
+          "text": "The paper said the data favoured the moon model by over seven thousand to one.",
+          "start_seconds": 10.728617,
+          "end_seconds": 14.468027
         },
         {
           "text": "That number matches an earlier calculation.",
-          "start_seconds": 10.216871,
-          "end_seconds": 12.945215
+          "start_seconds": 14.648027,
+          "end_seconds": 17.376372
         },
         {
-          "text": "Their final result still favours a moon, at twenty-seven to one.",
-          "start_seconds": 13.125215,
-          "end_seconds": 16.840408
+          "text": "The final comparison still favours a moon, at twenty-seven to one.",
+          "start_seconds": 17.556372,
+          "end_seconds": 21.085805
         }
       ],
-      "start_seconds": 83.621134,
-      "end_seconds": 100.541542
+      "start_seconds": 104.250658,
+      "end_seconds": 125.416463
     },
     {
       "file": "07.wav",
-      "text": "Explore the papers and the evidence behind each finding in Big Paper Audit on GitHub.",
-      "sha256": "6c368b5c3ed79e49afeb5bacaa3401a9dc5b5bc4cdb850b0eac7e66cd867400d",
-      "frames": 108701,
-      "duration_seconds": 4.929751,
+      "text": "Each dot is one of the thousand papers we audited. Its colour shows the most serious error we found. Now the same papers move into groups by citation count. Of the hundred and eighty papers cited at least ten thousand times, seventy-eight had a material or critical error. Explore the papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+      "sha256": "31d31739379ceb5ff96c3bcda14b677f122e9babdc8e241316faeaec00a44d71",
+      "frames": 502507,
+      "duration_seconds": 22.789433,
       "sentence_cues": [
         {
-          "text": "Explore the papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+          "text": "Each dot is one of the thousand papers we audited.",
           "start_seconds": 0.044989,
-          "end_seconds": 4.849751
+          "end_seconds": 3.083628
+        },
+        {
+          "text": "Its colour shows the most serious error we found.",
+          "start_seconds": 3.303628,
+          "end_seconds": 6.484354
+        },
+        {
+          "text": "Now the same papers move into groups by citation count.",
+          "start_seconds": 6.704354,
+          "end_seconds": 10.365533
+        },
+        {
+          "text": "Of the hundred and eighty papers cited at least ten thousand times, seventy-eight had a material or critical error.",
+          "start_seconds": 10.585533,
+          "end_seconds": 17.639683
+        },
+        {
+          "text": "Explore the papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+          "start_seconds": 17.904671,
+          "end_seconds": 22.709433
         }
       ],
-      "start_seconds": 100.541542,
-      "end_seconds": 105.471293
+      "start_seconds": 125.416463,
+      "end_seconds": 148.205896
     }
   ]
 }

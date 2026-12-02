@@ -29,6 +29,7 @@ h2 {font-size: 1.2rem}
 p {line-height: 1.5}
 button {font: inherit; color: inherit; text-decoration: underline; text-underline-offset: .17em; border: 0; padding: .15rem 0; background: none; cursor: pointer; text-align: left}
 .byline {font-size: .92rem}
+.chart-views {display: flex; flex-wrap: wrap; gap: 1rem}
 @media (max-width: 440px) {nav {flex-wrap: wrap} audio {flex-basis: 100%}}
 </style>
 </head>
@@ -87,6 +88,20 @@ function buildChapters() {
       const date = dates.format(new Date(paper.citationDate));
       appendText(chapter, "p", item.author + " · " + item.journal + " · " + count +
         " citations in " + paper.citationSource + " on " + date).className = "byline";
+    }
+    if (i === filmData.scenes.length - 1) {
+      const views = document.createElement("div");
+      views.className = "chart-views";
+      const stops = [["Its colour", "View by error severity"], ["Of the 180 papers", "View by citation count"]];
+      for (const [phrase, label] of stops) {
+        const cue = scene.captions.find(c => c.text.startsWith(phrase));
+        if (cue) {
+          const view = appendText(views, "button", label);
+          view.type = "button";
+          view.addEventListener("click", () => { audio.currentTime = start + scene.lead + cue.start; });
+        }
+      }
+      chapter.append(views);
     }
     const words = scene.captions.map(c => c.text.replace(/\s+/g, " ")).join(" ");
     appendText(chapter, "p", words);

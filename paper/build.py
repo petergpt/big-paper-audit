@@ -143,7 +143,7 @@ def main():
         raise ValueError("The paper needs at least one selected case")
     rows = (
         ("papersWithPublicationFindings", "had errors.", "cobalt"),
-        ("papersWithMaterialOrCriticalPublicationFindings", "had material or critical errors.", "coral"),
+        ("papersWithMaterialOrCriticalPublicationFindings", "had serious errors (material or critical).", "coral"),
         ("papersWithCentralClaimWeakenedOrOverturned", "had an error that undermined a main conclusion.", "red"),
     )
     results = "".join(

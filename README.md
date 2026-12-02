@@ -21,9 +21,9 @@ Give your agent the illustrated paper and a DOI or file, then ask them to follow
 
 | Paper | Field | Citations | What the audit found |
 | --- | --- | ---: | --- |
-| [Comin & Hobijn](docs/cases/56.md) | Economics | 904 | Why do incomes differ across countries? The paper attributed at least 25% of the gap to delays in adopting technology. Its spreadsheet gives 15.45%. A second study used the larger figure. |
+| [Comin & Hobijn](docs/cases/56.md) | Economics | 904 | The authors studied when countries adopted technologies such as railways and telephones. They attributed at least 25% of the gap in income per person to those delays. Their fitted line and spreadsheet put the share at 15.5%. |
 | [Gelfand & Smith](docs/cases/37.md) | Statistics | 7,968 | Two statisticians compared ways to estimate probabilities. The answer in one test was 5%. The paper reported 15% for a method it judged inaccurate. Its formula gives 4.99%, and the method ranks first at equal sampling cost. |
-| [Fehr & Gächter](docs/cases/54.md) | Social science | 6,554 | Players in a shared-pot game could pay to punish each other. The paper said 74% of punishments went from above-average givers to below-average givers. The records give 58%, a narrower majority. |
+| [Fehr & Gächter](docs/cases/54.md) | Social science | 6,554 | In 74% of punishments, the punisher had given more to the pot than the recipient. Both could still be below average. The paper said 74% went from above the group average to below it. Only 58% did. |
 | [Davies et al.](docs/cases/67.md) | Materials science | 225 | A search for possible new materials reported over 10 billion four-ion candidates. Its code counted some combinations several times. Only 5.66 billion distinct combinations passed. |
 | [Teachey & Kipping](docs/cases/154.md) | Astronomy | 217 | Astronomers tested whether a distant planet had a moon. One comparison favoured a moon by 7,369 to 1. That value matches an older fit. The final fit still favours a moon, at 27 to 1. |
 
