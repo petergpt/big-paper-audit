@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>Big Paper Audit · The launch film</title>
 <style>
+@font-face {font-family: Newsreader; src: url("__DISPLAY_FONT__") format("truetype"); font-weight: 200 800}
 @font-face {font-family: Geist; src: url("__GEIST_FONT__") format("truetype"); font-weight: 100 900}
 @font-face {font-family: SourceSans; src: url("__CAPTION_FONT__") format("truetype"); font-weight: 200 900}
 * {box-sizing: border-box}
@@ -56,7 +57,7 @@ function tick() {
 }
 window.filmReady = Promise.all([
   document.fonts.load('500 40px Geist'), document.fonts.load('640 80px Geist'),
-  document.fonts.load('540 46px SourceSans')
+  document.fonts.load('540 46px SourceSans'), document.fonts.load('440 128px Newsreader')
 ]).then(() => {
   syncFrame();
   for (const name of ["seeked", "seeking", "pause", "loadedmetadata", "ended"]) {

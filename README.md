@@ -1,6 +1,6 @@
 # Big Paper Audit
 
-**In 97 of the 1,000 papers we audited, a material or critical error weakened or overturned a main claim.** Nearly half of all the papers had a material or critical error. About 85% had at least one error.
+**We audited 1,000 papers.** We found errors in about 85% of them. Nearly half had a serious error. In 97 papers, an error undermined a main conclusion.
 
 [Watch the film](media/launch.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/launch.html) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt)
 

@@ -1,9 +1,9 @@
 [
-  "In ninety-seven of the thousand papers we audited, a material or critical error weakened or overturned a main claim. Nearly half of all the papers had a material or critical error. Including smaller errors, about eighty-five per cent had at least one error. Let me show you five examples.",
+  "We audited one thousand papers. GPT-6.2 Astra reviewed every paper a second time. At API prices, the whole audit would cost about seven thousand dollars. We found errors in about eighty-five per cent of the papers. Nearly half had a serious error. In ninety-seven papers, an error undermined a main conclusion. Here are five examples.",
   "First, ecology. Do sheep outweigh all wild mammals, as one paper claims? Add land and marine mammals in the authors' own data. Wild mammals weigh sixty-one million tonnes. Sheep weigh thirty-nine million.",
   "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged. In a three-country test, a price update abroad moved one country's measured growth from zero to nearly twenty per cent.",
   "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year. Use the same provincial internet-user count throughout their calculation, and the estimate falls to three hundred and twenty-eight million.",
   "In materials science, a computer search counted thirty-two billion possible four-ion combinations. Some appeared several times. Counting each combination and ratio once leaves fewer than six billion.",
   "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one. The authors' final calculations still favoured the moon model, but by just twenty-seven to one.",
-  "At API prices, that’s about seven thousand dollars, or seven dollars per paper. Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub."
+  "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub."
 ]

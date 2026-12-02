@@ -29,7 +29,7 @@ from PIL import ImageFont
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "film-assets"
 CAPTION_FONT = "SourceSans3[wght].ttf"
-SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "sequence.js")
+SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "paper-world.js", "sequence.js")
 FPS = 24
 SCENES = ("The audit", "Ecology", "Economics", "Social science",
           "Materials science", "Astronomy", "Explore the audit")
@@ -182,6 +182,7 @@ def player_html(data, audio):
         "__FILM_DATA__": json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c"),
         "__FILM_JS__": scripts,
         "__GEIST_FONT__": data_url(ASSETS / "Geist[wght].ttf", "font/ttf"),
+        "__DISPLAY_FONT__": data_url(ASSETS / "Newsreader[opsz,wght].ttf", "font/ttf"),
         "__CAPTION_FONT__": data_url(ASSETS / CAPTION_FONT, "font/ttf"),
         "__AUDIO_URL__": data_url(audio, "audio/wav"),
     }

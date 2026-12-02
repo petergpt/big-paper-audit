@@ -1,102 +1,103 @@
 WEBVTT
 
-00:00:00.225 --> 00:00:03.156
-In 97 of the 1,000 papers we audited,
+00:00:00.225 --> 00:00:02.796
+We audited 1,000 papers.
 
-00:00:03.156 --> 00:00:06.660
-a material or critical error
-weakened or overturned a main claim.
+00:00:03.045 --> 00:00:06.981
+GPT-6.2 Astra reviewed every paper
+a second time.
 
-00:00:06.910 --> 00:00:10.303
-Nearly half of all the papers
-had a material or critical error.
+00:00:07.231 --> 00:00:11.642
+At API prices, the whole audit
+would cost about $7,000.
 
-00:00:10.553 --> 00:00:12.277
-Including smaller errors,
+00:00:11.892 --> 00:00:15.084
+We found errors in about 85% of the papers.
 
-00:00:12.277 --> 00:00:14.855
-about 85% had at least one error.
+00:00:15.334 --> 00:00:17.174
+Nearly half had a serious error.
 
-00:00:15.105 --> 00:00:17.067
-Let me show you five examples.
+00:00:17.424 --> 00:00:21.045
+In 97 papers, an error undermined
+a main conclusion.
 
-00:00:18.903 --> 00:00:20.368
+00:00:21.295 --> 00:00:23.048
+Here are 5 examples.
+
+00:00:24.903 --> 00:00:26.368
 First, ecology.
 
-00:00:20.548 --> 00:00:24.066
+00:00:26.548 --> 00:00:30.066
 Do sheep outweigh all wild mammals,
 as one paper claims?
 
-00:00:24.246 --> 00:00:27.292
+00:00:30.246 --> 00:00:33.292
 Add land and marine mammals in the authors’ own data.
 
-00:00:27.472 --> 00:00:30.054
+00:00:33.472 --> 00:00:36.054
 Wild mammals weigh 61 million tonnes.
 
-00:00:30.234 --> 00:00:32.312
+00:00:36.234 --> 00:00:38.312
 Sheep weigh 39 million.
 
-00:00:34.153 --> 00:00:36.785
+00:00:40.153 --> 00:00:42.785
 In economics, the Penn World Table paper said
 
-00:00:36.785 --> 00:00:39.948
+00:00:42.785 --> 00:00:45.948
 a new price survey would leave
 earlier growth rates unchanged.
 
-00:00:40.128 --> 00:00:42.589
+00:00:46.128 --> 00:00:48.589
 In a three-country test, a price update abroad
 
-00:00:42.589 --> 00:00:46.483
+00:00:48.589 --> 00:00:52.483
 moved one country’s measured growth
 from 0 to nearly 20%.
 
-00:00:48.320 --> 00:00:51.967
+00:00:54.320 --> 00:00:57.967
 In social science, researchers estimated
 that the Chinese government
 
-00:00:51.967 --> 00:00:56.098
+00:00:57.967 --> 00:01:02.098
 fabricated 448 million social media posts in one year.
 
-00:00:56.278 --> 00:00:59.982
+00:01:02.278 --> 00:01:05.982
 Use the same provincial internet-user count
 throughout their calculation,
 
-00:00:59.982 --> 00:01:03.108
+00:01:05.982 --> 00:01:09.108
 and the estimate falls to 328 million.
 
-00:01:04.945 --> 00:01:07.627
+00:01:10.945 --> 00:01:13.627
 In materials science, a computer search counted
 
-00:01:07.627 --> 00:01:10.291
+00:01:13.627 --> 00:01:16.291
 32 billion possible four-ion combinations.
 
-00:01:10.471 --> 00:01:12.163
+00:01:16.471 --> 00:01:18.163
 Some appeared several times.
 
-00:01:12.343 --> 00:01:16.186
+00:01:18.343 --> 00:01:22.186
 Counting each combination and ratio once
 leaves fewer than 6 billion.
 
-00:01:18.028 --> 00:01:20.659
+00:01:24.028 --> 00:01:26.659
 In astronomy, one comparison favoured a model
 
-00:01:20.659 --> 00:01:23.244
+00:01:26.659 --> 00:01:29.244
 with a distant moon by more than 7,000 to 1.
 
-00:01:23.424 --> 00:01:26.663
+00:01:29.424 --> 00:01:32.663
 The authors’ final calculations
 still favoured the moon model,
 
-00:01:26.663 --> 00:01:28.485
+00:01:32.663 --> 00:01:34.485
 but by just 27 to 1.
 
-00:01:29.850 --> 00:01:34.819
-At API prices, that’s about $7,000, or $7 per paper.
-
-00:01:35.164 --> 00:01:37.291
+00:01:35.850 --> 00:01:37.977
 Explore all 1,000 papers
 
-00:01:37.291 --> 00:01:41.063
+00:01:37.977 --> 00:01:41.749
 and the evidence behind each finding
 in Big Paper Audit on GitHub.
 

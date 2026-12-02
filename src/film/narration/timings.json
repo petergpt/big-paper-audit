@@ -1,38 +1,53 @@
 {
   "voice_id": "en_GB-alba-medium",
-  "script_sha256": "f1238ed9f1be0d29601b36a58d28f3057ad4a91c81dd40145043ae906e32da59",
+  "script_sha256": "ab34abc6557c1fa2863899ba99eb3fe060240ba9cde81dfceaafe99966e7a563",
   "sample_rate_hz": 22050,
   "channels": 1,
-  "total_seconds": 91.155193,
+  "total_seconds": 91.821769,
   "scenes": [
     {
       "file": "01.wav",
-      "text": "In ninety-seven of the thousand papers we audited, a material or critical error weakened or overturned a main claim. Nearly half of all the papers had a material or critical error. Including smaller errors, about eighty-five per cent had at least one error. Let me show you five examples.",
-      "sha256": "1c2d5231debaf91361254d42335c2f5b02e3e18af25103829c4580c4f8a9f0b9",
-      "frames": 374127,
-      "duration_seconds": 16.967211,
+      "text": "We audited one thousand papers. GPT-6.2 Astra reviewed every paper a second time. At API prices, the whole audit would cost about seven thousand dollars. We found errors in about eighty-five per cent of the papers. Nearly half had a serious error. In ninety-seven papers, an error undermined a main conclusion. Here are five examples.",
+      "sha256": "709bd1a8048bc8f6da7d44183409b56f6bee5f60e9aa14713666af47a5a4061c",
+      "frames": 506000,
+      "duration_seconds": 22.947846,
       "start_seconds": 0.0,
-      "end_seconds": 16.967211,
+      "end_seconds": 22.947846,
       "sentence_cues": [
         {
-          "text": "In ninety-seven of the thousand papers we audited, a material or critical error weakened or overturned a main claim.",
+          "text": "We audited one thousand papers.",
           "start_seconds": 0.044989,
-          "end_seconds": 6.479819
+          "end_seconds": 2.61551
         },
         {
-          "text": "Nearly half of all the papers had a material or critical error.",
-          "start_seconds": 6.729796,
-          "end_seconds": 10.122993
+          "text": "GPT-6.2 Astra reviewed every paper a second time.",
+          "start_seconds": 2.865488,
+          "end_seconds": 6.800998
         },
         {
-          "text": "Including smaller errors, about eighty-five per cent had at least one error.",
-          "start_seconds": 10.372971,
-          "end_seconds": 14.675147
+          "text": "At API prices, the whole audit would cost about seven thousand dollars.",
+          "start_seconds": 7.050975,
+          "end_seconds": 11.461633
         },
         {
-          "text": "Let me show you five examples.",
-          "start_seconds": 14.925125,
-          "end_seconds": 16.887211
+          "text": "We found errors in about eighty-five per cent of the papers.",
+          "start_seconds": 11.71161,
+          "end_seconds": 14.904354
+        },
+        {
+          "text": "Nearly half had a serious error.",
+          "start_seconds": 15.154331,
+          "end_seconds": 16.994286
+        },
+        {
+          "text": "In ninety-seven papers, an error undermined a main conclusion.",
+          "start_seconds": 17.244263,
+          "end_seconds": 20.864762
+        },
+        {
+          "text": "Here are five examples.",
+          "start_seconds": 21.114739,
+          "end_seconds": 22.867846
         }
       ]
     },
@@ -42,8 +57,8 @@
       "sha256": "09984b1d18b95c3055bee0be8214b9af0437acc92ab9b8e003fb3d34f443a7b3",
       "frames": 298431,
       "duration_seconds": 13.534286,
-      "start_seconds": 16.967211,
-      "end_seconds": 30.501497,
+      "start_seconds": 22.947846,
+      "end_seconds": 36.482132,
       "sentence_cues": [
         {
           "text": "First, ecology.",
@@ -78,8 +93,8 @@
       "sha256": "70936d82d9d2d4aa6ac9d5ab64f89e81e3778dde3cb0c27eaa62ad44c341f89e",
       "frames": 274623,
       "duration_seconds": 12.454558,
-      "start_seconds": 30.501497,
-      "end_seconds": 42.956054,
+      "start_seconds": 36.482132,
+      "end_seconds": 48.936689,
       "sentence_cues": [
         {
           "text": "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged.",
@@ -99,8 +114,8 @@
       "sha256": "ae64f854a065b2af2bcd363227622864b8197e9ac2bd19b5dd8a855cb2184559",
       "frames": 328832,
       "duration_seconds": 14.913016,
-      "start_seconds": 42.956054,
-      "end_seconds": 57.86907,
+      "start_seconds": 48.936689,
+      "end_seconds": 63.849705,
       "sentence_cues": [
         {
           "text": "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year.",
@@ -120,8 +135,8 @@
       "sha256": "877c3b906138c04ce6bee253ab56ac6eeb0269c5a94f0f2c68c68c08541467ef",
       "frames": 250622,
       "duration_seconds": 11.366077,
-      "start_seconds": 57.86907,
-      "end_seconds": 69.235147,
+      "start_seconds": 63.849705,
+      "end_seconds": 75.215782,
       "sentence_cues": [
         {
           "text": "In materials science, a computer search counted thirty-two billion possible four-ion combinations.",
@@ -146,8 +161,8 @@
       "sha256": "e799185855ec6949dc3ea3b30688c900386a1da97d851a9f354f950ce244b8d4",
       "frames": 233333,
       "duration_seconds": 10.581995,
-      "start_seconds": 69.235147,
-      "end_seconds": 79.817143,
+      "start_seconds": 75.215782,
+      "end_seconds": 85.797778,
       "sentence_cues": [
         {
           "text": "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one.",
@@ -163,22 +178,17 @@
     },
     {
       "file": "07.wav",
-      "text": "At API prices, that’s about seven thousand dollars, or seven dollars per paper. Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
-      "sha256": "be77d44fa643342afee9e84564e18401e495732530e5d97b970717d936fe14cd",
-      "frames": 250004,
-      "duration_seconds": 11.33805,
-      "start_seconds": 79.817143,
-      "end_seconds": 91.155193,
+      "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+      "sha256": "692b1ac3aa67c1b22b83741266b631ee2a60cb03ae11092f6316ae56abdfaa4f",
+      "frames": 132829,
+      "duration_seconds": 6.023991,
+      "start_seconds": 85.797778,
+      "end_seconds": 91.821769,
       "sentence_cues": [
         {
-          "text": "At API prices, that’s about seven thousand dollars, or seven dollars per paper.",
-          "start_seconds": 0.044989,
-          "end_seconds": 5.014059
-        },
-        {
           "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
-          "start_seconds": 5.359048,
-          "end_seconds": 11.25805
+          "start_seconds": 0.044989,
+          "end_seconds": 5.943991
         }
       ]
     }
