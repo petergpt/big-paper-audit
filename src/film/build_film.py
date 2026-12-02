@@ -31,9 +31,9 @@ ASSETS = HERE / "film-assets"
 CAPTION_FONT = "SourceSans3[wght].ttf"
 SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "paper-plot.js", "sequence.js")
 FPS = 24
-SCENES = ("The audit", "Statistics", "Economics", "Social science",
+SCENES = ("The audit", "Economics", "Statistics", "Social science",
           "Materials science", "Astronomy", "Explore the audit")
-CASE_IDS = (37, 56, 54, 67, 154)
+CASE_IDS = (56, 37, 54, 67, 154)
 REPO = "https://github.com/petergpt/big-paper-audit"
 CREDIT = "Alba synthetic voice, University of Edinburgh, CC BY 4.0. https://doi.org/10.7488/ds/2506"
 

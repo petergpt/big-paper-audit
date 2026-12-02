@@ -1,24 +1,21 @@
 function makeSequence(data) {
   const {cream, cobalt, coral, red} = M.c;
   const drawPaper = makePaperFrames(data);
-  const names = [
-    "we audited", "gpt-6.2 astra", "seven thousand dollars", "about eighty-five",
-    "nearly half", "in ninety-seven", "here are five examples"
-  ];
+  const names = ["roster", "models", "any", "material", "main"];
   const cues = data.openingSync.cues;
   if (cues.length !== names.length || cues.some((cue, i) =>
-    cue.text.toLowerCase() !== names[i] || !Number.isFinite(cue.seconds) ||
+    cue.text !== names[i] || !Number.isFinite(cue.seconds) ||
     (i > 0 && cue.seconds <= cues[i - 1].seconds))) {
-    throw new Error("Expected the seven opening cues in narration order");
+    throw new Error("Expected opening cues in order: roster, models, any, material, main");
   }
 
-  const [, modelsAt, costAt, anyAt, seriousAt, mainAt] = cues.map(c => c.seconds);
+  const [, modelsAt, anyAt, materialAt, mainAt] = cues.map(c => c.seconds);
   const total = data.papers.length;
   const format = n => n.toLocaleString("en-US");
   const rows = [
-    ["any", "had an error, including minor ones", anyAt, cobalt, cream],
-    ["serious", "had a material or critical error", seriousAt, coral, red],
-    ["main", "had a main conclusion undermined", mainAt, red, cream]
+    ["any", "Any error", anyAt, cobalt, cream],
+    ["serious", "Material or critical error", materialAt, coral, red],
+    ["main", "Error undermined a main conclusion", mainAt, red, cream]
   ].map(([key, label, start, fill, dots]) => ({
     count: data.papers.filter(p => p[key]).length, label, start, fill, dots
   }));
@@ -26,17 +23,15 @@ function makeSequence(data) {
   function opening(ctx, t) {
     M.text(ctx, "Big Paper Audit", 1216, 71, 42, {weight: 760, align: "right"});
 
+    // Keep the roster visible during the audio lead for the video thumbnail.
     // Bring the study's stacked heading up to make room for its shared count axis.
     const compact = M.ease(t, anyAt - .60, anyAt);
     M.text(ctx, "We audited", 64, M.lerp(238, 76, compact), M.lerp(72, 52, compact), {weight: 700});
     M.text(ctx, format(total) + " papers", 59, M.lerp(378, 170, compact), M.lerp(132, 103, compact), {weight: 800});
-    if (t >= modelsAt && t < anyAt - .60) {
-      const showCost = t >= costAt;
-      const start = showCost ? costAt : modelsAt;
-      const end = showCost ? anyAt - .60 : costAt;
+    if (t >= modelsAt && t < anyAt) {
       ctx.save();
-      ctx.globalAlpha *= M.ease(t, start, start + .16) * (1 - M.ease(t, end - .15, end));
-      M.text(ctx, showCost ? "An estimated $7,000" : "GPT-6.2 Astra and Sol", 66, 466, 42,
+      ctx.globalAlpha *= M.ease(t, modelsAt, modelsAt + .16) * (1 - compact);
+      M.text(ctx, "GPT-6.2 Astra and Sol  ·  Estimated cost $7,000", 66, 466, 42,
         {color: red, weight: 650});
       ctx.restore();
     }

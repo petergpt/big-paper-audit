@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 # Both layouts plot the same nested paper counts on a common scale.
 ROWS = (
-    ("any", "#253fa2", "#fff1dd", "had an error, including minor ones", ("had an error, including", "minor ones")),
-    ("serious", "#f07962", "#b53a30", "had a material or critical error", ("had a material or", "critical error")),
-    ("main", "#b53a30", "#fff1dd", "had a main conclusion undermined",
-     ("had a main conclusion", "undermined")),
+    ("any", "#253fa2", "#fff1dd", "Any error", ("Any error",)),
+    ("serious", "#f07962", "#b53a30", "Material or critical error", ("Material or critical error",)),
+    ("main", "#b53a30", "#fff1dd", "Error undermined a main conclusion",
+     ("Error undermined", "a main conclusion")),
 )
 
 
@@ -54,10 +54,10 @@ def mobile_overview(papers):
     counts = [sum(p[key] for p in papers) for key, *_ in ROWS]
     description = "; ".join(f"{count} {' '.join(row[4])}" for row, count in zip(ROWS, counts))
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="328" viewBox="0 0 320 328" role="img" aria-labelledby="title desc">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="288" viewBox="0 0 320 288" role="img" aria-labelledby="title desc">',
         f'<title id="title">Of {total:,} audited papers</title>',
         f'<desc id="desc">{escape(description)}. Each bar uses the same scale.</desc>',
-        '<rect width="320" height="328" fill="#fff1dd"/>',
+        '<rect width="320" height="288" fill="#fff1dd"/>',
         '<g font-family="Arial, Helvetica, sans-serif" fill="#253fa2">',
         f'<text x="12" y="38" font-size="25" font-weight="700">Of {total:,} audited papers</text>',
     ]
@@ -70,8 +70,8 @@ def mobile_overview(papers):
         bar_y = y + (len(lines) - 1) * 21 + 9
         parts.append(f'<rect x="12" y="{bar_y}" width="{296 * count / total:.2f}" height="13" fill="url(#ink{i})"/>')
         y = bar_y + 52
-    parts.append('<path d="M12 296h296" stroke="#253fa2"/><text x="12" y="316" font-size="16">0</text>'
-                 f'<text x="308" y="316" text-anchor="end" font-size="16">{total:,} papers</text></g></svg>')
+    parts.append('<path d="M12 257h296" stroke="#253fa2"/><text x="12" y="278" font-size="16">0</text>'
+                 f'<text x="308" y="278" text-anchor="end" font-size="16">{total:,} papers</text></g></svg>')
     return '\n'.join(parts) + '\n'
 
 

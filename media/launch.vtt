@@ -1,122 +1,134 @@
 WEBVTT
 
-00:00:00.245 --> 00:00:02.021
+00:00:00.260 --> 00:00:01.839
 We audited 1,000 papers
 
-00:00:02.021 --> 00:00:04.678
+00:00:01.839 --> 00:00:04.462
 with GPT-6.2 Astra and Sol.
 
-00:00:04.951 --> 00:00:07.676
-The estimated cost was $7,000.
+00:00:04.785 --> 00:00:07.152
+855 had errors.
 
-00:00:07.950 --> 00:00:09.552
-Counting minor errors,
+00:00:07.437 --> 00:00:10.467
+446 had serious errors.
 
-00:00:09.552 --> 00:00:12.638
-we found mistakes in 855 papers.
-
-00:00:13.264 --> 00:00:15.853
-Of those, 446
-
-00:00:15.853 --> 00:00:17.648
-had a material or critical error.
-
-00:00:17.951 --> 00:00:21.159
+00:00:10.770 --> 00:00:13.979
 In 97, an error undermined a main conclusion.
 
-00:00:21.444 --> 00:00:23.615
-Here are 5 findings from the audit.
+00:00:14.252 --> 00:00:16.230
+Here are 5 audit findings.
 
-00:00:25.480 --> 00:00:28.626
-This statistics paper has nearly 8,000 citations.
+00:00:18.418 --> 00:00:20.865
+Why are some countries richer than others?
 
-00:00:28.876 --> 00:00:31.134
-It judged a sampling method inaccurate.
+00:00:21.080 --> 00:00:23.275
+Two economists attributed at least 25%
 
-00:00:31.350 --> 00:00:33.105
-The target was 5%.
+00:00:23.275 --> 00:00:24.853
+of the gap in income per person
 
-00:00:33.343 --> 00:00:34.956
-The paper reported 15%.
+00:00:24.853 --> 00:00:26.746
+to delays in adopting new technology.
 
-00:00:35.195 --> 00:00:38.203
+00:00:26.961 --> 00:00:29.770
+Their spreadsheet puts the share at 15%.
+
+00:00:30.008 --> 00:00:32.159
+A second study used the larger figure.
+
+00:00:34.277 --> 00:00:35.926
+Two statisticians compared ways
+
+00:00:35.926 --> 00:00:38.492
+to estimate probabilities from random samples.
+
+00:00:38.706 --> 00:00:41.237
+The answer in one test was 5%.
+
+00:00:41.449 --> 00:00:44.166
+They reported that one method gave 15%.
+
+00:00:44.404 --> 00:00:47.412
 Its own formula gives 4.99%.
 
-00:00:38.441 --> 00:00:39.996
-At a matched draw budget,
+00:00:47.632 --> 00:00:49.304
+With the same number of draws,
 
-00:00:39.996 --> 00:00:41.799
-the accuracy ranking reverses.
+00:00:49.304 --> 00:00:50.976
+the method they judged inaccurate
 
-00:00:43.723 --> 00:00:46.219
-An economics paper attributed at least 25%
+00:00:50.976 --> 00:00:52.857
+was the most accurate in this test.
 
-00:00:46.219 --> 00:00:47.716
-of the income gap between countries
+00:00:54.756 --> 00:00:57.369
+In a game, players put money into a shared pot
 
-00:00:47.716 --> 00:00:49.408
-to delays in adopting technology.
+00:00:57.369 --> 00:00:58.959
+and could pay to punish each other.
 
-00:00:49.657 --> 00:00:52.431
-Its graph and spreadsheet give about 15%.
+00:00:59.178 --> 00:01:02.417
+The paper said that in 74% of punishments,
 
-00:00:54.650 --> 00:00:56.159
-A cooperation study said that
+00:01:02.417 --> 00:01:04.136
+someone who gave above the group average
 
-00:00:56.159 --> 00:00:58.643
-in 74% of punishments,
+00:01:04.136 --> 00:01:05.638
+punished someone below it.
 
-00:00:58.643 --> 00:00:59.932
-an above-average contributor
+00:01:05.853 --> 00:01:07.815
+We counted 58%.
 
-00:00:59.932 --> 00:01:01.743
-punished someone below average.
+00:01:08.088 --> 00:01:10.631
+Most punishments still fit that pattern.
 
-00:01:01.958 --> 00:01:04.094
-The records give 58%.
+00:01:10.846 --> 00:01:13.353
+Players gave more when punishment was possible.
 
-00:01:04.325 --> 00:01:06.368
-A majority still fits that pattern,
+00:01:15.252 --> 00:01:17.714
+A chemistry team searching for new materials
 
-00:01:06.368 --> 00:01:07.692
-but a much smaller one.
+00:01:17.714 --> 00:01:20.152
+reported that over 10 billion combinations
 
-00:01:09.585 --> 00:01:11.048
-A materials search counted
+00:01:20.152 --> 00:01:22.427
+of four ions passed its screening rules.
 
-00:01:11.048 --> 00:01:13.598
-over 32 billion four-ion combinations.
+00:01:22.637 --> 00:01:24.239
+The code counted the same ions
 
-00:01:13.825 --> 00:01:16.426
-Its code counted the same ions in the same proportions
+00:01:24.239 --> 00:01:26.129
+in the same proportions more than once.
 
-00:01:16.426 --> 00:01:18.167
-under different lists of elements.
-
-00:01:18.417 --> 00:01:20.286
+00:01:26.333 --> 00:01:28.167
 Counting each combination once
 
-00:01:20.286 --> 00:01:22.004
-leaves fewer than 6 billion.
+00:01:28.167 --> 00:01:30.569
+leaves 5.7 billion candidates.
 
-00:01:23.916 --> 00:01:26.702
-In one comparison, an astronomy paper reported
+00:01:32.438 --> 00:01:35.480
+Was there a moon orbiting a planet
+outside our solar system?
 
-00:01:26.702 --> 00:01:29.268
-evidence for a moon of over 7,000 to 1.
+00:01:35.720 --> 00:01:37.960
+In one comparison of starlight measurements,
 
-00:01:29.866 --> 00:01:32.512
-That table entry matches an earlier model fit.
+00:01:37.960 --> 00:01:40.097
+astronomers reported that the evidence
 
-00:01:32.731 --> 00:01:35.038
-The final fit gives 27 to 1.
+00:01:40.097 --> 00:01:42.395
+favoured a moon by over 7,000 to 1.
 
-00:01:35.264 --> 00:01:38.019
-The moon still leads, with much weaker support.
+00:01:42.621 --> 00:01:45.303
+That number matches an earlier calculation.
 
-00:01:39.472 --> 00:01:42.351
-Explore the papers and the evidence behind each finding
+00:01:45.541 --> 00:01:49.198
+Their final result still favours a moon,
+at 27 to 1.
 
-00:01:42.351 --> 00:01:44.197
+00:01:50.638 --> 00:01:53.517
+Explore the papers and the evidence
+behind each finding
+
+00:01:53.517 --> 00:01:55.363
 in Big Paper Audit on GitHub.
 

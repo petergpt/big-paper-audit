@@ -1,331 +1,219 @@
 {
   "file": "01.wav",
-  "sha256": "189874cb2eefdcef443db9ba9c274481ef06ddaea6ea76df04ff8c12f073dc89",
+  "sha256": "d4399cc2356b9060b72918f807e2abbd8d35106a50a2b2792ba4fb33e12a40ff",
   "sample_rate_hz": 22050,
   "cues": [
     {
-      "text": "we audited",
+      "text": "roster",
       "basis": "Piper phoneme alignment for “We audited”",
-      "sample": 1436,
-      "seconds": 0.065125
+      "sample": 1760,
+      "seconds": 0.079819
     },
     {
-      "text": "gpt-6.2 astra",
+      "text": "models",
       "basis": "Piper phoneme alignment for “GPT-6.2 Astra”",
-      "sample": 44956,
-      "seconds": 2.038821
+      "sample": 40928,
+      "seconds": 1.856145
     },
     {
-      "text": "seven thousand dollars",
-      "basis": "Piper phoneme alignment for “seven thousand dollars”",
-      "sample": 136170,
-      "seconds": 6.17551
+      "text": "any",
+      "basis": "Piper phoneme alignment for “Eight hundred”",
+      "sample": 101541,
+      "seconds": 4.605034
     },
     {
-      "text": "about eighty-five",
-      "basis": "Piper phoneme alignment for “eight hundred and fifty-five”",
-      "sample": 231224,
-      "seconds": 10.486349
+      "text": "material",
+      "basis": "Piper phoneme alignment for “Four hundred”",
+      "sample": 160015,
+      "seconds": 7.256916
     },
     {
-      "text": "nearly half",
-      "basis": "Piper phoneme alignment for “four hundred and forty-six”",
-      "sample": 308735,
-      "seconds": 14.001587
-    },
-    {
-      "text": "in ninety-seven",
+      "text": "main",
       "basis": "Piper phoneme alignment for “In ninety-seven”",
-      "sample": 391850,
-      "seconds": 17.770975
-    },
-    {
-      "text": "here are five examples",
-      "basis": "Piper phoneme alignment for “Here are five findings”",
-      "sample": 468871,
-      "seconds": 21.263991
+      "sample": 233519,
+      "seconds": 10.590431
     }
   ],
   "word_marks": [
     {
       "text": "We",
-      "sample": 1436,
-      "seconds": 0.065125
+      "sample": 1760,
+      "seconds": 0.079819
     },
     {
       "text": "audited",
-      "sample": 5788,
-      "seconds": 0.262494
+      "sample": 6112,
+      "seconds": 0.277188
     },
     {
-      "text": "one",
-      "sample": 15516,
-      "seconds": 0.703673
+      "text": "a",
+      "sample": 15072,
+      "seconds": 0.683537
     },
     {
       "text": "thousand",
-      "sample": 20636,
-      "seconds": 0.935873
+      "sample": 16864,
+      "seconds": 0.764807
     },
     {
       "text": "papers",
-      "sample": 29084,
-      "seconds": 1.319002
+      "sample": 25568,
+      "seconds": 1.159546
     },
     {
       "text": "with",
-      "sample": 40604,
-      "seconds": 1.841451
+      "sample": 36576,
+      "seconds": 1.658776
     },
     {
       "text": "GPT-6.2",
-      "sample": 44956,
-      "seconds": 2.038821
+      "sample": 40928,
+      "seconds": 1.856145
     },
     {
       "text": "Astra",
-      "sample": 78748,
-      "seconds": 3.571338
+      "sample": 73952,
+      "seconds": 3.353832
     },
     {
       "text": "and",
-      "sample": 86684,
-      "seconds": 3.931247
+      "sample": 82400,
+      "seconds": 3.736961
     },
     {
       "text": "Sol.",
-      "sample": 90524,
-      "seconds": 4.105397
+      "sample": 86496,
+      "seconds": 3.922721
     },
     {
-      "text": "The",
-      "sample": 105194,
-      "seconds": 4.770703
-    },
-    {
-      "text": "estimated",
-      "sample": 108778,
-      "seconds": 4.933243
-    },
-    {
-      "text": "cost",
-      "sample": 125162,
-      "seconds": 5.676281
-    },
-    {
-      "text": "was",
-      "sample": 133098,
-      "seconds": 6.03619
-    },
-    {
-      "text": "seven",
-      "sample": 136170,
-      "seconds": 6.17551
-    },
-    {
-      "text": "thousand",
-      "sample": 144362,
-      "seconds": 6.547029
-    },
-    {
-      "text": "dollars.",
-      "sample": 152554,
-      "seconds": 6.918549
-    },
-    {
-      "text": "Counting",
-      "sample": 171320,
-      "seconds": 7.769615
-    },
-    {
-      "text": "minor",
-      "sample": 179768,
-      "seconds": 8.152744
-    },
-    {
-      "text": "errors,",
-      "sample": 187960,
-      "seconds": 8.524263
-    },
-    {
-      "text": "we",
-      "sample": 206648,
-      "seconds": 9.371791
-    },
-    {
-      "text": "found",
-      "sample": 210488,
-      "seconds": 9.545941
-    },
-    {
-      "text": "mistakes",
-      "sample": 216888,
-      "seconds": 9.83619
-    },
-    {
-      "text": "in",
-      "sample": 227896,
-      "seconds": 10.33542
-    },
-    {
-      "text": "eight",
-      "sample": 231224,
-      "seconds": 10.486349
+      "text": "Eight",
+      "sample": 101541,
+      "seconds": 4.605034
     },
     {
       "text": "hundred",
-      "sample": 235576,
-      "seconds": 10.683719
+      "sample": 107173,
+      "seconds": 4.860454
     },
     {
       "text": "and",
-      "sample": 244280,
-      "seconds": 11.078458
+      "sample": 117157,
+      "seconds": 5.313243
     },
     {
       "text": "fifty-five",
-      "sample": 247352,
-      "seconds": 11.217778
-    },
-    {
-      "text": "papers.",
-      "sample": 261944,
-      "seconds": 11.879546
-    },
-    {
-      "text": "Of",
-      "sample": 288511,
-      "seconds": 13.084399
-    },
-    {
-      "text": "those,",
-      "sample": 292351,
-      "seconds": 13.258549
-    },
-    {
-      "text": "four",
-      "sample": 308735,
-      "seconds": 14.001587
-    },
-    {
-      "text": "hundred",
-      "sample": 313855,
-      "seconds": 14.233787
-    },
-    {
-      "text": "and",
-      "sample": 324351,
-      "seconds": 14.709796
-    },
-    {
-      "text": "forty-six",
-      "sample": 329471,
-      "seconds": 14.941995
+      "sample": 120741,
+      "seconds": 5.475782
     },
     {
       "text": "had",
-      "sample": 345599,
-      "seconds": 15.673424
+      "sample": 137637,
+      "seconds": 6.242041
     },
     {
-      "text": "a",
-      "sample": 349951,
-      "seconds": 15.870794
+      "text": "errors.",
+      "sample": 142245,
+      "seconds": 6.45102
     },
     {
-      "text": "material",
-      "sample": 351231,
-      "seconds": 15.928844
+      "text": "Four",
+      "sample": 160015,
+      "seconds": 7.256916
     },
     {
-      "text": "or",
-      "sample": 363519,
-      "seconds": 16.486122
+      "text": "hundred",
+      "sample": 165135,
+      "seconds": 7.489116
     },
     {
-      "text": "critical",
-      "sample": 366591,
-      "seconds": 16.625442
+      "text": "and",
+      "sample": 174607,
+      "seconds": 7.918685
     },
     {
-      "text": "error.",
-      "sample": 377599,
-      "seconds": 17.124671
+      "text": "forty-six",
+      "sample": 178959,
+      "seconds": 8.116054
+    },
+    {
+      "text": "had",
+      "sample": 196879,
+      "seconds": 8.928753
+    },
+    {
+      "text": "serious",
+      "sample": 201743,
+      "seconds": 9.149342
+    },
+    {
+      "text": "errors.",
+      "sample": 211215,
+      "seconds": 9.578912
     },
     {
       "text": "In",
-      "sample": 391850,
-      "seconds": 17.770975
+      "sample": 233519,
+      "seconds": 10.590431
     },
     {
       "text": "ninety-seven,",
-      "sample": 394666,
-      "seconds": 17.898685
+      "sample": 236335,
+      "seconds": 10.718141
     },
     {
       "text": "an",
-      "sample": 417706,
-      "seconds": 18.943583
+      "sample": 259375,
+      "seconds": 11.763039
     },
     {
       "text": "error",
-      "sample": 421546,
-      "seconds": 19.117732
+      "sample": 263215,
+      "seconds": 11.937188
     },
     {
       "text": "undermined",
-      "sample": 426410,
-      "seconds": 19.338322
+      "sample": 268079,
+      "seconds": 12.157778
     },
     {
       "text": "a",
-      "sample": 439466,
-      "seconds": 19.930431
+      "sample": 281135,
+      "seconds": 12.749887
     },
     {
       "text": "main",
-      "sample": 441770,
-      "seconds": 20.034921
+      "sample": 283439,
+      "seconds": 12.854376
     },
     {
       "text": "conclusion.",
-      "sample": 447402,
-      "seconds": 20.29034
+      "sample": 289071,
+      "seconds": 13.109796
     },
     {
       "text": "Here",
-      "sample": 468871,
-      "seconds": 21.263991
+      "sample": 310284,
+      "seconds": 14.071837
     },
     {
       "text": "are",
-      "sample": 475527,
-      "seconds": 21.56585
+      "sample": 316428,
+      "seconds": 14.350476
     },
     {
       "text": "five",
-      "sample": 478087,
-      "seconds": 21.68195
+      "sample": 319756,
+      "seconds": 14.501406
     },
     {
-      "text": "findings",
-      "sample": 484999,
-      "seconds": 21.99542
+      "text": "audit",
+      "sample": 328972,
+      "seconds": 14.919365
     },
     {
-      "text": "from",
-      "sample": 496007,
-      "seconds": 22.494649
-    },
-    {
-      "text": "the",
-      "sample": 499335,
-      "seconds": 22.645578
-    },
-    {
-      "text": "audit.",
-      "sample": 502663,
-      "seconds": 22.796508
+      "text": "findings.",
+      "sample": 335884,
+      "seconds": 15.232834
     }
   ]
 }

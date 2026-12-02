@@ -20,7 +20,7 @@ body {margin:0;}
 .result-row .mark {height:2.5mm;}
 #case-title {font-size:10pt; padding:2.2mm 0; break-after:avoid;}
 
-.selected-case {grid-template-columns:1.15fr .85fr; padding:4mm 0;gap:2.6mm 5mm;break-inside:avoid;}
+.selected-case {grid-template-columns:1.25fr .75fr; padding:3mm 0;gap:2mm 5mm;break-inside:avoid;}
 .selected-case h3 {font-size:18pt;margin-bottom:1.8mm;}
 .selected-case .case-copy p {line-height:1.35;margin-top:1.4mm;}
 #case-54 {break-before:page;}

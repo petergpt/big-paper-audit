@@ -2,211 +2,226 @@
   "scenes": [
     [
       {
-        "start": 0.065,
-        "end": 1.841,
+        "start": 0.08,
+        "end": 1.659,
         "text": "We audited 1,000 papers"
       },
       {
-        "start": 1.841,
-        "end": 4.498,
+        "start": 1.659,
+        "end": 4.282,
         "text": "with GPT-6.2 Astra and Sol."
       },
       {
-        "start": 4.771,
-        "end": 7.496,
-        "text": "The estimated cost was $7,000."
+        "start": 4.605,
+        "end": 6.972,
+        "text": "855 had errors."
       },
       {
-        "start": 7.77,
-        "end": 9.372,
-        "text": "Counting minor errors,"
+        "start": 7.257,
+        "end": 10.287,
+        "text": "446 had serious errors."
       },
       {
-        "start": 9.372,
-        "end": 12.458,
-        "text": "we found mistakes in 855 papers."
-      },
-      {
-        "start": 13.084,
-        "end": 15.673,
-        "text": "Of those, 446"
-      },
-      {
-        "start": 15.673,
-        "end": 17.468,
-        "text": "had a material or critical error."
-      },
-      {
-        "start": 17.771,
-        "end": 20.979,
+        "start": 10.59,
+        "end": 13.799,
         "text": "In 97, an error undermined a main conclusion."
       },
       {
-        "start": 21.264,
-        "end": 23.435,
-        "text": "Here are 5 findings from the audit."
+        "start": 14.072,
+        "end": 16.05,
+        "text": "Here are 5 audit findings."
       }
     ],
     [
       {
-        "start": 0.08,
-        "end": 3.226,
-        "text": "This statistics paper has nearly 8,000 citations."
+        "start": 0.393,
+        "end": 2.84,
+        "text": "Why are some countries richer than others?"
       },
       {
-        "start": 3.476,
-        "end": 5.734,
-        "text": "It judged a sampling method inaccurate."
+        "start": 3.055,
+        "end": 5.25,
+        "text": "Two economists attributed at least 25%"
       },
       {
-        "start": 5.95,
-        "end": 7.705,
-        "text": "The target was 5%."
+        "start": 5.25,
+        "end": 6.828,
+        "text": "of the gap in income per person"
       },
       {
-        "start": 7.943,
-        "end": 9.556,
-        "text": "The paper reported 15%."
+        "start": 6.828,
+        "end": 8.721,
+        "text": "to delays in adopting new technology."
       },
       {
-        "start": 9.795,
-        "end": 12.803,
+        "start": 8.936,
+        "end": 11.745,
+        "text": "Their spreadsheet puts the share at 15%."
+      },
+      {
+        "start": 11.983,
+        "end": 14.134,
+        "text": "A second study used the larger figure."
+      }
+    ],
+    [
+      {
+        "start": 0.335,
+        "end": 1.984,
+        "text": "Two statisticians compared ways"
+      },
+      {
+        "start": 1.984,
+        "end": 4.55,
+        "text": "to estimate probabilities from random samples."
+      },
+      {
+        "start": 4.764,
+        "end": 7.295,
+        "text": "The answer in one test was 5%."
+      },
+      {
+        "start": 7.507,
+        "end": 10.224,
+        "text": "They reported that one method gave 15%."
+      },
+      {
+        "start": 10.462,
+        "end": 13.47,
         "text": "Its own formula gives 4.99%."
       },
       {
-        "start": 13.041,
-        "end": 14.596,
-        "text": "At a matched draw budget,"
+        "start": 13.69,
+        "end": 15.362,
+        "text": "With the same number of draws,"
       },
       {
-        "start": 14.596,
-        "end": 16.399,
-        "text": "the accuracy ranking reverses."
+        "start": 15.362,
+        "end": 17.034,
+        "text": "the method they judged inaccurate"
+      },
+      {
+        "start": 17.034,
+        "end": 18.915,
+        "text": "was the most accurate in this test."
       }
     ],
     [
       {
-        "start": 0.115,
-        "end": 2.611,
-        "text": "An economics paper attributed at least 25%"
+        "start": 0.106,
+        "end": 2.719,
+        "text": "In a game, players put money into a shared pot"
       },
       {
-        "start": 2.611,
-        "end": 4.108,
-        "text": "of the income gap between countries"
+        "start": 2.719,
+        "end": 4.309,
+        "text": "and could pay to punish each other."
       },
       {
-        "start": 4.108,
-        "end": 5.8,
-        "text": "to delays in adopting technology."
+        "start": 4.528,
+        "end": 7.767,
+        "text": "The paper said that in 74% of punishments,"
       },
       {
-        "start": 6.049,
-        "end": 8.823,
-        "text": "Its graph and spreadsheet give about 15%."
-      }
-    ],
-    [
-      {
-        "start": 0.417,
-        "end": 1.926,
-        "text": "A cooperation study said that"
+        "start": 7.767,
+        "end": 9.486,
+        "text": "someone who gave above the group average"
       },
       {
-        "start": 1.926,
-        "end": 4.41,
-        "text": "in 74% of punishments,"
+        "start": 9.486,
+        "end": 10.988,
+        "text": "punished someone below it."
       },
       {
-        "start": 4.41,
-        "end": 5.699,
-        "text": "an above-average contributor"
+        "start": 11.203,
+        "end": 13.165,
+        "text": "We counted 58%."
       },
       {
-        "start": 5.699,
-        "end": 7.51,
-        "text": "punished someone below average."
+        "start": 13.438,
+        "end": 15.981,
+        "text": "Most punishments still fit that pattern."
       },
       {
-        "start": 7.725,
-        "end": 9.861,
-        "text": "The records give 58%."
-      },
-      {
-        "start": 10.092,
-        "end": 12.135,
-        "text": "A majority still fits that pattern,"
-      },
-      {
-        "start": 12.135,
-        "end": 13.459,
-        "text": "but a much smaller one."
+        "start": 16.196,
+        "end": 18.703,
+        "text": "Players gave more when punishment was possible."
       }
     ],
     [
       {
         "start": 0.102,
-        "end": 1.565,
-        "text": "A materials search counted"
+        "end": 2.564,
+        "text": "A chemistry team searching for new materials"
       },
       {
-        "start": 1.565,
-        "end": 4.115,
-        "text": "over 32 billion four-ion combinations."
+        "start": 2.564,
+        "end": 5.002,
+        "text": "reported that over 10 billion combinations"
       },
       {
-        "start": 4.342,
-        "end": 6.943,
-        "text": "Its code counted the same ions in the same proportions"
+        "start": 5.002,
+        "end": 7.277,
+        "text": "of four ions passed its screening rules."
       },
       {
-        "start": 6.943,
-        "end": 8.684,
-        "text": "under different lists of elements."
+        "start": 7.487,
+        "end": 9.089,
+        "text": "The code counted the same ions"
       },
       {
-        "start": 8.934,
-        "end": 10.803,
+        "start": 9.089,
+        "end": 10.979,
+        "text": "in the same proportions more than once."
+      },
+      {
+        "start": 11.183,
+        "end": 13.017,
         "text": "Counting each combination once"
       },
       {
-        "start": 10.803,
-        "end": 12.521,
-        "text": "leaves fewer than 6 billion."
+        "start": 13.017,
+        "end": 15.419,
+        "text": "leaves 5.7 billion candidates."
       }
     ],
     [
       {
-        "start": 0.099,
-        "end": 2.885,
-        "text": "In one comparison, an astronomy paper reported"
+        "start": 0.08,
+        "end": 3.122,
+        "text": "Was there a moon orbiting a planet\noutside our solar system?"
       },
       {
-        "start": 2.885,
-        "end": 5.451,
-        "text": "evidence for a moon of over 7,000 to 1."
+        "start": 3.362,
+        "end": 5.602,
+        "text": "In one comparison of starlight measurements,"
       },
       {
-        "start": 6.049,
-        "end": 8.695,
-        "text": "That table entry matches an earlier model fit."
+        "start": 5.602,
+        "end": 7.739,
+        "text": "astronomers reported that the evidence"
       },
       {
-        "start": 8.914,
-        "end": 11.221,
-        "text": "The final fit gives 27 to 1."
+        "start": 7.739,
+        "end": 10.037,
+        "text": "favoured a moon by over 7,000 to 1."
       },
       {
-        "start": 11.447,
-        "end": 14.202,
-        "text": "The moon still leads, with much weaker support."
+        "start": 10.263,
+        "end": 12.945,
+        "text": "That number matches an earlier calculation."
+      },
+      {
+        "start": 13.183,
+        "end": 16.84,
+        "text": "Their final result still favours a moon,\nat 27 to 1."
       }
     ],
     [
       {
         "start": 0.125,
         "end": 3.004,
-        "text": "Explore the papers and the evidence behind each finding"
+        "text": "Explore the papers and the evidence\nbehind each finding"
       },
       {
         "start": 3.004,

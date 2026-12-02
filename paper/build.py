@@ -142,9 +142,9 @@ def main():
     if not case_ids:
         raise ValueError("The paper needs at least one selected case")
     rows = (
-        ("papersWithPublicationFindings", "had at least one error, counting minor ones.", "cobalt"),
-        ("papersWithMaterialOrCriticalPublicationFindings", "of those had material or critical errors.", "coral"),
-        ("papersWithCentralClaimWeakenedOrOverturned", "of those had an error that undermined a main conclusion.", "red"),
+        ("papersWithPublicationFindings", "had errors.", "cobalt"),
+        ("papersWithMaterialOrCriticalPublicationFindings", "had material or critical errors.", "coral"),
+        ("papersWithCentralClaimWeakenedOrOverturned", "had an error that undermined a main conclusion.", "red"),
     )
     results = "".join(
         f'<div class="result-row"><strong>{counts[key]}</strong><span>{label}</span>'

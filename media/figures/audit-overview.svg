@@ -6,14 +6,14 @@
 <text x="34" y="66" font-size="47" font-weight="700">We audited 1,000 papers.</text>
 <pattern id="ink0" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#253fa2"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#fff1dd" stroke-width="2" stroke-linecap="round"/></pattern>
 <text x="35" y="128" font-size="34" font-weight="700">855</text>
-<text x="116" y="128" font-size="26">had an error, including minor ones</text>
+<text x="116" y="128" font-size="26">Any error</text>
 <rect x="36" y="143" width="707.94" height="25" fill="url(#ink0)"/>
 <pattern id="ink1" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f07962"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#b53a30" stroke-width="2" stroke-linecap="round"/></pattern>
 <text x="35" y="229" font-size="34" font-weight="700">446</text>
-<text x="116" y="229" font-size="26">had a material or critical error</text>
+<text x="116" y="229" font-size="26">Material or critical error</text>
 <rect x="36" y="244" width="369.29" height="25" fill="url(#ink1)"/>
 <pattern id="ink2" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#b53a30"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#fff1dd" stroke-width="2" stroke-linecap="round"/></pattern>
 <text x="35" y="330" font-size="34" font-weight="700">97</text>
-<text x="116" y="330" font-size="26">had a main conclusion undermined</text>
+<text x="116" y="330" font-size="26">Error undermined a main conclusion</text>
 <rect x="36" y="345" width="80.32" height="25" fill="url(#ink2)"/>
 <path d="M36 374h828" stroke="#253fa2"/><text x="36" y="401" font-size="18">0</text><text x="864" y="401" text-anchor="end" font-size="18">1,000 papers</text></g></svg>

@@ -136,17 +136,10 @@ def moon_diagram():
 
 CASES = (
     Case(
-        37, "The sampler hits its target",
-        "The authors judged importance sampling inaccurate. At a known 5% target, Table 2 reported 15%.",
-        "Using the paper’s formula and 200 draws gives an expected 4.9874%.",
-        "With 160 random draws per method, importance sampling beats the iterative methods in this benchmark.",
-        "Gelfand & Smith (1990), Table 2", sampler_diagram(),
-    ),
-    Case(
-        56, "A smaller share of the income gap",
-        "Delays in adopting technology accounted for at least a quarter of the income gap between countries.",
-        "Figure 6 and the authors’ spreadsheet give a slope of 0.155, about 15% under their interpretation.",
-        "Comin and a coauthor used the 25% figure in a combined estimate of 70%.",
+        56, "Why are some countries richer than others?",
+        "The economists attributed at least a quarter of the gap in income per person to how soon countries adopted new technology.",
+        "Their graph and spreadsheet still link earlier adoption to higher income. By the authors’ measure, the share is about 15%.",
+        "A later study used the larger figure when it attributed 70% of the gap to when and how intensively countries used new technology.",
         "Comin & Hobijn (2010), Fig. 6",
         bars("Share attributed to technology adoption delays", 100, [
             ("Paper’s reading of the graph", 25, "≈25%", "coral"),
@@ -154,17 +147,24 @@ CASES = (
         ]),
     ),
     Case(
-        54, "Who punished whom?",
-        "In 74.2% of 1,270 punishments, someone who gave above the group average punished someone below it.",
-        "733 acts crossed the average (57.7%). In 942 acts (74.2%), the punisher simply gave more than the recipient.",
-        "A smaller majority supports the proposed explanation that people enforce a group norm.",
+        37, "How well can random samples estimate a probability?",
+        "Two statisticians tested ways to estimate a probability when the answer was known. The target was 5%. They judged one method, importance sampling, inaccurate because it gave 15%.",
+        "With 200 draws, their formula gives an average of 4.99%.",
+        "With 160 random draws per method, the one they judged inaccurate comes first in this test.",
+        "Gelfand & Smith (1990), Table 2", sampler_diagram(),
+    ),
+    Case(
+        54, "Who punishes low contributors?",
+        "Players put money in a shared pot and could pay to punish others. The authors said 74.2% of punishments came from above-average givers targeting someone below average.",
+        "Only 733 of 1,270 acts (57.7%) crossed the group average. In 74.2%, the punisher simply gave more than the recipient.",
+        "A smaller majority fits the idea that players enforced a group norm.",
         "Fehr & Gächter (2002), p. 137", contributions_diagram(),
     ),
     Case(
-        67, "Counting the same ions again",
-        "Table 1 reported that over ten billion combinations of four ions passed the screen.",
-        "The code counted identical ions in identical proportions under different element lists. Its 32.38 billion entries represent 5.66 billion distinct combinations.",
-        "The candidate pool is much smaller. Which combinations form real materials remains open.",
+        67, "How many possible materials passed the screen?",
+        "A team searching for new materials reported that over ten billion combinations of four ions passed its screening rules.",
+        "The code counted the same ions in the same proportions more than once. Its 32.38 billion entries represent 5.66 billion distinct candidates.",
+        "Which of those candidates form real materials remains open.",
         "Davies et al. (2016), Table 1",
         bars("Four-ion candidates passing both filters", 35, [
             ("Code entries", 32.38, "32.38 billion", "coral"),
@@ -172,10 +172,10 @@ CASES = (
         ]),
     ),
     Case(
-        154, "Weaker evidence for a moon",
-        "One comparison favored a planet with a moon over a planet alone with variable transit times by about 7,369 to 1.",
-        "That table entry matches an earlier fit. The final fit gives about 27 to 1.",
-        "The moon still leads this comparison, with weaker support. Eight other evidence comparisons reproduce.",
+        154, "Does this planet have a moon?",
+        "In one analysis of dips in a distant star’s light, the evidence reportedly favored a planet with a moon by about 7,369 to 1 over a lone planet with varying transit times.",
+        "That number matches an earlier calculation. The final evidence ratio is about 27 to 1.",
+        "The moon still leads, with weaker support. The audit reproduced eight other comparisons.",
         "Teachey & Kipping (2018), Table 1", moon_diagram(),
     ),
 )
@@ -202,9 +202,9 @@ def render_cases(register):
 <div class="case-copy">
 <div class="case-field">{escape(paper["field"])} · Finding {case.finding}</div>
 <h3>{escape(case.heading)}</h3>
-<p><strong>Claim.</strong> {escape(case.claim)}</p>
-<p><strong>Check.</strong> {escape(case.check)}</p>
-<p><strong>Why it matters.</strong> {escape(case.impact)}</p>
+<p>{escape(case.claim)}</p>
+<p>{escape(case.check)}</p>
+<p>{escape(case.impact)}</p>
 </div>
 {case.graphic}
 <p class="case-sources"><a href="{doi}">{escape(case.source)}</a> ·

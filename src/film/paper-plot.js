@@ -1,15 +1,15 @@
 // The player also uses these full credits for the accessible chapter list.
 const caseTitles = [
   {
+    id: '10.1257/aer.100.5.2031',
+    title: 'An Exploration of Technology Diffusion',
+    author: 'Comin & Hobijn, 2010', journal: 'American Economic Review', draw: drawEconomics
+  },
+  {
     id: '10.1080/01621459.1990.10476213',
     title: 'Sampling-Based Approaches to Calculating Marginal Densities',
     author: 'Gelfand & Smith, 1990', journal: 'Journal of the American Statistical Association',
     draw: drawStatistics
-  },
-  {
-    id: '10.1257/aer.100.5.2031',
-    title: 'An Exploration of Technology Diffusion',
-    author: 'Comin & Hobijn, 2010', journal: 'American Economic Review', draw: drawEconomics
   },
   {
     id: '10.1038/415137a',
@@ -28,9 +28,9 @@ const caseTitles = [
   }
 ];
 
-// Both t and the caption intervals are local to the recorded scene.
-function caseProgress(t, cue) {
-  return M.ease(t, cue.start, cue.end);
+// Time and reveal onset are measured in seconds from the start of the scene's WAV.
+function caseProgress(t, start) {
+  return M.ease(t, start, start + 0.35);
 }
 
 function caseHeading(ctx, text) {
