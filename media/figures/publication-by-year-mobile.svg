@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="503" viewBox="0 0 320 503" role="img" aria-labelledby="title desc">
+<title id="title">Papers by publication year</title><desc id="desc">1,000 audited papers, 1805–2025. Highest annual count: 2020 (44 papers). Yearly counts (omitted years have zero papers): 1805, 1; 1855, 1; 1872, 1; 1887, 1; 1909, 1; 1912, 1; 1913, 1; 1916, 1; 1918, 1; 1920, 2; 1921, 4; 1923, 1; 1925, 1; 1929, 2; 1933, 1; 1934, 2; 1935, 1; 1936, 1; 1937, 2; 1938, 2; 1941, 1; 1943, 2; 1944, 4; 1945, 1; 1946, 1; 1947, 3; 1948, 5; 1950, 3; 1951, 3; 1952, 4; 1953, 2; 1954, 4; 1955, 1; 1956, 7; 1957, 6; 1958, 6; 1959, 5; 1960, 5; 1961, 4; 1962, 3; 1963, 5; 1964, 3; 1965, 8; 1966, 5; 1967, 3; 1968, 4; 1969, 5; 1970, 5; 1971, 7; 1972, 7; 1973, 9; 1974, 3; 1975, 2; 1976, 7; 1977, 8; 1978, 6; 1979, 7; 1980, 10; 1981, 8; 1982, 8; 1983, 3; 1984, 4; 1985, 5; 1986, 11; 1987, 7; 1988, 7; 1989, 7; 1990, 8; 1991, 9; 1992, 12; 1993, 10; 1994, 7; 1995, 17; 1996, 11; 1997, 14; 1998, 18; 1999, 17; 2000, 13; 2001, 13; 2002, 30; 2003, 17; 2004, 23; 2005, 19; 2006, 17; 2007, 18; 2008, 37; 2009, 20; 2010, 29; 2011, 32; 2012, 20; 2013, 22; 2014, 27; 2015, 38; 2016, 38; 2017, 35; 2018, 35; 2019, 29; 2020, 44; 2021, 26; 2022, 17; 2023, 10; 2024, 2; 2025, 4.</desc>
+<rect width="320" height="503" fill="#fff1dd"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#253fa2">
+<text x="12" y="30" font-size="23" text-anchor="start" font-weight="700">Papers by publication year</text>
+<text x="12" y="56" font-size="17" text-anchor="start">1,000 papers from 1805 to 2025</text>
+<text x="12" y="80" font-size="16" text-anchor="start" font-weight="700">Peak year: 2020 (44 papers)</text>
+<path d="M41 193 H305.00" stroke="#253fa2" opacity="0.55"/>
+<text x="34" y="197.0" font-size="14" text-anchor="end">0</text>
+<path d="M41 152 H305.00" stroke="#253fa2" opacity="0.18"/>
+<text x="34" y="156.0" font-size="14" text-anchor="end">25</text>
+<path d="M41 111 H305.00" stroke="#253fa2" opacity="0.18"/>
+<text x="34" y="115.0" font-size="14" text-anchor="end">50</text>
+<rect data-year="1805" data-count="1" x="41.352" y="191.360" width="2.816" height="1.640" fill="#253fa2"><title>1805: 1 papers</title></rect>
+<rect data-year="1806" data-count="0" x="44.872" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1806: 0 papers</title></rect>
+<rect data-year="1807" data-count="0" x="48.392" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1807: 0 papers</title></rect>
+<rect data-year="1808" data-count="0" x="51.912" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1808: 0 papers</title></rect>
+<rect data-year="1809" data-count="0" x="55.432" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1809: 0 papers</title></rect>
+<rect data-year="1810" data-count="0" x="58.952" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1810: 0 papers</title></rect>
+<rect data-year="1811" data-count="0" x="62.472" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1811: 0 papers</title></rect>
+<rect data-year="1812" data-count="0" x="65.992" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1812: 0 papers</title></rect>
+<rect data-year="1813" data-count="0" x="69.512" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1813: 0 papers</title></rect>
+<rect data-year="1814" data-count="0" x="73.032" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1814: 0 papers</title></rect>
+<rect data-year="1815" data-count="0" x="76.552" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1815: 0 papers</title></rect>
+<rect data-year="1816" data-count="0" x="80.072" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1816: 0 papers</title></rect>
+<rect data-year="1817" data-count="0" x="83.592" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1817: 0 papers</title></rect>
+<rect data-year="1818" data-count="0" x="87.112" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1818: 0 papers</title></rect>
+<rect data-year="1819" data-count="0" x="90.632" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1819: 0 papers</title></rect>
+<rect data-year="1820" data-count="0" x="94.152" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1820: 0 papers</title></rect>
+<rect data-year="1821" data-count="0" x="97.672" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1821: 0 papers</title></rect>
+<rect data-year="1822" data-count="0" x="101.192" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1822: 0 papers</title></rect>
+<rect data-year="1823" data-count="0" x="104.712" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1823: 0 papers</title></rect>
+<rect data-year="1824" data-count="0" x="108.232" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1824: 0 papers</title></rect>
+<rect data-year="1825" data-count="0" x="111.752" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1825: 0 papers</title></rect>
+<rect data-year="1826" data-count="0" x="115.272" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1826: 0 papers</title></rect>
+<rect data-year="1827" data-count="0" x="118.792" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1827: 0 papers</title></rect>
+<rect data-year="1828" data-count="0" x="122.312" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1828: 0 papers</title></rect>
+<rect data-year="1829" data-count="0" x="125.832" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1829: 0 papers</title></rect>
+<rect data-year="1830" data-count="0" x="129.352" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1830: 0 papers</title></rect>
+<rect data-year="1831" data-count="0" x="132.872" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1831: 0 papers</title></rect>
+<rect data-year="1832" data-count="0" x="136.392" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1832: 0 papers</title></rect>
+<rect data-year="1833" data-count="0" x="139.912" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1833: 0 papers</title></rect>
+<rect data-year="1834" data-count="0" x="143.432" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1834: 0 papers</title></rect>
+<rect data-year="1835" data-count="0" x="146.952" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1835: 0 papers</title></rect>
+<rect data-year="1836" data-count="0" x="150.472" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1836: 0 papers</title></rect>
+<rect data-year="1837" data-count="0" x="153.992" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1837: 0 papers</title></rect>
+<rect data-year="1838" data-count="0" x="157.512" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1838: 0 papers</title></rect>
+<rect data-year="1839" data-count="0" x="161.032" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1839: 0 papers</title></rect>
+<rect data-year="1840" data-count="0" x="164.552" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1840: 0 papers</title></rect>
+<rect data-year="1841" data-count="0" x="168.072" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1841: 0 papers</title></rect>
+<rect data-year="1842" data-count="0" x="171.592" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1842: 0 papers</title></rect>
+<rect data-year="1843" data-count="0" x="175.112" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1843: 0 papers</title></rect>
+<rect data-year="1844" data-count="0" x="178.632" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1844: 0 papers</title></rect>
+<rect data-year="1845" data-count="0" x="182.152" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1845: 0 papers</title></rect>
+<rect data-year="1846" data-count="0" x="185.672" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1846: 0 papers</title></rect>
+<rect data-year="1847" data-count="0" x="189.192" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1847: 0 papers</title></rect>
+<rect data-year="1848" data-count="0" x="192.712" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1848: 0 papers</title></rect>
+<rect data-year="1849" data-count="0" x="196.232" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1849: 0 papers</title></rect>
+<rect data-year="1850" data-count="0" x="199.752" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1850: 0 papers</title></rect>
+<rect data-year="1851" data-count="0" x="203.272" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1851: 0 papers</title></rect>
+<rect data-year="1852" data-count="0" x="206.792" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1852: 0 papers</title></rect>
+<rect data-year="1853" data-count="0" x="210.312" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1853: 0 papers</title></rect>
+<rect data-year="1854" data-count="0" x="213.832" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1854: 0 papers</title></rect>
+<rect data-year="1855" data-count="1" x="217.352" y="191.360" width="2.816" height="1.640" fill="#253fa2"><title>1855: 1 papers</title></rect>
+<rect data-year="1856" data-count="0" x="220.872" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1856: 0 papers</title></rect>
+<rect data-year="1857" data-count="0" x="224.392" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1857: 0 papers</title></rect>
+<rect data-year="1858" data-count="0" x="227.912" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1858: 0 papers</title></rect>
+<rect data-year="1859" data-count="0" x="231.432" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1859: 0 papers</title></rect>
+<rect data-year="1860" data-count="0" x="234.952" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1860: 0 papers</title></rect>
+<rect data-year="1861" data-count="0" x="238.472" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1861: 0 papers</title></rect>
+<rect data-year="1862" data-count="0" x="241.992" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1862: 0 papers</title></rect>
+<rect data-year="1863" data-count="0" x="245.512" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1863: 0 papers</title></rect>
+<rect data-year="1864" data-count="0" x="249.032" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1864: 0 papers</title></rect>
+<rect data-year="1865" data-count="0" x="252.552" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1865: 0 papers</title></rect>
+<rect data-year="1866" data-count="0" x="256.072" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1866: 0 papers</title></rect>
+<rect data-year="1867" data-count="0" x="259.592" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1867: 0 papers</title></rect>
+<rect data-year="1868" data-count="0" x="263.112" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1868: 0 papers</title></rect>
+<rect data-year="1869" data-count="0" x="266.632" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1869: 0 papers</title></rect>
+<rect data-year="1870" data-count="0" x="270.152" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1870: 0 papers</title></rect>
+<rect data-year="1871" data-count="0" x="273.672" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1871: 0 papers</title></rect>
+<rect data-year="1872" data-count="1" x="277.192" y="191.360" width="2.816" height="1.640" fill="#253fa2"><title>1872: 1 papers</title></rect>
+<rect data-year="1873" data-count="0" x="280.712" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1873: 0 papers</title></rect>
+<rect data-year="1874" data-count="0" x="284.232" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1874: 0 papers</title></rect>
+<rect data-year="1875" data-count="0" x="287.752" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1875: 0 papers</title></rect>
+<rect data-year="1876" data-count="0" x="291.272" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1876: 0 papers</title></rect>
+<rect data-year="1877" data-count="0" x="294.792" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1877: 0 papers</title></rect>
+<rect data-year="1878" data-count="0" x="298.312" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1878: 0 papers</title></rect>
+<rect data-year="1879" data-count="0" x="301.832" y="193.000" width="2.816" height="0.000" fill="#253fa2"><title>1879: 0 papers</title></rect>
+<text x="42.76" y="213" font-size="15" text-anchor="middle">1805</text>
+<text x="165.95999999999998" y="213" font-size="15" text-anchor="middle">1840</text>
+<text x="303.24" y="213" font-size="15" text-anchor="middle">1879</text>
+<path d="M41 318 H305.00" stroke="#253fa2" opacity="0.55"/>
+<text x="34" y="322.0" font-size="14" text-anchor="end">0</text>
+<path d="M41 277 H305.00" stroke="#253fa2" opacity="0.18"/>
+<text x="34" y="281.0" font-size="14" text-anchor="end">25</text>
+<path d="M41 236 H305.00" stroke="#253fa2" opacity="0.18"/>
+<text x="34" y="240.0" font-size="14" text-anchor="end">50</text>
+<rect data-year="1880" data-count="0" x="41.352" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1880: 0 papers</title></rect>
+<rect data-year="1881" data-count="0" x="44.872" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1881: 0 papers</title></rect>
+<rect data-year="1882" data-count="0" x="48.392" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1882: 0 papers</title></rect>
+<rect data-year="1883" data-count="0" x="51.912" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1883: 0 papers</title></rect>
+<rect data-year="1884" data-count="0" x="55.432" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1884: 0 papers</title></rect>
+<rect data-year="1885" data-count="0" x="58.952" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1885: 0 papers</title></rect>
+<rect data-year="1886" data-count="0" x="62.472" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1886: 0 papers</title></rect>
+<rect data-year="1887" data-count="1" x="65.992" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1887: 1 papers</title></rect>
+<rect data-year="1888" data-count="0" x="69.512" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1888: 0 papers</title></rect>
+<rect data-year="1889" data-count="0" x="73.032" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1889: 0 papers</title></rect>
+<rect data-year="1890" data-count="0" x="76.552" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1890: 0 papers</title></rect>
+<rect data-year="1891" data-count="0" x="80.072" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1891: 0 papers</title></rect>
+<rect data-year="1892" data-count="0" x="83.592" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1892: 0 papers</title></rect>
+<rect data-year="1893" data-count="0" x="87.112" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1893: 0 papers</title></rect>
+<rect data-year="1894" data-count="0" x="90.632" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1894: 0 papers</title></rect>
+<rect data-year="1895" data-count="0" x="94.152" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1895: 0 papers</title></rect>
+<rect data-year="1896" data-count="0" x="97.672" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1896: 0 papers</title></rect>
+<rect data-year="1897" data-count="0" x="101.192" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1897: 0 papers</title></rect>
+<rect data-year="1898" data-count="0" x="104.712" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1898: 0 papers</title></rect>
+<rect data-year="1899" data-count="0" x="108.232" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1899: 0 papers</title></rect>
+<rect data-year="1900" data-count="0" x="111.752" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1900: 0 papers</title></rect>
+<rect data-year="1901" data-count="0" x="115.272" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1901: 0 papers</title></rect>
+<rect data-year="1902" data-count="0" x="118.792" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1902: 0 papers</title></rect>
+<rect data-year="1903" data-count="0" x="122.312" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1903: 0 papers</title></rect>
+<rect data-year="1904" data-count="0" x="125.832" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1904: 0 papers</title></rect>
+<rect data-year="1905" data-count="0" x="129.352" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1905: 0 papers</title></rect>
+<rect data-year="1906" data-count="0" x="132.872" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1906: 0 papers</title></rect>
+<rect data-year="1907" data-count="0" x="136.392" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1907: 0 papers</title></rect>
+<rect data-year="1908" data-count="0" x="139.912" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1908: 0 papers</title></rect>
+<rect data-year="1909" data-count="1" x="143.432" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1909: 1 papers</title></rect>
+<rect data-year="1910" data-count="0" x="146.952" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1910: 0 papers</title></rect>
+<rect data-year="1911" data-count="0" x="150.472" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1911: 0 papers</title></rect>
+<rect data-year="1912" data-count="1" x="153.992" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1912: 1 papers</title></rect>
+<rect data-year="1913" data-count="1" x="157.512" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1913: 1 papers</title></rect>
+<rect data-year="1914" data-count="0" x="161.032" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1914: 0 papers</title></rect>
+<rect data-year="1915" data-count="0" x="164.552" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1915: 0 papers</title></rect>
+<rect data-year="1916" data-count="1" x="168.072" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1916: 1 papers</title></rect>
+<rect data-year="1917" data-count="0" x="171.592" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1917: 0 papers</title></rect>
+<rect data-year="1918" data-count="1" x="175.112" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1918: 1 papers</title></rect>
+<rect data-year="1919" data-count="0" x="178.632" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1919: 0 papers</title></rect>
+<rect data-year="1920" data-count="2" x="182.152" y="314.720" width="2.816" height="3.280" fill="#253fa2"><title>1920: 2 papers</title></rect>
+<rect data-year="1921" data-count="4" x="185.672" y="311.440" width="2.816" height="6.560" fill="#253fa2"><title>1921: 4 papers</title></rect>
+<rect data-year="1922" data-count="0" x="189.192" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1922: 0 papers</title></rect>
+<rect data-year="1923" data-count="1" x="192.712" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1923: 1 papers</title></rect>
+<rect data-year="1924" data-count="0" x="196.232" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1924: 0 papers</title></rect>
+<rect data-year="1925" data-count="1" x="199.752" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1925: 1 papers</title></rect>
+<rect data-year="1926" data-count="0" x="203.272" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1926: 0 papers</title></rect>
+<rect data-year="1927" data-count="0" x="206.792" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1927: 0 papers</title></rect>
+<rect data-year="1928" data-count="0" x="210.312" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1928: 0 papers</title></rect>
+<rect data-year="1929" data-count="2" x="213.832" y="314.720" width="2.816" height="3.280" fill="#253fa2"><title>1929: 2 papers</title></rect>
+<rect data-year="1930" data-count="0" x="217.352" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1930: 0 papers</title></rect>
+<rect data-year="1931" data-count="0" x="220.872" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1931: 0 papers</title></rect>
+<rect data-year="1932" data-count="0" x="224.392" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1932: 0 papers</title></rect>
+<rect data-year="1933" data-count="1" x="227.912" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1933: 1 papers</title></rect>
+<rect data-year="1934" data-count="2" x="231.432" y="314.720" width="2.816" height="3.280" fill="#253fa2"><title>1934: 2 papers</title></rect>
+<rect data-year="1935" data-count="1" x="234.952" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1935: 1 papers</title></rect>
+<rect data-year="1936" data-count="1" x="238.472" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1936: 1 papers</title></rect>
+<rect data-year="1937" data-count="2" x="241.992" y="314.720" width="2.816" height="3.280" fill="#253fa2"><title>1937: 2 papers</title></rect>
+<rect data-year="1938" data-count="2" x="245.512" y="314.720" width="2.816" height="3.280" fill="#253fa2"><title>1938: 2 papers</title></rect>
+<rect data-year="1939" data-count="0" x="249.032" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1939: 0 papers</title></rect>
+<rect data-year="1940" data-count="0" x="252.552" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1940: 0 papers</title></rect>
+<rect data-year="1941" data-count="1" x="256.072" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1941: 1 papers</title></rect>
+<rect data-year="1942" data-count="0" x="259.592" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1942: 0 papers</title></rect>
+<rect data-year="1943" data-count="2" x="263.112" y="314.720" width="2.816" height="3.280" fill="#253fa2"><title>1943: 2 papers</title></rect>
+<rect data-year="1944" data-count="4" x="266.632" y="311.440" width="2.816" height="6.560" fill="#253fa2"><title>1944: 4 papers</title></rect>
+<rect data-year="1945" data-count="1" x="270.152" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1945: 1 papers</title></rect>
+<rect data-year="1946" data-count="1" x="273.672" y="316.360" width="2.816" height="1.640" fill="#253fa2"><title>1946: 1 papers</title></rect>
+<rect data-year="1947" data-count="3" x="277.192" y="313.080" width="2.816" height="4.920" fill="#253fa2"><title>1947: 3 papers</title></rect>
+<rect data-year="1948" data-count="5" x="280.712" y="309.800" width="2.816" height="8.200" fill="#253fa2"><title>1948: 5 papers</title></rect>
+<rect data-year="1949" data-count="0" x="284.232" y="318.000" width="2.816" height="0.000" fill="#253fa2"><title>1949: 0 papers</title></rect>
+<rect data-year="1950" data-count="3" x="287.752" y="313.080" width="2.816" height="4.920" fill="#253fa2"><title>1950: 3 papers</title></rect>
+<rect data-year="1951" data-count="3" x="291.272" y="313.080" width="2.816" height="4.920" fill="#253fa2"><title>1951: 3 papers</title></rect>
+<rect data-year="1952" data-count="4" x="294.792" y="311.440" width="2.816" height="6.560" fill="#253fa2"><title>1952: 4 papers</title></rect>
+<rect data-year="1953" data-count="2" x="298.312" y="314.720" width="2.816" height="3.280" fill="#253fa2"><title>1953: 2 papers</title></rect>
+<rect data-year="1954" data-count="4" x="301.832" y="311.440" width="2.816" height="6.560" fill="#253fa2"><title>1954: 4 papers</title></rect>
+<text x="42.76" y="338" font-size="15" text-anchor="middle">1880</text>
+<text x="183.56" y="338" font-size="15" text-anchor="middle">1920</text>
+<text x="303.24" y="338" font-size="15" text-anchor="middle">1954</text>
+<path d="M41 443 H290.92" stroke="#253fa2" opacity="0.55"/>
+<text x="34" y="447.0" font-size="14" text-anchor="end">0</text>
+<path d="M41 402 H290.92" stroke="#253fa2" opacity="0.18"/>
+<text x="34" y="406.0" font-size="14" text-anchor="end">25</text>
+<path d="M41 361 H290.92" stroke="#253fa2" opacity="0.18"/>
+<text x="34" y="365.0" font-size="14" text-anchor="end">50</text>
+<rect data-year="1955" data-count="1" x="41.352" y="441.360" width="2.816" height="1.640" fill="#253fa2"><title>1955: 1 papers</title></rect>
+<rect data-year="1956" data-count="7" x="44.872" y="431.520" width="2.816" height="11.480" fill="#253fa2"><title>1956: 7 papers</title></rect>
+<rect data-year="1957" data-count="6" x="48.392" y="433.160" width="2.816" height="9.840" fill="#253fa2"><title>1957: 6 papers</title></rect>
+<rect data-year="1958" data-count="6" x="51.912" y="433.160" width="2.816" height="9.840" fill="#253fa2"><title>1958: 6 papers</title></rect>
+<rect data-year="1959" data-count="5" x="55.432" y="434.800" width="2.816" height="8.200" fill="#253fa2"><title>1959: 5 papers</title></rect>
+<rect data-year="1960" data-count="5" x="58.952" y="434.800" width="2.816" height="8.200" fill="#253fa2"><title>1960: 5 papers</title></rect>
+<rect data-year="1961" data-count="4" x="62.472" y="436.440" width="2.816" height="6.560" fill="#253fa2"><title>1961: 4 papers</title></rect>
+<rect data-year="1962" data-count="3" x="65.992" y="438.080" width="2.816" height="4.920" fill="#253fa2"><title>1962: 3 papers</title></rect>
+<rect data-year="1963" data-count="5" x="69.512" y="434.800" width="2.816" height="8.200" fill="#253fa2"><title>1963: 5 papers</title></rect>
+<rect data-year="1964" data-count="3" x="73.032" y="438.080" width="2.816" height="4.920" fill="#253fa2"><title>1964: 3 papers</title></rect>
+<rect data-year="1965" data-count="8" x="76.552" y="429.880" width="2.816" height="13.120" fill="#253fa2"><title>1965: 8 papers</title></rect>
+<rect data-year="1966" data-count="5" x="80.072" y="434.800" width="2.816" height="8.200" fill="#253fa2"><title>1966: 5 papers</title></rect>
+<rect data-year="1967" data-count="3" x="83.592" y="438.080" width="2.816" height="4.920" fill="#253fa2"><title>1967: 3 papers</title></rect>
+<rect data-year="1968" data-count="4" x="87.112" y="436.440" width="2.816" height="6.560" fill="#253fa2"><title>1968: 4 papers</title></rect>
+<rect data-year="1969" data-count="5" x="90.632" y="434.800" width="2.816" height="8.200" fill="#253fa2"><title>1969: 5 papers</title></rect>
+<rect data-year="1970" data-count="5" x="94.152" y="434.800" width="2.816" height="8.200" fill="#253fa2"><title>1970: 5 papers</title></rect>
+<rect data-year="1971" data-count="7" x="97.672" y="431.520" width="2.816" height="11.480" fill="#253fa2"><title>1971: 7 papers</title></rect>
+<rect data-year="1972" data-count="7" x="101.192" y="431.520" width="2.816" height="11.480" fill="#253fa2"><title>1972: 7 papers</title></rect>
+<rect data-year="1973" data-count="9" x="104.712" y="428.240" width="2.816" height="14.760" fill="#253fa2"><title>1973: 9 papers</title></rect>
+<rect data-year="1974" data-count="3" x="108.232" y="438.080" width="2.816" height="4.920" fill="#253fa2"><title>1974: 3 papers</title></rect>
+<rect data-year="1975" data-count="2" x="111.752" y="439.720" width="2.816" height="3.280" fill="#253fa2"><title>1975: 2 papers</title></rect>
+<rect data-year="1976" data-count="7" x="115.272" y="431.520" width="2.816" height="11.480" fill="#253fa2"><title>1976: 7 papers</title></rect>
+<rect data-year="1977" data-count="8" x="118.792" y="429.880" width="2.816" height="13.120" fill="#253fa2"><title>1977: 8 papers</title></rect>
+<rect data-year="1978" data-count="6" x="122.312" y="433.160" width="2.816" height="9.840" fill="#253fa2"><title>1978: 6 papers</title></rect>
+<rect data-year="1979" data-count="7" x="125.832" y="431.520" width="2.816" height="11.480" fill="#253fa2"><title>1979: 7 papers</title></rect>
+<rect data-year="1980" data-count="10" x="129.352" y="426.600" width="2.816" height="16.400" fill="#253fa2"><title>1980: 10 papers</title></rect>
+<rect data-year="1981" data-count="8" x="132.872" y="429.880" width="2.816" height="13.120" fill="#253fa2"><title>1981: 8 papers</title></rect>
+<rect data-year="1982" data-count="8" x="136.392" y="429.880" width="2.816" height="13.120" fill="#253fa2"><title>1982: 8 papers</title></rect>
+<rect data-year="1983" data-count="3" x="139.912" y="438.080" width="2.816" height="4.920" fill="#253fa2"><title>1983: 3 papers</title></rect>
+<rect data-year="1984" data-count="4" x="143.432" y="436.440" width="2.816" height="6.560" fill="#253fa2"><title>1984: 4 papers</title></rect>
+<rect data-year="1985" data-count="5" x="146.952" y="434.800" width="2.816" height="8.200" fill="#253fa2"><title>1985: 5 papers</title></rect>
+<rect data-year="1986" data-count="11" x="150.472" y="424.960" width="2.816" height="18.040" fill="#253fa2"><title>1986: 11 papers</title></rect>
+<rect data-year="1987" data-count="7" x="153.992" y="431.520" width="2.816" height="11.480" fill="#253fa2"><title>1987: 7 papers</title></rect>
+<rect data-year="1988" data-count="7" x="157.512" y="431.520" width="2.816" height="11.480" fill="#253fa2"><title>1988: 7 papers</title></rect>
+<rect data-year="1989" data-count="7" x="161.032" y="431.520" width="2.816" height="11.480" fill="#253fa2"><title>1989: 7 papers</title></rect>
+<rect data-year="1990" data-count="8" x="164.552" y="429.880" width="2.816" height="13.120" fill="#253fa2"><title>1990: 8 papers</title></rect>
+<rect data-year="1991" data-count="9" x="168.072" y="428.240" width="2.816" height="14.760" fill="#253fa2"><title>1991: 9 papers</title></rect>
+<rect data-year="1992" data-count="12" x="171.592" y="423.320" width="2.816" height="19.680" fill="#253fa2"><title>1992: 12 papers</title></rect>
+<rect data-year="1993" data-count="10" x="175.112" y="426.600" width="2.816" height="16.400" fill="#253fa2"><title>1993: 10 papers</title></rect>
+<rect data-year="1994" data-count="7" x="178.632" y="431.520" width="2.816" height="11.480" fill="#253fa2"><title>1994: 7 papers</title></rect>
+<rect data-year="1995" data-count="17" x="182.152" y="415.120" width="2.816" height="27.880" fill="#253fa2"><title>1995: 17 papers</title></rect>
+<rect data-year="1996" data-count="11" x="185.672" y="424.960" width="2.816" height="18.040" fill="#253fa2"><title>1996: 11 papers</title></rect>
+<rect data-year="1997" data-count="14" x="189.192" y="420.040" width="2.816" height="22.960" fill="#253fa2"><title>1997: 14 papers</title></rect>
+<rect data-year="1998" data-count="18" x="192.712" y="413.480" width="2.816" height="29.520" fill="#253fa2"><title>1998: 18 papers</title></rect>
+<rect data-year="1999" data-count="17" x="196.232" y="415.120" width="2.816" height="27.880" fill="#253fa2"><title>1999: 17 papers</title></rect>
+<rect data-year="2000" data-count="13" x="199.752" y="421.680" width="2.816" height="21.320" fill="#253fa2"><title>2000: 13 papers</title></rect>
+<rect data-year="2001" data-count="13" x="203.272" y="421.680" width="2.816" height="21.320" fill="#253fa2"><title>2001: 13 papers</title></rect>
+<rect data-year="2002" data-count="30" x="206.792" y="393.800" width="2.816" height="49.200" fill="#253fa2"><title>2002: 30 papers</title></rect>
+<rect data-year="2003" data-count="17" x="210.312" y="415.120" width="2.816" height="27.880" fill="#253fa2"><title>2003: 17 papers</title></rect>
+<rect data-year="2004" data-count="23" x="213.832" y="405.280" width="2.816" height="37.720" fill="#253fa2"><title>2004: 23 papers</title></rect>
+<rect data-year="2005" data-count="19" x="217.352" y="411.840" width="2.816" height="31.160" fill="#253fa2"><title>2005: 19 papers</title></rect>
+<rect data-year="2006" data-count="17" x="220.872" y="415.120" width="2.816" height="27.880" fill="#253fa2"><title>2006: 17 papers</title></rect>
+<rect data-year="2007" data-count="18" x="224.392" y="413.480" width="2.816" height="29.520" fill="#253fa2"><title>2007: 18 papers</title></rect>
+<rect data-year="2008" data-count="37" x="227.912" y="382.320" width="2.816" height="60.680" fill="#253fa2"><title>2008: 37 papers</title></rect>
+<rect data-year="2009" data-count="20" x="231.432" y="410.200" width="2.816" height="32.800" fill="#253fa2"><title>2009: 20 papers</title></rect>
+<rect data-year="2010" data-count="29" x="234.952" y="395.440" width="2.816" height="47.560" fill="#253fa2"><title>2010: 29 papers</title></rect>
+<rect data-year="2011" data-count="32" x="238.472" y="390.520" width="2.816" height="52.480" fill="#253fa2"><title>2011: 32 papers</title></rect>
+<rect data-year="2012" data-count="20" x="241.992" y="410.200" width="2.816" height="32.800" fill="#253fa2"><title>2012: 20 papers</title></rect>
+<rect data-year="2013" data-count="22" x="245.512" y="406.920" width="2.816" height="36.080" fill="#253fa2"><title>2013: 22 papers</title></rect>
+<rect data-year="2014" data-count="27" x="249.032" y="398.720" width="2.816" height="44.280" fill="#253fa2"><title>2014: 27 papers</title></rect>
+<rect data-year="2015" data-count="38" x="252.552" y="380.680" width="2.816" height="62.320" fill="#253fa2"><title>2015: 38 papers</title></rect>
+<rect data-year="2016" data-count="38" x="256.072" y="380.680" width="2.816" height="62.320" fill="#253fa2"><title>2016: 38 papers</title></rect>
+<rect data-year="2017" data-count="35" x="259.592" y="385.600" width="2.816" height="57.400" fill="#253fa2"><title>2017: 35 papers</title></rect>
+<rect data-year="2018" data-count="35" x="263.112" y="385.600" width="2.816" height="57.400" fill="#253fa2"><title>2018: 35 papers</title></rect>
+<rect data-year="2019" data-count="29" x="266.632" y="395.440" width="2.816" height="47.560" fill="#253fa2"><title>2019: 29 papers</title></rect>
+<rect data-year="2020" data-count="44" x="270.152" y="370.840" width="2.816" height="72.160" fill="#b53a30"><title>2020: 44 papers</title></rect>
+<rect data-year="2021" data-count="26" x="273.672" y="400.360" width="2.816" height="42.640" fill="#253fa2"><title>2021: 26 papers</title></rect>
+<rect data-year="2022" data-count="17" x="277.192" y="415.120" width="2.816" height="27.880" fill="#253fa2"><title>2022: 17 papers</title></rect>
+<rect data-year="2023" data-count="10" x="280.712" y="426.600" width="2.816" height="16.400" fill="#253fa2"><title>2023: 10 papers</title></rect>
+<rect data-year="2024" data-count="2" x="284.232" y="439.720" width="2.816" height="3.280" fill="#253fa2"><title>2024: 2 papers</title></rect>
+<rect data-year="2025" data-count="4" x="287.752" y="436.440" width="2.816" height="6.560" fill="#253fa2"><title>2025: 4 papers</title></rect>
+<text x="42.76" y="463" font-size="15" text-anchor="middle">1955</text>
+<text x="165.95999999999998" y="463" font-size="15" text-anchor="middle">1990</text>
+<text x="289.15999999999997" y="463" font-size="15" text-anchor="middle">2025</text>
+<text x="12" y="491" font-size="15" text-anchor="start">Years without a bar have no audited papers.</text>
+</g></svg>

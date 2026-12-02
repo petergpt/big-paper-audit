@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="365" viewBox="0 0 320 365" role="img" aria-labelledby="title desc">
+<title id="title">Finding severity and paper citations</title><desc id="desc">3,764 accepted findings. Counts by paper citation band, in order of local, material and critical severity. Under 1,000: 538, 200, 19. 1,000–9,999: 1,607, 541, 67. 10,000+: 578, 171, 26. Unverified: 9, 7, 1. 0 findings on papers with a verified zero citation count.</desc>
+<rect width="320" height="365" fill="#fff1dd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="12" y="31" font-size="24" text-anchor="start" fill="#253fa2" font-weight="700">Finding severity and</text>
+<text x="12" y="58" font-size="24" text-anchor="start" fill="#253fa2" font-weight="700">paper citations</text>
+<text x="12" y="85" font-size="17" text-anchor="start" fill="#253fa2">3,764 accepted findings</text>
+<text x="12" y="113" font-size="16" text-anchor="start" fill="#253fa2" font-weight="700">Citations</text>
+<text x="145.5" y="113" font-size="15" text-anchor="middle" fill="#253fa2" font-weight="700">Local</text>
+<text x="145.5" y="131" font-size="14" text-anchor="middle" fill="#253fa2">1–4</text>
+<text x="210.5" y="113" font-size="15" text-anchor="middle" fill="#253fa2" font-weight="700">Material</text>
+<text x="210.5" y="131" font-size="14" text-anchor="middle" fill="#253fa2">5–7</text>
+<text x="275.5" y="113" font-size="15" text-anchor="middle" fill="#253fa2" font-weight="700">Critical</text>
+<text x="275.5" y="131" font-size="14" text-anchor="middle" fill="#253fa2">8–10</text>
+<text x="12" y="165" font-size="16" text-anchor="start" fill="#253fa2">Under 1,000</text>
+<rect x="113" y="142" width="63" height="34" fill="#818abb"/>
+<text x="144.5" y="165" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">538</text>
+<rect x="178" y="142" width="63" height="34" fill="#b2b2c8"/>
+<text x="209.5" y="165" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">200</text>
+<rect x="243" y="142" width="63" height="34" fill="#e7ded7"/>
+<text x="274.5" y="165" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">19</text>
+<text x="12" y="201" font-size="16" text-anchor="start" fill="#253fa2">1,000–9,999</text>
+<rect x="113" y="178" width="63" height="34" fill="#253fa2"/>
+<text x="144.5" y="201" font-size="19" text-anchor="middle" fill="#fff" font-weight="700">1,607</text>
+<rect x="178" y="178" width="63" height="34" fill="#818abb"/>
+<text x="209.5" y="201" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">541</text>
+<rect x="243" y="178" width="63" height="34" fill="#d2cdd1"/>
+<text x="274.5" y="201" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">67</text>
+<text x="12" y="237" font-size="16" text-anchor="start" fill="#253fa2">10,000+</text>
+<rect x="113" y="214" width="63" height="34" fill="#7c86ba"/>
+<text x="144.5" y="237" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">578</text>
+<rect x="178" y="214" width="63" height="34" fill="#b8b7ca"/>
+<text x="209.5" y="237" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">171</text>
+<rect x="243" y="214" width="63" height="34" fill="#e3dad5"/>
+<text x="274.5" y="237" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">26</text>
+<text x="12" y="273" font-size="16" text-anchor="start" fill="#253fa2">Unverified</text>
+<rect x="113" y="250" width="63" height="34" fill="#efe4d9"/>
+<text x="144.5" y="273" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">9</text>
+<rect x="178" y="250" width="63" height="34" fill="#f1e5d9"/>
+<text x="209.5" y="273" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">7</text>
+<rect x="243" y="250" width="63" height="34" fill="#faeddc"/>
+<text x="274.5" y="273" font-size="19" text-anchor="middle" fill="#121d4a" font-weight="700">1</text>
+<path d="M12 290 H306" stroke="#253fa2"/>
+<text x="12" y="316" font-size="16" text-anchor="start" fill="#253fa2" font-weight="700">All findings</text>
+<text x="145.5" y="316" font-size="19" text-anchor="middle" fill="#253fa2" font-weight="700">2,732</text>
+<text x="210.5" y="316" font-size="19" text-anchor="middle" fill="#253fa2" font-weight="700">919</text>
+<text x="275.5" y="316" font-size="19" text-anchor="middle" fill="#253fa2" font-weight="700">113</text>
+<text x="12" y="343" font-size="15" text-anchor="start" fill="#253fa2">Findings on papers with zero citations: 0.</text>
+</g></svg>
