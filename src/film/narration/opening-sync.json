@@ -1,37 +1,416 @@
 {
   "file": "01.wav",
-  "sha256": "e46d1e93576bd60e5fc831a1f1013373013d318ee6fa46c0641b5e7d9baab859",
+  "sha256": "cf6bbb2495862a6e6b029282892170b539a427371857a3f4707a140226ae1c3d",
   "sample_rate_hz": 22050,
   "cues": [
     {
       "text": "a thousand",
       "basis": "Piper phoneme alignment for 1,000",
-      "sample": 17929,
-      "seconds": 0.813107
+      "sample": 27872,
+      "seconds": 1.264036
     },
     {
       "text": "ninety-seven",
       "basis": "Piper phoneme alignment for 97",
-      "sample": 100646,
-      "seconds": 4.564444
-    },
-    {
-      "text": "Nearly half",
-      "basis": "Piper phoneme alignment for 446",
-      "sample": 211829,
-      "seconds": 9.606757
-    },
-    {
-      "text": "three thousand three hundred and forty-eight",
-      "basis": "Piper phoneme alignment for 3,348",
-      "sample": 341165,
-      "seconds": 15.472336
+      "sample": 62585,
+      "seconds": 2.838322
     },
     {
       "text": "eight hundred and fifty-five",
       "basis": "Piper phoneme alignment for 855",
-      "sample": 410541,
-      "seconds": 18.618639
+      "sample": 230238,
+      "seconds": 10.441633
+    },
+    {
+      "text": "Four hundred and forty-six",
+      "basis": "Piper phoneme alignment for 446",
+      "sample": 287685,
+      "seconds": 13.046939
+    },
+    {
+      "text": "one thousand five hundred and thirty-one",
+      "basis": "Piper phoneme alignment for 1,531",
+      "sample": 447346,
+      "seconds": 20.2878
+    },
+    {
+      "text": "six hundred and eighty-one",
+      "basis": "Piper phoneme alignment for 681",
+      "sample": 531448,
+      "seconds": 24.10195
+    },
+    {
+      "text": "Let me show you five examples.",
+      "basis": "Piper phoneme alignment for invitation",
+      "sample": 587714,
+      "seconds": 26.653696
+    }
+  ],
+  "word_marks": [
+    {
+      "text": "We",
+      "sample": 9184,
+      "seconds": 0.416508
+    },
+    {
+      "text": "audited",
+      "sample": 14048,
+      "seconds": 0.637098
+    },
+    {
+      "text": "a",
+      "sample": 27872,
+      "seconds": 1.264036
+    },
+    {
+      "text": "thousand",
+      "sample": 30688,
+      "seconds": 1.391746
+    },
+    {
+      "text": "papers.",
+      "sample": 40416,
+      "seconds": 1.832925
+    },
+    {
+      "text": "In",
+      "sample": 59769,
+      "seconds": 2.710612
+    },
+    {
+      "text": "ninety-seven,",
+      "sample": 62585,
+      "seconds": 2.838322
+    },
+    {
+      "text": "we",
+      "sample": 88185,
+      "seconds": 3.99932
+    },
+    {
+      "text": "found",
+      "sample": 92025,
+      "seconds": 4.173469
+    },
+    {
+      "text": "material",
+      "sample": 98425,
+      "seconds": 4.463719
+    },
+    {
+      "text": "or",
+      "sample": 110713,
+      "seconds": 5.020998
+    },
+    {
+      "text": "critical",
+      "sample": 113273,
+      "seconds": 5.137098
+    },
+    {
+      "text": "errors",
+      "sample": 124025,
+      "seconds": 5.624717
+    },
+    {
+      "text": "that",
+      "sample": 131961,
+      "seconds": 5.984626
+    },
+    {
+      "text": "weakened",
+      "sample": 134777,
+      "seconds": 6.112336
+    },
+    {
+      "text": "or",
+      "sample": 143993,
+      "seconds": 6.530295
+    },
+    {
+      "text": "overturned",
+      "sample": 146809,
+      "seconds": 6.658005
+    },
+    {
+      "text": "a",
+      "sample": 160889,
+      "seconds": 7.296553
+    },
+    {
+      "text": "main",
+      "sample": 162937,
+      "seconds": 7.389433
+    },
+    {
+      "text": "claim.",
+      "sample": 168313,
+      "seconds": 7.633243
+    },
+    {
+      "text": "Altogether,",
+      "sample": 184158,
+      "seconds": 8.351837
+    },
+    {
+      "text": "we",
+      "sample": 207966,
+      "seconds": 9.431565
+    },
+    {
+      "text": "found",
+      "sample": 212062,
+      "seconds": 9.617324
+    },
+    {
+      "text": "errors",
+      "sample": 218718,
+      "seconds": 9.919184
+    },
+    {
+      "text": "in",
+      "sample": 227166,
+      "seconds": 10.302313
+    },
+    {
+      "text": "eight",
+      "sample": 230238,
+      "seconds": 10.441633
+    },
+    {
+      "text": "hundred",
+      "sample": 235102,
+      "seconds": 10.662222
+    },
+    {
+      "text": "and",
+      "sample": 250718,
+      "seconds": 11.370431
+    },
+    {
+      "text": "fifty-five",
+      "sample": 254046,
+      "seconds": 11.521361
+    },
+    {
+      "text": "papers.",
+      "sample": 269662,
+      "seconds": 12.229569
+    },
+    {
+      "text": "Four",
+      "sample": 287685,
+      "seconds": 13.046939
+    },
+    {
+      "text": "hundred",
+      "sample": 292037,
+      "seconds": 13.244308
+    },
+    {
+      "text": "and",
+      "sample": 307141,
+      "seconds": 13.929297
+    },
+    {
+      "text": "forty-six",
+      "sample": 312261,
+      "seconds": 14.161497
+    },
+    {
+      "text": "had",
+      "sample": 327877,
+      "seconds": 14.869705
+    },
+    {
+      "text": "material",
+      "sample": 331205,
+      "seconds": 15.020635
+    },
+    {
+      "text": "or",
+      "sample": 343493,
+      "seconds": 15.577914
+    },
+    {
+      "text": "critical",
+      "sample": 346053,
+      "seconds": 15.694014
+    },
+    {
+      "text": "errors.",
+      "sample": 357317,
+      "seconds": 16.204853
+    },
+    {
+      "text": "We",
+      "sample": 373362,
+      "seconds": 16.932517
+    },
+    {
+      "text": "checked",
+      "sample": 376434,
+      "seconds": 17.071837
+    },
+    {
+      "text": "about",
+      "sample": 382834,
+      "seconds": 17.362086
+    },
+    {
+      "text": "fourteen",
+      "sample": 388466,
+      "seconds": 17.617506
+    },
+    {
+      "text": "claims",
+      "sample": 398450,
+      "seconds": 18.070295
+    },
+    {
+      "text": "per",
+      "sample": 406642,
+      "seconds": 18.441814
+    },
+    {
+      "text": "paper",
+      "sample": 409970,
+      "seconds": 18.592744
+    },
+    {
+      "text": "and",
+      "sample": 421746,
+      "seconds": 19.126803
+    },
+    {
+      "text": "found",
+      "sample": 425074,
+      "seconds": 19.277732
+    },
+    {
+      "text": "problems",
+      "sample": 432498,
+      "seconds": 19.614422
+    },
+    {
+      "text": "in",
+      "sample": 444530,
+      "seconds": 20.160091
+    },
+    {
+      "text": "one",
+      "sample": 447346,
+      "seconds": 20.2878
+    },
+    {
+      "text": "thousand",
+      "sample": 452722,
+      "seconds": 20.53161
+    },
+    {
+      "text": "five",
+      "sample": 461682,
+      "seconds": 20.937959
+    },
+    {
+      "text": "hundred",
+      "sample": 466802,
+      "seconds": 21.170159
+    },
+    {
+      "text": "and",
+      "sample": 479090,
+      "seconds": 21.727438
+    },
+    {
+      "text": "thirty-one",
+      "sample": 482418,
+      "seconds": 21.878367
+    },
+    {
+      "text": "of",
+      "sample": 492914,
+      "seconds": 22.354376
+    },
+    {
+      "text": "them.",
+      "sample": 495730,
+      "seconds": 22.482086
+    },
+    {
+      "text": "Those",
+      "sample": 506616,
+      "seconds": 22.975782
+    },
+    {
+      "text": "claims",
+      "sample": 512760,
+      "seconds": 23.254422
+    },
+    {
+      "text": "came",
+      "sample": 521208,
+      "seconds": 23.637551
+    },
+    {
+      "text": "from",
+      "sample": 526328,
+      "seconds": 23.869751
+    },
+    {
+      "text": "six",
+      "sample": 531448,
+      "seconds": 24.10195
+    },
+    {
+      "text": "hundred",
+      "sample": 537592,
+      "seconds": 24.38059
+    },
+    {
+      "text": "and",
+      "sample": 552952,
+      "seconds": 25.077188
+    },
+    {
+      "text": "eighty-one",
+      "sample": 557560,
+      "seconds": 25.286168
+    },
+    {
+      "text": "papers.",
+      "sample": 569080,
+      "seconds": 25.808617
+    },
+    {
+      "text": "Let",
+      "sample": 587714,
+      "seconds": 26.653696
+    },
+    {
+      "text": "me",
+      "sample": 591810,
+      "seconds": 26.839456
+    },
+    {
+      "text": "show",
+      "sample": 595138,
+      "seconds": 26.990385
+    },
+    {
+      "text": "you",
+      "sample": 600002,
+      "seconds": 27.210975
+    },
+    {
+      "text": "five",
+      "sample": 603074,
+      "seconds": 27.350295
+    },
+    {
+      "text": "examples.",
+      "sample": 610498,
+      "seconds": 27.686984
     }
   ]
 }

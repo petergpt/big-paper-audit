@@ -4,7 +4,7 @@
 
 Across all grades, we found 3,348 errors in 855 papers. Of those errors, 873 were material or critical. They appeared in 446 papers, nearly half the papers we audited.
 
-[Watch the film](media/launch.mp4) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt)
+[Watch the film](media/launch.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/launch.html) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt)
 
 [Reproduce the counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
 

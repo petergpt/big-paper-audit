@@ -1,14 +1,19 @@
 # Rebuild the launch film
 
-The v15 cut uses seven narration clips. In order, they cover the introduction, ecology [#500](../../docs/cases/500.md), economics [#22](../../docs/cases/22.md), social science [#164](../../docs/cases/164.md), materials science [#67](../../docs/cases/67.md), astronomy [#154](../../docs/cases/154.md), and closing. [Case sources](../../docs/sources.md) · [Public register](../../data/register.json)
+The opening follows 1,000 papers through the audit. Each square belongs to the same paper throughout. When the narration turns to claims, dots inside the square show how many claim checks belong to that paper. The five comparisons that follow use the measurements in the case records. [Ecology](../../docs/cases/500.md) · [Economics](../../docs/cases/22.md) · [Social science](../../docs/cases/164.md) · [Materials science](../../docs/cases/67.md) · [Astronomy](../../docs/cases/154.md)
 
-To rebuild v15 offline, use the matching renderer, seven narration WAVs, script, sentence timings, edited caption cues, fonts and the six [illustrations](film-assets/v15/ART.md). From the repository root, run the renderer with Python 3.11 or later, Pillow and FFmpeg with the libx264 and AAC encoders.
+## Play the film
+
+Open the MP4 in a video player, or download the HTML file and open it in a browser. The HTML plays offline and includes the narration, fonts, graphics and subtitles. Its audio controls play, pause and seek through the animation. [MP4](../../media/launch.mp4) · [Standalone HTML](../../media/launch.html) · [Transcript](../../media/transcript.md) · [WebVTT captions](../../media/launch.vtt)
+
+## Build from source
+
+Use Python 3.11 or newer with Pillow, Node.js 18 or newer, Chrome or Chromium with headless mode, and FFmpeg 5.1 or newer with PNG decoding, image2pipe, libx264 and AAC. From the repository root, run
 
 ```sh
-mkdir -p film-output
-python3 -B src/film/launch_film.py data/register.json src/film/narration film-output/big-paper-audit-launch-v15.mp4
+python3 src/film/build_film.py data/register.json src/film/narration film-output/launch.mp4
 ```
 
-The renderer also writes `big-paper-audit-launch-v15.md` (transcript) and `big-paper-audit-launch-v15.vtt` (captions) in the output directory. To use an FFmpeg executable outside your search path, append `--ffmpeg path/to/ffmpeg`. Encoded bytes can vary with library and encoder versions. [Published media digests](../../media/checksums.json)
+The command writes the MP4, a standalone HTML player, a Markdown transcript and WebVTT captions. Use `--chrome` or `--ffmpeg` to specify an executable path. The builder reads the public register, checks the counts and narration, then renders the HTML canvas once per video frame at 24 fps. It decodes the complete MP4 and verifies the frame count. Encoder, browser and font-rendering versions can affect the output bytes. [Published checksums](../../media/checksums.json)
 
-[Narration script](narration/script.json) · [Sentence timings](narration/timings.json) · [Caption phrases and timing](narration/caption-cues.json) · [Opening animation timing](narration/opening-sync.json) · [Narration credits](narration/CREDIT.md) · [Font licenses and project notices](../../NOTICES.md)
+[Player template](player.html) · [Opening and timeline](sequence.js) · [First two cases](case-pair.js) · [Last three cases](case-trio.js) · [Narration script](narration/script.json) · [Caption timing](narration/caption-cues.json) · [Credits](../../NOTICES.md)

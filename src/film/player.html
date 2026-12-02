@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Big Paper Audit · The launch film</title>
+<style>
+@font-face {font-family: Geist; src: url("__GEIST_FONT__") format("truetype"); font-weight: 100 900}
+@font-face {font-family: SourceSans; src: url("__CAPTION_FONT__") format("truetype"); font-weight: 200 900}
+* {box-sizing: border-box}
+html {color: #1f2a29; background: #f8f6f0; font-family: Geist, sans-serif}
+body {margin: 0; min-height: 100vh; min-height: 100svh; display: grid; align-content: center}
+main {margin: 0 auto; width: min(100%, 1440px, max(660px, calc((100svh - 100px) * 16 / 9)))}
+canvas {display: block; width: 100%; height: auto; aspect-ratio: 16 / 9}
+nav {display: flex; align-items: center; gap: 16px; padding: 10px max(5%, 16px) 16px}
+audio {min-width: 0; flex: 1}
+a {color: #005b4d; font-size: .95rem; text-underline-offset: .17em}
+p {padding: 0 1rem}
+@media (max-width: 440px) {nav {flex-wrap: wrap} audio {flex-basis: 100%}}
+</style>
+</head>
+<body>
+<main aria-label="Big Paper Audit film">
+<canvas id="film" width="1280" height="720" role="img" aria-label="Big Paper Audit animated data film"></canvas>
+<nav aria-label="Film controls">
+<audio id="narration" controls preload="auto" src="__AUDIO_URL__" aria-label="Play or seek through the narrated film"></audio>
+<a href="https://github.com/petergpt/big-paper-audit">Explore the audit</a>
+</nav>
+<p class="sr" role="status" id="error" hidden></p>
+<noscript><p>This animated film uses JavaScript. <a href="https://github.com/petergpt/big-paper-audit/blob/main/media/launch.mp4">Watch the MP4</a>.</p></noscript>
+</main>
+<script>
+"use strict";
+const filmData = __FILM_DATA__;
+__FILM_JS__
+const canvas = document.getElementById("film");
+const ctx = canvas.getContext("2d", {alpha: false});
+const audio = document.getElementById("narration");
+const sequence = makeSequence(filmData);
+window.renderFrame = function(frame) {
+  const index = Math.max(0, Math.min(filmData.frames - 1, Math.floor(frame)));
+  const sceneIndex = filmData.scenes.findLastIndex(s => s.startFrame <= index);
+  const scene = filmData.scenes[sceneIndex];
+  const t = (index - scene.startFrame) / filmData.fps - scene.lead;
+  ctx.save();
+  sequence.draw(ctx, sceneIndex, t, scene);
+  ctx.restore();
+  return canvas;
+};
+function syncFrame() {window.renderFrame(Math.floor(audio.currentTime * filmData.fps))}
+let raf = 0;
+function tick() {
+  syncFrame();
+  if (!audio.paused && !audio.ended) raf = requestAnimationFrame(tick);
+}
+window.filmReady = Promise.all([
+  document.fonts.load('500 40px Geist'), document.fonts.load('640 80px Geist'),
+  document.fonts.load('540 46px SourceSans')
+]).then(() => {
+  syncFrame();
+  for (const name of ["seeked", "seeking", "pause", "loadedmetadata", "ended"]) {
+    audio.addEventListener(name, syncFrame);
+  }
+  audio.addEventListener("play", () => {cancelAnimationFrame(raf); tick()});
+  if (!audio.paused) tick();
+  return true;
+});
+window.filmReady.catch(e => {
+  const message = document.getElementById("error");
+  message.hidden = false;
+  message.textContent = "The film could not load. " + e.message;
+});
+</script>
+<template id="credits"><pre>Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name &#x27;Source&#x27;. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+# Narration credit
+
+Synthetic narration with Piper’s Scottish female voice `en_GB-alba-medium`, based on the *Alba speech corpus* by Cassia Valentini-Botinhao and Junichi Yamagishi (University of Edinburgh, 2019). The corpus is licensed under Creative Commons Attribution 4.0 International. [Corpus](https://doi.org/10.7488/ds/2506) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The selected Piper weights were fine-tuned from the medium US English Lessac base. Model revision `b4e358ffcb232591bf73a540e70f7de528e4174a`, ONNX SHA-256 `401369c4a81d09fdd86c32c5c864440811dbdcc66466cde2d64f7133a66ad03b`. [Pinned model card](https://huggingface.co/rhasspy/piper-voices/blob/b4e358ffcb232591bf73a540e70f7de528e4174a/en/en_GB/alba/medium/MODEL_CARD)
+
+Piper 1.4.2 render settings are length scale 0.96, noise scale 0.60, noise width 0.68 and volume 0.85. Audio format is 22,050 Hz, 16-bit mono PCM. Scene times in `timings.json` use a continuous timeline with the WAVs placed end to end. Sentence cues are relative to the start of each WAV.
+
+The narration script gives the words for each scene. The timing file pairs each scene with its WAV file and gives its sentence timings. The [edited caption cues](caption-cues.json) give the phrase boundaries used for the on-screen subtitles and WebVTT file. [Narration script](script.json) · [Timing file](timings.json)
+</pre></template>
+</body>
+</html>

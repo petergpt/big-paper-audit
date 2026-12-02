@@ -1,0 +1,277 @@
+"""Build the offline canvas player, transcript, WebVTT and narrated H.264 film.
+
+Install Python 3.11+ with Pillow, Node.js 18+, Chrome or Chromium, and FFmpeg
+5.1+ with image2pipe, PNG decoding, libx264 and AAC. From the repository root:
+
+    python3 src/film/build_film.py data/register.json src/film/narration out/launch.mp4
+
+Append --ffmpeg or --chrome to select a local executable. No npm install or
+network access is needed to build. Encoder and font-library versions can affect
+output bytes.
+"""
+
+import argparse
+import base64
+from collections import Counter
+import hashlib
+from io import BytesIO
+import json
+import math
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import wave
+
+from PIL import ImageFont
+
+HERE = Path(__file__).resolve().parent
+ASSETS = HERE / "film-assets"
+CAPTION_FONT = "SourceSans3[wght].ttf"
+SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "sequence.js")
+FPS = 24
+SCENES = ("The audit", "Ecology", "Economics", "Social science",
+          "Materials science", "Astronomy", "Explore the audit")
+CASE_IDS = (500, 22, 164, 67, 154)
+REPO = "https://github.com/petergpt/big-paper-audit"
+CREDIT = "Alba synthetic voice, University of Edinburgh, CC BY 4.0. https://doi.org/10.7488/ds/2506"
+
+
+def paper_data(register):
+    claims = register["claims"]
+    central = {(c["paperId"], c["id"]) for c in claims if c["role"] == "central"}
+    failed = {(c["paperId"], c["id"]) for c in claims if c["outcome"] == "discrepancy"}
+    discrepancies = Counter(c["paperId"] for c in claims if c["outcome"] == "discrepancy")
+    checked = Counter(c["paperId"] for c in claims if c["coverage"] in ("direct", "partial"))
+    publication = [f for f in register["findings"] if f["scopeType"] == "publication"]
+    serious = [f for f in publication if f["grade"] >= 5]
+    main = {f["paperId"] for f in serious if f["impact"] in ("weakened", "overturned")
+            and any((f["paperId"], cid) in central for cid in f["claimIds"])}
+    material = {f["paperId"] for f in serious}
+    errors = Counter(f["paperId"] for f in publication)
+    papers = [
+        {"id": p["id"], "main": p["id"] in main, "serious": p["id"] in material,
+         "any": p["id"] in errors, "discrepancies": discrepancies[p["id"]],
+         "checked": checked[p["id"]], "publicationErrors": errors[p["id"]]}
+        for p in register["papers"]
+    ]
+    counts = {
+        "papers": (len(papers), 1000),
+        "distinct papers": (len({p["id"] for p in papers}), 1000),
+        "checked claims": (checked.total(), 14408),
+        "papers with an affected main claim": (sum(p["main"] for p in papers), 97),
+        "serious publication findings": (len(serious), 873),
+        "papers with serious publication findings": (sum(p["serious"] for p in papers), 446),
+        "publication findings": (sum(p["publicationErrors"] for p in papers), 3348),
+        "papers with publication findings": (sum(p["any"] for p in papers), 855),
+        "discrepant claims": (sum(p["discrepancies"] for p in papers), 1531),
+        "papers with discrepant claims": (sum(p["discrepancies"] > 0 for p in papers), 681),
+    }
+    for label, (actual, expected) in counts.items():
+        if actual != expected:
+            raise ValueError(f"Register: expected {expected} {label}, found {actual}")
+    if max(discrepancies.values()) > 9:
+        raise ValueError("Register exceeds the opening grid's nine marks per paper")
+    cases = {f["id"]: f for f in serious if f["novelty"] == "no_prior_found"}
+    for fid in CASE_IDS:
+        case = cases.get(fid)
+        if not case or not any((case["paperId"], cid) in failed for cid in case["claimIds"]):
+            raise ValueError(f"Case #{fid} fails the published film's finding or claim checks")
+    return papers
+
+
+def stamp(seconds):
+    ms = round(seconds * 1000)
+    return f"{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02}.{ms%1000:03}"
+
+
+def caption_lines(text, font):
+    """Preserve the v14 subtitle line breaks even when building without its renderer."""
+    width = 1136
+    if "\n" in text:
+        lines = text.splitlines()
+        if len(lines) == 2 and all(font.getlength(line) <= width for line in lines):
+            return text
+        raise ValueError(f"Edited subtitle does not fit: {text}")
+    if font.getlength(text) <= width:
+        return text
+    choices = []
+    words = text.split()
+    for i in range(1, len(words)):
+        first, second = " ".join(words[:i]), " ".join(words[i:])
+        a, b = font.getlength(first), font.getlength(second)
+        if max(a, b) <= width:
+            penalty = 100 if words[i-1].lower() in ("a", "an", "the", "to", "and", "of", "in") else 0
+            bonus = 110 if first.endswith((",", ".", "?")) else 0
+            choices.append((abs(a - b) + penalty - bonus, first, second))
+    if not choices:
+        raise ValueError(f"Subtitle is too long for two lines: {text}")
+    _, first, second = min(choices)
+    return first + "\n" + second
+
+
+def narration(directory, audio):
+    timing = json.loads((directory / "timings.json").read_bytes())
+    script = (directory / "script.json").read_bytes()
+    rows = timing["scenes"]
+    rate = timing["sample_rate_hz"]
+    captions = json.loads((directory / "caption-cues.json").read_bytes())["scenes"]
+    sync = json.loads((directory / "opening-sync.json").read_bytes())
+    if timing["voice_id"] != "en_GB-alba-medium" or hashlib.sha256(script).hexdigest() != timing["script_sha256"]:
+        raise ValueError("Narration voice or script differs from timings.json")
+    if len(rows) != len(SCENES) or len(captions) != len(rows) or json.loads(script) != [r["text"] for r in rows]:
+        raise ValueError("Narration, captions and script must describe the same seven scenes")
+    if (sync["sha256"], sync["file"], sync["sample_rate_hz"]) != (rows[0]["sha256"], rows[0]["file"], rate):
+        raise ValueError("opening-sync.json differs from the opening narration")
+
+    font = ImageFont.truetype(str(ASSETS / CAPTION_FONT), 46)
+    font.set_variation_by_axes([600])
+    scenes = []
+    vtt = ["WEBVTT", ""]
+    transcript = ["# Big Paper Audit", ""]
+    clock = 0
+    with wave.open(str(audio), "wb") as track:
+        track.setparams((1, 2, rate, 0, "NONE", "not compressed"))
+        for i, (name, row, cues) in enumerate(zip(SCENES, rows, captions)):
+            path = directory / row["file"]
+            wav = path.read_bytes()
+            if hashlib.sha256(wav).hexdigest() != row["sha256"]:
+                raise ValueError(f"Narration digest mismatch: {path}")
+            with wave.open(BytesIO(wav), "rb") as clip:
+                if clip.getparams()[:4] != (1, 2, rate, row["frames"]):
+                    raise ValueError(f"Expected timed mono 16-bit PCM: {path}")
+                samples = clip.getnframes()
+                pcm = clip.readframes(samples)
+                if len(pcm) != samples * 2:
+                    raise ValueError(f"Incomplete PCM: {path}")
+            duration = samples / rate
+            lead = 0.65 if 1 <= i <= len(CASE_IDS) else 0.18
+            tail = 2.6 if i == len(rows) - 1 else 1.05
+            frames = math.ceil((lead + duration + tail) * FPS)
+            scene_captions = []
+            previous_end = 0
+            for cue in cues:
+                start, end = cue["start"], cue["end"]
+                if not previous_end <= start < end <= duration + 0.001:
+                    raise ValueError(f"Invalid caption interval {start}..{end} in {name}")
+                previous_end = end
+                text = caption_lines(cue["text"], font)
+                scene_captions.append({"start": start, "end": end, "text": text})
+                offset = clock / FPS + lead
+                vtt.extend([f"{stamp(offset + start)} --> {stamp(offset + end)}", text, ""])
+            transcript.extend([f"**{stamp(clock / FPS)[:8]} · {name}**", row["text"], ""])
+            scenes.append(dict(name=name, frames=frames, startFrame=clock, lead=lead,
+                               duration=duration, captions=scene_captions))
+            clock += frames
+            track.writeframesraw(bytes(2 * round(lead * rate)))
+            track.writeframesraw(pcm)
+            # Round cumulative boundaries to avoid fractional-sample drift at 24 fps.
+            track.writeframesraw(bytes(2 * (round(clock * rate / FPS) - track.getnframes())))
+    return scenes, sync, "\n".join(vtt) + "\n", "\n".join(transcript) + f"\n{REPO}\n"
+
+
+def data_url(path, mime):
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+
+def player_html(data, audio):
+    template = (HERE / "player.html").read_text(encoding="utf-8")
+    scripts = "\n;\n".join((HERE / name).read_text(encoding="utf-8") for name in SCRIPTS)
+    if re.search(r"</script\b", scripts, re.IGNORECASE):
+        raise ValueError("Inline JavaScript contains an unescaped </script tag")
+    slots = {
+        "__FILM_DATA__": json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c"),
+        "__FILM_JS__": scripts,
+        "__GEIST_FONT__": data_url(ASSETS / "Geist[wght].ttf", "font/ttf"),
+        "__CAPTION_FONT__": data_url(ASSETS / CAPTION_FONT, "font/ttf"),
+        "__AUDIO_URL__": data_url(audio, "audio/wav"),
+    }
+    for token in slots:
+        if token not in template:
+            raise ValueError(f"Missing player.html placeholder {token}")
+    return re.sub("|".join(slots), lambda match: slots[match[0]], template)
+
+
+def encode(ffmpeg, chrome, html, audio, mp4, frames):
+    cmd = [ffmpeg, "-nostdin", "-hide_banner", "-v", "error", "-xerror",
+           "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "png", "-i", "pipe:0",
+           "-i", str(audio), "-map", "0:v:0", "-map", "1:a:0",
+           "-c:v", "libx264", "-crf", "18", "-preset", "veryfast",
+           "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-pix_fmt", "yuv420p",
+           "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+           "-color_range", "tv", "-c:a", "aac", "-b:a", "96k", "-metadata:s:a:0", "language=eng",
+           "-metadata", "title=Big Paper Audit", "-metadata", "comment=" + CREDIT,
+           "-movflags", "+faststart", str(mp4)]
+    capture = ["node", str(HERE / "capture.mjs"), chrome, str(html), str(frames)]
+    with subprocess.Popen(capture, stdout=subprocess.PIPE) as browser:
+        try:
+            subprocess.run(cmd, stdin=browser.stdout, check=True)
+        except BaseException:
+            browser.terminate()
+            raise
+        finally:
+            browser.stdout.close()
+        if browser.wait():
+            raise RuntimeError("Canvas frame capture failed")
+
+    progress = subprocess.run(
+        [ffmpeg, "-nostdin", "-hide_banner", "-v", "error", "-xerror", "-progress", "pipe:1",
+         "-i", str(mp4), "-map", "0:v:0", "-map", "0:a:0", "-fps_mode", "passthrough", "-f", "null", "-"],
+        check=True, stdout=subprocess.PIPE, text=True,
+    ).stdout
+    decoded = re.findall(r"^frame=(\d+)$", progress, re.MULTILINE)
+    if not decoded or int(decoded[-1]) != frames:
+        raise ValueError(f"Expected {frames} decoded frames, got {decoded[-1] if decoded else 'no count'}")
+
+
+def executable(value, candidates):
+    for candidate in ([value] if value else candidates):
+        path = shutil.which(candidate)
+        if path:
+            return path
+    raise ValueError("Executable not found: " + (value or " / ".join(candidates)))
+
+
+def build(args):
+    output = args.output.absolute()
+    if output.suffix.lower() != ".mp4" or output.with_suffix(".html").resolve() == HERE / "player.html":
+        raise ValueError("Choose an output .mp4 whose .html sibling is separate from the source template")
+    ffmpeg = executable(args.ffmpeg, ["ffmpeg"])
+    chrome = executable(args.chrome, ["chromium", "chromium-browser", "google-chrome", "google-chrome-stable"])
+    executable(None, ["node"])
+    papers = paper_data(json.loads(args.register.read_bytes()))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as scratch, tempfile.TemporaryDirectory(dir=output.parent) as staging:
+        stage = Path(staging)
+        audio = Path(scratch) / "sound.wav"
+        scenes, sync, vtt, transcript = narration(args.narration, audio)
+        frames = sum(s["frames"] for s in scenes)
+        data = dict(fps=FPS, frames=frames, scenes=scenes, papers=papers, openingSync=sync)
+        html = stage / "film.html"
+        html.write_text(player_html(data, audio), encoding="utf-8")
+        (stage / "film.vtt").write_text(vtt, encoding="utf-8")
+        (stage / "film.md").write_text(transcript, encoding="utf-8")
+        mp4 = stage / "film.mp4"
+        encode(ffmpeg, chrome, html, audio, mp4, frames)
+        for suffix in (".html", ".vtt", ".md"):
+            (stage / ("film" + suffix)).replace(output.with_suffix(suffix))
+        mp4.replace(output)
+    print(f"{output} · {frames} decoded frames · {frames / FPS:.3f} s")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("register", type=Path)
+    parser.add_argument("narration", type=Path)
+    parser.add_argument("output", type=Path, metavar="OUTPUT.mp4")
+    parser.add_argument("--ffmpeg", help="FFmpeg executable (default: ffmpeg on PATH)")
+    parser.add_argument("--chrome", help="Chrome or Chromium executable (default: search PATH)")
+    try:
+        build(parser.parse_args())
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError, wave.Error) as error:
+        parser.exit(1, f"build_film: {error}\n")
+
+
+if __name__ == "__main__":
+    main()
