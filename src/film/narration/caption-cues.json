@@ -3,22 +3,32 @@
     [
       {
         "start": 0.045,
-        "end": 2.473,
-        "text": "We audited 1,000 papers."
+        "end": 2.976,
+        "text": "In 97 of the 1,000 papers we audited,"
       },
       {
-        "start": 2.933,
-        "end": 5.66,
-        "text": "About 85% had at least one error."
+        "start": 2.976,
+        "end": 6.48,
+        "text": "a material or critical error\nweakened or overturned a main claim."
       },
       {
-        "start": 6.12,
-        "end": 9.513,
+        "start": 6.73,
+        "end": 10.123,
         "text": "Nearly half of all the papers\nhad a material or critical error."
       },
       {
-        "start": 9.973,
-        "end": 11.935,
+        "start": 10.373,
+        "end": 12.097,
+        "text": "Including smaller errors,"
+      },
+      {
+        "start": 12.097,
+        "end": 14.675,
+        "text": "about 85% had at least one error."
+      },
+      {
+        "start": 14.925,
+        "end": 16.887,
         "text": "Let me show you five examples."
       }
     ],
@@ -139,14 +149,19 @@
     ],
     [
       {
+        "text": "GPT-6.2 Astra produced more than 10 million tokens\nof output during the independent review.",
         "start": 0.045,
-        "end": 2.172,
-        "text": "Explore all 1,000 papers"
+        "end": 5.827
       },
       {
-        "start": 2.172,
-        "end": 5.944,
-        "text": "and the evidence behind each finding\nin Big Paper Audit on GitHub."
+        "text": "Explore all 1,000 papers",
+        "start": 6.172,
+        "end": 8.299
+      },
+      {
+        "text": "and the evidence behind each finding\nin Big Paper Audit on GitHub.",
+        "start": 8.299,
+        "end": 12.071
       }
     ]
   ]

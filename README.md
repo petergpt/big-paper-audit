@@ -1,6 +1,6 @@
 # Big Paper Audit
 
-**Of the 1,000 papers we audited, about 85% had at least one error. Nearly half had a material or critical error.**
+**In 97 of the 1,000 papers we audited, a material or critical error weakened or overturned a main claim.** Nearly half of all the papers had a material or critical error. About 85% had at least one error.
 
 [Watch the film](media/launch.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/launch.html) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt)
 
@@ -16,7 +16,9 @@
 
 ## Explore the audit
 
-We found 3,348 publication errors in 855 papers. Of these, 873 were material or critical, affecting 446 papers. In 97 papers, a material or critical error weakened or overturned a main claim. [Reproduce the counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
+We found 3,348 publication errors in 855 papers. Of these, 873 were material or critical, affecting 446 papers. [Reproduce the counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
+
+The scientific reviews cost an estimated **$6,986 at Standard API rates**, about **$7 per paper**, including the original Sol audit and the independent Astra re-audit. [Cost breakdown](docs/review-cost.md)
 
 [Open the findings browser offline](docs/offline.md) · [Find the original sources](docs/sources.md) · [Download the public register](data/register.json) · [Read the data dictionary](docs/data-dictionary.md)
 

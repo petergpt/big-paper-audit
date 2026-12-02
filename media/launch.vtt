@@ -1,92 +1,103 @@
 WEBVTT
 
-00:00:00.225 --> 00:00:02.653
-We audited 1,000 papers.
+00:00:00.225 --> 00:00:03.156
+In 97 of the 1,000 papers we audited,
 
-00:00:03.113 --> 00:00:05.840
-About 85% had at least one error.
+00:00:03.156 --> 00:00:06.660
+a material or critical error
+weakened or overturned a main claim.
 
-00:00:06.300 --> 00:00:09.693
+00:00:06.910 --> 00:00:10.303
 Nearly half of all the papers
 had a material or critical error.
 
-00:00:10.153 --> 00:00:12.115
+00:00:10.553 --> 00:00:12.277
+Including smaller errors,
+
+00:00:12.277 --> 00:00:14.855
+about 85% had at least one error.
+
+00:00:15.105 --> 00:00:17.067
 Let me show you five examples.
 
-00:00:13.945 --> 00:00:15.410
+00:00:18.903 --> 00:00:20.368
 First, ecology.
 
-00:00:15.590 --> 00:00:19.108
+00:00:20.548 --> 00:00:24.066
 Do sheep outweigh all wild mammals,
 as one paper claims?
 
-00:00:19.288 --> 00:00:22.334
+00:00:24.246 --> 00:00:27.292
 Add land and marine mammals in the authors’ own data.
 
-00:00:22.514 --> 00:00:25.096
+00:00:27.472 --> 00:00:30.054
 Wild mammals weigh 61 million tonnes.
 
-00:00:25.276 --> 00:00:27.354
+00:00:30.234 --> 00:00:32.312
 Sheep weigh 39 million.
 
-00:00:29.195 --> 00:00:31.827
+00:00:34.153 --> 00:00:36.785
 In economics, the Penn World Table paper said
 
-00:00:31.827 --> 00:00:34.990
+00:00:36.785 --> 00:00:39.948
 a new price survey would leave
 earlier growth rates unchanged.
 
-00:00:35.170 --> 00:00:37.631
+00:00:40.128 --> 00:00:42.589
 In a three-country test, a price update abroad
 
-00:00:37.631 --> 00:00:41.525
+00:00:42.589 --> 00:00:46.483
 moved one country’s measured growth
 from 0 to nearly 20%.
 
-00:00:43.362 --> 00:00:47.009
+00:00:48.320 --> 00:00:51.967
 In social science, researchers estimated
 that the Chinese government
 
-00:00:47.009 --> 00:00:51.140
+00:00:51.967 --> 00:00:56.098
 fabricated 448 million social media posts in one year.
 
-00:00:51.320 --> 00:00:55.024
+00:00:56.278 --> 00:00:59.982
 Use the same provincial internet-user count
 throughout their calculation,
 
-00:00:55.024 --> 00:00:58.150
+00:00:59.982 --> 00:01:03.108
 and the estimate falls to 328 million.
 
-00:00:59.987 --> 00:01:02.669
+00:01:04.945 --> 00:01:07.627
 In materials science, a computer search counted
 
-00:01:02.669 --> 00:01:05.333
+00:01:07.627 --> 00:01:10.291
 32 billion possible four-ion combinations.
 
-00:01:05.513 --> 00:01:07.205
+00:01:10.471 --> 00:01:12.163
 Some appeared several times.
 
-00:01:07.385 --> 00:01:11.228
+00:01:12.343 --> 00:01:16.186
 Counting each combination and ratio once
 leaves fewer than 6 billion.
 
-00:01:13.070 --> 00:01:15.701
+00:01:18.028 --> 00:01:20.659
 In astronomy, one comparison favoured a model
 
-00:01:15.701 --> 00:01:18.286
+00:01:20.659 --> 00:01:23.244
 with a distant moon by more than 7,000 to 1.
 
-00:01:18.466 --> 00:01:21.705
+00:01:23.424 --> 00:01:26.663
 The authors’ final calculations
 still favoured the moon model,
 
-00:01:21.705 --> 00:01:23.527
+00:01:26.663 --> 00:01:28.485
 but by just 27 to 1.
 
-00:01:24.892 --> 00:01:27.019
+00:01:29.850 --> 00:01:35.632
+GPT-6.2 Astra produced more than 10 million tokens
+of output during the independent review.
+
+00:01:35.977 --> 00:01:38.104
 Explore all 1,000 papers
 
-00:01:27.019 --> 00:01:30.791
+00:01:38.104 --> 00:01:41.876
 and the evidence behind each finding
 in Big Paper Audit on GitHub.
 

@@ -1,38 +1,38 @@
 {
   "voice_id": "en_GB-alba-medium",
-  "script_sha256": "98a7eb9590ddc33c1a8e378bbefd6f395348b829941c210700eb311125b46f8e",
+  "script_sha256": "d3d28527eeace1518eaa52522a6a16d0daf449db4adf298e2a52889cdfb217e5",
   "sample_rate_hz": 22050,
   "channels": 1,
-  "total_seconds": 80.889025,
+  "total_seconds": 91.967891,
   "scenes": [
     {
       "file": "01.wav",
-      "text": "We audited a thousand papers. About eighty-five per cent had at least one error. Nearly half of all the papers had a material or critical error. Let me show you five examples.",
-      "sha256": "047afa16fc72a007de0d092becf8b104f61d1777e9edf11923336d511e1e8bcd",
-      "frames": 264933,
-      "duration_seconds": 12.015102,
+      "text": "In ninety-seven of the thousand papers we audited, a material or critical error weakened or overturned a main claim. Nearly half of all the papers had a material or critical error. Including smaller errors, about eighty-five per cent had at least one error. Let me show you five examples.",
+      "sha256": "1c2d5231debaf91361254d42335c2f5b02e3e18af25103829c4580c4f8a9f0b9",
+      "frames": 374127,
+      "duration_seconds": 16.967211,
       "start_seconds": 0.0,
-      "end_seconds": 12.015102,
+      "end_seconds": 16.967211,
       "sentence_cues": [
         {
-          "text": "We audited a thousand papers.",
+          "text": "In ninety-seven of the thousand papers we audited, a material or critical error weakened or overturned a main claim.",
           "start_seconds": 0.044989,
-          "end_seconds": 2.472562
-        },
-        {
-          "text": "About eighty-five per cent had at least one error.",
-          "start_seconds": 2.932562,
-          "end_seconds": 5.659819
+          "end_seconds": 6.479819
         },
         {
           "text": "Nearly half of all the papers had a material or critical error.",
-          "start_seconds": 6.119819,
-          "end_seconds": 9.513016
+          "start_seconds": 6.729796,
+          "end_seconds": 10.122993
+        },
+        {
+          "text": "Including smaller errors, about eighty-five per cent had at least one error.",
+          "start_seconds": 10.372971,
+          "end_seconds": 14.675147
         },
         {
           "text": "Let me show you five examples.",
-          "start_seconds": 9.973016,
-          "end_seconds": 11.935102
+          "start_seconds": 14.925125,
+          "end_seconds": 16.887211
         }
       ]
     },
@@ -42,8 +42,8 @@
       "sha256": "09984b1d18b95c3055bee0be8214b9af0437acc92ab9b8e003fb3d34f443a7b3",
       "frames": 298431,
       "duration_seconds": 13.534286,
-      "start_seconds": 12.015102,
-      "end_seconds": 25.549388,
+      "start_seconds": 16.967211,
+      "end_seconds": 30.501497,
       "sentence_cues": [
         {
           "text": "First, ecology.",
@@ -78,8 +78,8 @@
       "sha256": "70936d82d9d2d4aa6ac9d5ab64f89e81e3778dde3cb0c27eaa62ad44c341f89e",
       "frames": 274623,
       "duration_seconds": 12.454558,
-      "start_seconds": 25.549388,
-      "end_seconds": 38.003946,
+      "start_seconds": 30.501497,
+      "end_seconds": 42.956054,
       "sentence_cues": [
         {
           "text": "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged.",
@@ -99,8 +99,8 @@
       "sha256": "ae64f854a065b2af2bcd363227622864b8197e9ac2bd19b5dd8a855cb2184559",
       "frames": 328832,
       "duration_seconds": 14.913016,
-      "start_seconds": 38.003946,
-      "end_seconds": 52.916961,
+      "start_seconds": 42.956054,
+      "end_seconds": 57.86907,
       "sentence_cues": [
         {
           "text": "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year.",
@@ -120,8 +120,8 @@
       "sha256": "877c3b906138c04ce6bee253ab56ac6eeb0269c5a94f0f2c68c68c08541467ef",
       "frames": 250622,
       "duration_seconds": 11.366077,
-      "start_seconds": 52.916961,
-      "end_seconds": 64.283039,
+      "start_seconds": 57.86907,
+      "end_seconds": 69.235147,
       "sentence_cues": [
         {
           "text": "In materials science, a computer search counted thirty-two billion possible four-ion combinations.",
@@ -146,8 +146,8 @@
       "sha256": "e799185855ec6949dc3ea3b30688c900386a1da97d851a9f354f950ce244b8d4",
       "frames": 233333,
       "duration_seconds": 10.581995,
-      "start_seconds": 64.283039,
-      "end_seconds": 74.865034,
+      "start_seconds": 69.235147,
+      "end_seconds": 79.817143,
       "sentence_cues": [
         {
           "text": "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one.",
@@ -163,17 +163,22 @@
     },
     {
       "file": "07.wav",
-      "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
-      "sha256": "692b1ac3aa67c1b22b83741266b631ee2a60cb03ae11092f6316ae56abdfaa4f",
-      "frames": 132829,
-      "duration_seconds": 6.023991,
-      "start_seconds": 74.865034,
-      "end_seconds": 80.889025,
+      "text": "GPT-6.2 Astra produced more than ten million tokens of output during the independent review. Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+      "sha256": "bc7015f48d9602100044a1c4f7df8a8f9fd460e66911467f8f631de9af6f9f52",
+      "frames": 267924,
+      "duration_seconds": 12.150748,
+      "start_seconds": 79.817143,
+      "end_seconds": 91.967891,
       "sentence_cues": [
         {
-          "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+          "text": "GPT-6.2 Astra produced more than ten million tokens of output during the independent review.",
           "start_seconds": 0.044989,
-          "end_seconds": 5.943991
+          "end_seconds": 5.826757
+        },
+        {
+          "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+          "start_seconds": 6.171746,
+          "end_seconds": 12.070748
         }
       ]
     }

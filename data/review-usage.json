@@ -1,0 +1,186 @@
+{
+  "pricing_checked": "2026-12-02",
+  "currency": "USD",
+  "api_tier": "Standard",
+  "papers": 1000,
+  "measure": "API-equivalent cost of identifiable scientific audit work in retained logs",
+  "rates_usd_per_million": {
+    "gpt-6.2-sol": {
+      "uncached_input": "2.00",
+      "cached_input": "0.10",
+      "output": "10.00"
+    },
+    "gpt-6.2-astra": {
+      "uncached_input": "8.00",
+      "cached_input": "0.40",
+      "output": "40.00"
+    }
+  },
+  "long_context": {
+    "above_input_tokens": 272000,
+    "input_multiplier": 2,
+    "cached_input_multiplier": 2,
+    "output_multiplier": "1.5"
+  },
+  "web_search_usd_per_completed_item": "0.01",
+  "by_phase_model_context": [
+    {
+      "phase": "independent_review",
+      "model": "gpt-6.2-astra",
+      "context": "short",
+      "responses": 26025,
+      "uncached_input_tokens": 52778853,
+      "cached_input_tokens": 3187903360,
+      "output_tokens": 10189402,
+      "reasoning_output_tokens": 1307711,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 3250871615,
+      "model_usd": "2104.968248"
+    },
+    {
+      "phase": "original_audit_and_replication",
+      "model": "gpt-6.2-astra",
+      "context": "short",
+      "responses": 600,
+      "uncached_input_tokens": 1628572,
+      "cached_input_tokens": 34525312,
+      "output_tokens": 179975,
+      "reasoning_output_tokens": 11442,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 36333859,
+      "model_usd": "34.0377008"
+    },
+    {
+      "phase": "original_audit_and_replication",
+      "model": "gpt-6.2-sol",
+      "context": "long",
+      "responses": 27718,
+      "uncached_input_tokens": 81946631,
+      "cached_input_tokens": 9782073344,
+      "output_tokens": 21603363,
+      "reasoning_output_tokens": 5862968,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 9885623338,
+      "model_usd": "2608.2516378"
+    },
+    {
+      "phase": "original_audit_and_replication",
+      "model": "gpt-6.2-sol",
+      "context": "short",
+      "responses": 62361,
+      "uncached_input_tokens": 249144445,
+      "cached_input_tokens": 8714697344,
+      "output_tokens": 37186791,
+      "reasoning_output_tokens": 7617055,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 9001028580,
+      "model_usd": "1741.6265344"
+    },
+    {
+      "phase": "review_support_and_follow_up",
+      "model": "gpt-6.2-astra",
+      "context": "short",
+      "responses": 3753,
+      "uncached_input_tokens": 11882773,
+      "cached_input_tokens": 252792192,
+      "output_tokens": 1010349,
+      "reasoning_output_tokens": 63454,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 265685314,
+      "model_usd": "236.5930208"
+    }
+  ],
+  "by_phase": {
+    "independent_review": {
+      "responses": 26025,
+      "uncached_input_tokens": 52778853,
+      "cached_input_tokens": 3187903360,
+      "output_tokens": 10189402,
+      "reasoning_output_tokens": 1307711,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 3250871615,
+      "model_usd": "2104.968248",
+      "search_items": 2969,
+      "search_usd": "29.69",
+      "estimated_usd": "2134.658248"
+    },
+    "original_audit_and_replication": {
+      "responses": 90679,
+      "uncached_input_tokens": 332719648,
+      "cached_input_tokens": 18531296000,
+      "output_tokens": 58970129,
+      "reasoning_output_tokens": 13491465,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 18922985777,
+      "model_usd": "4383.9158730",
+      "search_items": 22826,
+      "search_usd": "228.26",
+      "estimated_usd": "4612.1758730"
+    },
+    "review_support_and_follow_up": {
+      "responses": 3753,
+      "uncached_input_tokens": 11882773,
+      "cached_input_tokens": 252792192,
+      "output_tokens": 1010349,
+      "reasoning_output_tokens": 63454,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 265685314,
+      "model_usd": "236.5930208",
+      "search_items": 257,
+      "search_usd": "2.57",
+      "estimated_usd": "239.1630208"
+    }
+  },
+  "total": {
+    "responses": 120457,
+    "uncached_input_tokens": 397381274,
+    "cached_input_tokens": 21971991552,
+    "output_tokens": 70169880,
+    "reasoning_output_tokens": 14862630,
+    "cache_write_input_tokens": 0,
+    "total_tokens": 22439542706,
+    "model_usd": "6725.4771418",
+    "search_items": 26052,
+    "search_usd": "260.52",
+    "estimated_usd": "6985.9971418"
+  },
+  "by_model": {
+    "gpt-6.2-astra": {
+      "responses": 30378,
+      "uncached_input_tokens": 66290198,
+      "cached_input_tokens": 3475220864,
+      "output_tokens": 11379726,
+      "reasoning_output_tokens": 1382607,
+      "total_tokens": 3552890788,
+      "model_usd": "2375.5989696",
+      "search_items": 3340,
+      "search_usd": "33.40",
+      "estimated_usd": "2408.9989696"
+    },
+    "gpt-6.2-sol": {
+      "responses": 90079,
+      "uncached_input_tokens": 331091076,
+      "cached_input_tokens": 18496770688,
+      "output_tokens": 58790154,
+      "reasoning_output_tokens": 13480023,
+      "total_tokens": 18886651918,
+      "model_usd": "4349.8781722",
+      "search_items": 22712,
+      "search_usd": "227.12",
+      "estimated_usd": "4576.9981722"
+    }
+  },
+  "estimated_usd_per_paper": "6.9859971418",
+  "excluded_november_mixed_turns": {
+    "responses": 5345,
+    "search_items": 305,
+    "model_usd": "288.9225684",
+    "search_usd": "3.05",
+    "estimated_usd": "291.9725684"
+  },
+  "sources": [
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+  ]
+}

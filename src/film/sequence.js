@@ -10,45 +10,54 @@ function makeSequence(data) {
   const {bg, ink, muted, soft, green, rust} = M.c;
   const papers = data.papers;
   const featured = new Set(caseTitles.map(c => c[0]));
-  const anyShare = papers.filter(p => p.any).length / papers.length;
-  const seriousShare = papers.filter(p => p.serious).length / papers.length;
-  const cohort = papers.length.toLocaleString("en-US") + " papers audited";
-  // Round the spoken headline to five percentage points. Draw the exact share.
-  const anyLabel = "About " + Math.round(anyShare * 20) * 5 + "%";
+  const mainCount = papers.filter(p => p.main).length;
+  const seriousCount = papers.filter(p => p.serious).length;
+  const anyCount = papers.filter(p => p.any).length;
+  const cohort = papers.length.toLocaleString("en-US") + " papers audited with GPT-6.2 Astra";
   const cues = new Map(data.openingSync.cues.map(c => [c.text.toLowerCase(), c.seconds]));
-  const anyAt = cues.get("about eighty-five per cent");
-  const seriousAt = cues.get("nearly half");
-  if (!Number.isFinite(anyAt) || !Number.isFinite(seriousAt) || seriousAt <= anyAt) {
-    throw new Error("The two opening headlines need ordered narration cues.");
+  const stages = [
+    {
+      at: cues.get("ninety-seven"), count: mainCount, headline: mainCount + " papers",
+      lines: ["A material or critical error", "weakened or overturned a main claim."]
+    },
+    {
+      at: cues.get("nearly half"), count: seriousCount, headline: "Nearly half",
+      lines: ["had a material or critical error"]
+    },
+    {
+      at: cues.get("about eighty-five per cent"), count: anyCount,
+      headline: "About " + Math.round(anyCount / papers.length * 20) * 5 + "%",
+      lines: ["had at least one error"]
+    }
+  ];
+  if (stages.some((s, i) => !Number.isFinite(s.at) || (i > 0 && s.at <= stages[i - 1].at))) {
+    throw new Error("The three opening headlines need ordered narration cues.");
   }
 
   function opening(ctx, t) {
     M.text(ctx, "Big Paper Audit", 60, 114, 93, {weight: 625});
     M.text(ctx, cohort, 66, 174, 32, {color: muted, weight: 500});
 
-    // The whole track always represents the same cohort, and keeps the same origin.
+    // The paused first frame carries the headline. Each successive group includes the first.
+    const index = Math.max(0, stages.findLastIndex(s => s.at <= t));
+    const stage = stages[index];
+    const previous = stages[Math.max(0, index - 1)];
+    const progress = M.ease(t, stage.at, stage.at + .82);
+    const share = M.lerp(previous.count, stage.count, progress) / papers.length;
     const left = 66, top = 455, width = 1148, height = 52;
     ctx.fillStyle = soft;
     ctx.fillRect(left, top, width, height);
-    const reveal = M.ease(t, anyAt, anyAt + .78);
-    const narrow = M.ease(t, seriousAt, seriousAt + .82);
-    const share = M.lerp(anyShare * reveal, seriousShare, narrow);
-    if (share > 0) {
-      ctx.fillStyle = rust;
-      ctx.fillRect(left, top, width * share, height);
-    }
-    if (t < anyAt) return;
+    ctx.fillStyle = rust;
+    ctx.fillRect(left, top, width * share, height);
 
-    const serious = t >= seriousAt;
-    const at = serious ? seriousAt : anyAt;
-    const enter = M.ease(t, at - .04, at + .30);
-    // Fade down before changing the wording so the two headlines never overlap.
-    const exit = serious ? 1 : 1 - M.ease(t, seriousAt - .20, seriousAt);
+    const next = stages[index + 1];
+    const exit = next ? 1 - M.ease(t, next.at - .20, next.at) : 1;
+    const enter = index === 0 ? 1 : M.ease(t, stage.at, stage.at + .30);
     ctx.save();
     ctx.globalAlpha = enter * exit;
-    M.text(ctx, serious ? "Nearly half" : anyLabel, 61, 332, 111, {color: rust, weight: 615});
-    M.text(ctx, serious ? "had a material or critical error" : "had at least one error",
-           66, 397, 44, {weight: 510});
+    M.text(ctx, stage.headline, 61, 311, 111, {color: rust, weight: 615});
+    const baseline = stage.lines.length === 2 ? 369 : 392;
+    stage.lines.forEach((line, i) => M.text(ctx, line, 66, baseline + i * 47, 43, {weight: 510}));
     ctx.restore();
   }
   function example(ctx, i, t, scene) {
@@ -66,11 +75,11 @@ function makeSequence(data) {
     M.text(ctx, title + "   ·   " + byline, 1216, 561, 23, {align: "right", color: muted, weight: 470});
   }
   function outro(ctx, t) {
-    M.text(ctx, "Big Paper Audit", 60, 192, 93, {weight: 625});
+    M.text(ctx, "Big Paper Audit", 60, 148, 93, {weight: 625});
     // One mark per study, with the five featured studies picked out.
     for (let i = 0; i < papers.length; i++) {
       const x = 66 + (i % 100) * 11.54;
-      const y = 239 + Math.floor(i / 100) * 10.3;
+      const y = 204 + Math.floor(i / 100) * 9.7;
       const delay = (i % 100) * .007;
       const p = M.ease(t + .18, delay, delay + .7);
       ctx.globalAlpha = .40 + .60 * p;
@@ -78,7 +87,8 @@ function makeSequence(data) {
       ctx.fillRect(x, y - 9 * (1 - p), 8, 6.3);
     }
     ctx.globalAlpha = 1;
-    M.text(ctx, "github.com/petergpt/big-paper-audit", 62, 463, 51, {weight: 560});
+    M.text(ctx, "GPT-6.2 Astra produced over 10 million output tokens", 65, 376, 40, {color: ink, weight: 510});
+    M.text(ctx, "github.com/petergpt/big-paper-audit", 62, 480, 51, {weight: 560});
   }
   function draw(ctx, i, t, scene) {
     ctx.fillStyle = bg;

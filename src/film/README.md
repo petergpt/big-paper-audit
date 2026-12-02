@@ -1,6 +1,6 @@
 # Rebuild the launch film
 
-The opening uses a single bar for the 1,000 audited papers. Its length first shows the share with any publication error (855 of 1,000), then the share with a material or critical publication error (446 of 1,000). The bar uses the exact proportions behind the rounded narration. The five comparisons that follow use the measurements in the case records. [Ecology](../../docs/cases/500.md) · [Economics](../../docs/cases/22.md) · [Social science](../../docs/cases/164.md) · [Materials science](../../docs/cases/67.md) · [Astronomy](../../docs/cases/154.md)
+The bar represents all 1,000 audited papers. It starts with the 97 where a material or critical error weakened or overturned a main claim, expands to the 446 with a material or critical publication error, then to the 855 with any publication error. The narration rounds the two broader shares. The five comparisons that follow use the measurements in the case records. [Ecology](../../docs/cases/500.md) · [Economics](../../docs/cases/22.md) · [Social science](../../docs/cases/164.md) · [Materials science](../../docs/cases/67.md) · [Astronomy](../../docs/cases/154.md)
 
 ## Play the film
 
