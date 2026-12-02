@@ -3,88 +3,95 @@ WEBVTT
 00:00:00.225 --> 00:00:02.653
 We audited 1,000 papers.
 
-00:00:02.833 --> 00:00:05.751
+00:00:02.833 --> 00:00:06.165
 In 97, we found material or critical errors
 
-00:00:05.751 --> 00:00:08.305
+00:00:06.165 --> 00:00:08.305
 that weakened or overturned a main claim.
 
-00:00:08.485 --> 00:00:10.366
-A paper can make many claims.
+00:00:08.485 --> 00:00:10.709
+We checked about 14 claims per paper
 
-00:00:10.546 --> 00:00:15.448
-Across the full audit, we found 1,531 claims
+00:00:10.709 --> 00:00:14.344
+and found problems in 1,531 of them.
 
-00:00:15.448 --> 00:00:19.595
-that failed a check, spread across 681 papers.
+00:00:14.524 --> 00:00:17.998
+Those claims came from 681 papers.
 
-00:00:21.445 --> 00:00:22.910
+00:00:19.862 --> 00:00:21.327
 First, ecology.
 
-00:00:23.090 --> 00:00:26.608
-Do sheep outweigh all wild mammals, as one paper claims?
+00:00:21.507 --> 00:00:25.025
+Do sheep outweigh all wild mammals,
+as one paper claims?
 
-00:00:26.788 --> 00:00:29.834
-Add land and marine mammals in the authors' own data.
+00:00:25.205 --> 00:00:28.251
+Add land and marine mammals in the authors’ own data.
 
-00:00:30.014 --> 00:00:32.596
+00:00:28.431 --> 00:00:31.013
 Wild mammals weigh 61 million tonnes.
 
-00:00:32.776 --> 00:00:34.854
+00:00:31.193 --> 00:00:33.271
 Sheep weigh 39 million.
 
-00:00:36.695 --> 00:00:39.914
-In economics, the Penn World Table paper said a new
+00:00:35.112 --> 00:00:37.744
+In economics, the Penn World Table paper said
 
-00:00:39.914 --> 00:00:42.490
-price survey would leave earlier growth rates unchanged.
+00:00:37.744 --> 00:00:40.907
+a new price survey would leave
+earlier growth rates unchanged.
 
-00:00:42.670 --> 00:00:45.529
-In a three-country test, a price update abroad moved
+00:00:41.087 --> 00:00:43.548
+In a three-country test, a price update abroad
 
-00:00:45.529 --> 00:00:49.025
-one country's measured growth from zero to nearly 20%.
+00:00:43.548 --> 00:00:47.442
+moved one country’s measured growth
+from 0 to nearly 20%.
 
-00:00:50.862 --> 00:00:53.825
-In social science, researchers estimated that the Chinese
+00:00:49.278 --> 00:00:52.925
+In social science, researchers estimated
+that the Chinese government
 
-00:00:53.825 --> 00:00:58.640
-government fabricated 448 million social media posts in one year.
+00:00:52.925 --> 00:00:57.056
+fabricated 448 million social media posts in one year.
 
-00:00:58.820 --> 00:01:01.336
-Use the same provincial internet-user count throughout
+00:00:57.236 --> 00:01:00.940
+Use the same provincial internet-user count
+throughout their calculation,
 
-00:01:01.336 --> 00:01:05.650
-their calculation, and the estimate falls to 328 million.
+00:01:00.940 --> 00:01:04.066
+and the estimate falls to 328 million.
 
-00:01:07.487 --> 00:01:10.605
+00:01:05.903 --> 00:01:08.585
 In materials science, a computer search counted
 
-00:01:10.605 --> 00:01:12.833
+00:01:08.585 --> 00:01:11.249
 32 billion possible four-ion combinations.
 
-00:01:13.013 --> 00:01:14.705
+00:01:11.429 --> 00:01:13.121
 Some appeared several times.
 
-00:01:14.885 --> 00:01:18.728
-Counting each combination and ratio
-once leaves fewer than 6 billion.
+00:01:13.301 --> 00:01:17.144
+Counting each combination and ratio once
+leaves fewer than 6 billion.
 
-00:01:20.570 --> 00:01:22.598
+00:01:18.987 --> 00:01:21.618
 In astronomy, one comparison favoured a model
 
-00:01:22.598 --> 00:01:25.786
+00:01:21.618 --> 00:01:24.203
 with a distant moon by more than 7,000 to 1.
 
-00:01:25.966 --> 00:01:27.653
-The authors' final calculations still
+00:01:24.383 --> 00:01:27.622
+The authors’ final calculations
+still favoured the moon model,
 
-00:01:27.653 --> 00:01:31.027
-favoured the moon model, but by just 27 to 1.
+00:01:27.622 --> 00:01:29.444
+but by just 27 to 1.
 
-00:01:32.392 --> 00:01:35.515
-Explore all 1,000 papers and the evidence behind
+00:01:30.808 --> 00:01:32.935
+Explore all 1,000 papers
 
-00:01:35.515 --> 00:01:38.291
-each finding in Big Paper Audit on GitHub.
+00:01:32.935 --> 00:01:36.707
+and the evidence behind each finding
+in Big Paper Audit on GitHub.
 

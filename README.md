@@ -4,7 +4,7 @@
 
 [Watch the film](media/launch.mp4) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt)
 
-Across the full audit, 1,531 claims failed a check. They appeared in 681 papers and included both main claims and supporting details. [Reproduce both counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
+We checked about 14 claims per paper and found problems in 1,531 of them. Those claims came from 681 papers. [Reproduce both counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
 
 We chose papers across nine fields for their influence and for opportunities to test their claims. The results describe this roster.
 

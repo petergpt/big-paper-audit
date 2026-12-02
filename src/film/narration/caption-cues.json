@@ -1,0 +1,163 @@
+{
+  "scenes": [
+    [
+      {
+        "start": 0.045,
+        "end": 2.473,
+        "text": "We audited 1,000 papers."
+      },
+      {
+        "start": 2.653,
+        "end": 5.985,
+        "text": "In 97, we found material or critical errors"
+      },
+      {
+        "start": 5.985,
+        "end": 8.125,
+        "text": "that weakened or overturned a main claim."
+      },
+      {
+        "start": 8.305,
+        "end": 10.529,
+        "text": "We checked about 14 claims per paper"
+      },
+      {
+        "start": 10.529,
+        "end": 14.164,
+        "text": "and found problems in 1,531 of them."
+      },
+      {
+        "start": 14.344,
+        "end": 17.818,
+        "text": "Those claims came from 681 papers."
+      }
+    ],
+    [
+      {
+        "start": 0.045,
+        "end": 1.51,
+        "text": "First, ecology."
+      },
+      {
+        "start": 1.69,
+        "end": 5.208,
+        "text": "Do sheep outweigh all wild mammals,\nas one paper claims?"
+      },
+      {
+        "start": 5.388,
+        "end": 8.434,
+        "text": "Add land and marine mammals in the authors’ own data."
+      },
+      {
+        "start": 8.614,
+        "end": 11.196,
+        "text": "Wild mammals weigh 61 million tonnes."
+      },
+      {
+        "start": 11.376,
+        "end": 13.454,
+        "text": "Sheep weigh 39 million."
+      }
+    ],
+    [
+      {
+        "start": 0.045,
+        "end": 2.677,
+        "text": "In economics, the Penn World Table paper said"
+      },
+      {
+        "start": 2.677,
+        "end": 5.84,
+        "text": "a new price survey would leave earlier growth rates unchanged."
+      },
+      {
+        "start": 6.02,
+        "end": 8.481,
+        "text": "In a three-country test, a price update abroad"
+      },
+      {
+        "start": 8.481,
+        "end": 12.375,
+        "text": "moved one country’s measured growth\nfrom 0 to nearly 20%."
+      }
+    ],
+    [
+      {
+        "start": 0.045,
+        "end": 3.692,
+        "text": "In social science, researchers estimated that the Chinese government"
+      },
+      {
+        "start": 3.692,
+        "end": 7.823,
+        "text": "fabricated 448 million social media posts in one year."
+      },
+      {
+        "start": 8.003,
+        "end": 11.707,
+        "text": "Use the same provincial internet-user count\nthroughout their calculation,"
+      },
+      {
+        "start": 11.707,
+        "end": 14.833,
+        "text": "and the estimate falls to 328 million."
+      }
+    ],
+    [
+      {
+        "start": 0.045,
+        "end": 2.727,
+        "text": "In materials science, a computer search counted"
+      },
+      {
+        "start": 2.727,
+        "end": 5.391,
+        "text": "32 billion possible four-ion combinations."
+      },
+      {
+        "start": 5.571,
+        "end": 7.263,
+        "text": "Some appeared several times."
+      },
+      {
+        "start": 7.443,
+        "end": 11.286,
+        "text": "Counting each combination and ratio once\nleaves fewer than 6 billion."
+      }
+    ],
+    [
+      {
+        "start": 0.045,
+        "end": 2.676,
+        "text": "In astronomy, one comparison favoured a model"
+      },
+      {
+        "start": 2.676,
+        "end": 5.261,
+        "text": "with a distant moon by more than 7,000 to 1."
+      },
+      {
+        "start": 5.441,
+        "end": 8.68,
+        "text": "The authors’ final calculations still favoured the moon model,"
+      },
+      {
+        "start": 8.68,
+        "end": 10.502,
+        "text": "but by just 27 to 1."
+      }
+    ],
+    [
+      {
+        "start": 0.045,
+        "end": 2.172,
+        "text": "Explore all 1,000 papers"
+      },
+      {
+        "start": 2.172,
+        "end": 5.944,
+        "text": "and the evidence behind each finding\nin Big Paper Audit on GitHub."
+      }
+    ]
+  ]
+}

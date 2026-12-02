@@ -1,0 +1,19 @@
+{
+  "file": "01.wav",
+  "sha256": "a7990316c454e08bae2f42295bfaeb86efe548900bc93a198f7fee58dae42e1e",
+  "sample_rate_hz": 22050,
+  "cues": [
+    {
+      "text": "and found problems",
+      "basis": "Piper phoneme alignment",
+      "sample": 232174,
+      "seconds": 10.529433
+    },
+    {
+      "text": "Those claims came",
+      "basis": "rendered sentence start",
+      "sample": 316276,
+      "seconds": 14.343583
+    }
+  ]
+}

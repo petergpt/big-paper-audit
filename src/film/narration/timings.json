@@ -1,17 +1,18 @@
 {
   "voice_id": "en_GB-alba-medium",
-  "script_sha256": "208ab68523d49deb21b70f121361d6feba9ac06f06887332b3e7d5597f2d8b4f",
+  "script_sha256": "7cc79e7f0878659c4b8da7558d2de06a664709cdd48952ba3375d95de369a3e8",
   "sample_rate_hz": 22050,
   "channels": 1,
-  "total_seconds": 88.368753,
+  "total_seconds": 86.7722,
   "scenes": [
     {
       "file": "01.wav",
-      "text": "We audited a thousand papers. In ninety-seven, we found material or critical errors that weakened or overturned a main claim. A paper can make many claims. Across the full audit, we found one thousand five hundred and thirty-one claims that failed a check, spread across six hundred and eighty-one papers.",
-      "frames": 429861,
-      "duration_seconds": 19.49483,
+      "text": "We audited a thousand papers. In ninety-seven, we found material or critical errors that weakened or overturned a main claim. We checked about fourteen claims per paper and found problems in one thousand five hundred and thirty-one of them. Those claims came from six hundred and eighty-one papers.",
+      "sha256": "a7990316c454e08bae2f42295bfaeb86efe548900bc93a198f7fee58dae42e1e",
+      "frames": 394657,
+      "duration_seconds": 17.898277,
       "start_seconds": 0.0,
-      "end_seconds": 19.49483,
+      "end_seconds": 17.898277,
       "sentence_cues": [
         {
           "text": "We audited a thousand papers.",
@@ -24,24 +25,25 @@
           "end_seconds": 8.125397
         },
         {
-          "text": "A paper can make many claims.",
+          "text": "We checked about fourteen claims per paper and found problems in one thousand five hundred and thirty-one of them.",
           "start_seconds": 8.305397,
-          "end_seconds": 10.186213
+          "end_seconds": 14.163583
         },
         {
-          "text": "Across the full audit, we found one thousand five hundred and thirty-one claims that failed a check, spread across six hundred and eighty-one papers.",
-          "start_seconds": 10.366213,
-          "end_seconds": 19.41483
+          "text": "Those claims came from six hundred and eighty-one papers.",
+          "start_seconds": 14.343583,
+          "end_seconds": 17.818277
         }
       ]
     },
     {
       "file": "02.wav",
       "text": "First, ecology. Do sheep outweigh all wild mammals, as one paper claims? Add land and marine mammals in the authors' own data. Wild mammals weigh sixty-one million tonnes. Sheep weigh thirty-nine million.",
+      "sha256": "09984b1d18b95c3055bee0be8214b9af0437acc92ab9b8e003fb3d34f443a7b3",
       "frames": 298431,
       "duration_seconds": 13.534286,
-      "start_seconds": 19.49483,
-      "end_seconds": 33.029116,
+      "start_seconds": 17.898277,
+      "end_seconds": 31.432562,
       "sentence_cues": [
         {
           "text": "First, ecology.",
@@ -73,10 +75,11 @@
     {
       "file": "03.wav",
       "text": "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged. In a three-country test, a price update abroad moved one country's measured growth from zero to nearly twenty per cent.",
+      "sha256": "70936d82d9d2d4aa6ac9d5ab64f89e81e3778dde3cb0c27eaa62ad44c341f89e",
       "frames": 274623,
       "duration_seconds": 12.454558,
-      "start_seconds": 33.029116,
-      "end_seconds": 45.483673,
+      "start_seconds": 31.432562,
+      "end_seconds": 43.88712,
       "sentence_cues": [
         {
           "text": "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged.",
@@ -93,10 +96,11 @@
     {
       "file": "04.wav",
       "text": "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year. Use the same provincial internet-user count throughout their calculation, and the estimate falls to three hundred and twenty-eight million.",
+      "sha256": "ae64f854a065b2af2bcd363227622864b8197e9ac2bd19b5dd8a855cb2184559",
       "frames": 328832,
       "duration_seconds": 14.913016,
-      "start_seconds": 45.483673,
-      "end_seconds": 60.396689,
+      "start_seconds": 43.88712,
+      "end_seconds": 58.800136,
       "sentence_cues": [
         {
           "text": "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year.",
@@ -113,10 +117,11 @@
     {
       "file": "05.wav",
       "text": "In materials science, a computer search counted thirty-two billion possible four-ion combinations. Some appeared several times. Counting each combination and ratio once leaves fewer than six billion.",
+      "sha256": "877c3b906138c04ce6bee253ab56ac6eeb0269c5a94f0f2c68c68c08541467ef",
       "frames": 250622,
       "duration_seconds": 11.366077,
-      "start_seconds": 60.396689,
-      "end_seconds": 71.762766,
+      "start_seconds": 58.800136,
+      "end_seconds": 70.166213,
       "sentence_cues": [
         {
           "text": "In materials science, a computer search counted thirty-two billion possible four-ion combinations.",
@@ -138,10 +143,11 @@
     {
       "file": "06.wav",
       "text": "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one. The authors' final calculations still favoured the moon model, but by just twenty-seven to one.",
+      "sha256": "e799185855ec6949dc3ea3b30688c900386a1da97d851a9f354f950ce244b8d4",
       "frames": 233333,
       "duration_seconds": 10.581995,
-      "start_seconds": 71.762766,
-      "end_seconds": 82.344762,
+      "start_seconds": 70.166213,
+      "end_seconds": 80.748209,
       "sentence_cues": [
         {
           "text": "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one.",
@@ -158,10 +164,11 @@
     {
       "file": "07.wav",
       "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+      "sha256": "692b1ac3aa67c1b22b83741266b631ee2a60cb03ae11092f6316ae56abdfaa4f",
       "frames": 132829,
       "duration_seconds": 6.023991,
-      "start_seconds": 82.344762,
-      "end_seconds": 88.368753,
+      "start_seconds": 80.748209,
+      "end_seconds": 86.7722,
       "sentence_cues": [
         {
           "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
