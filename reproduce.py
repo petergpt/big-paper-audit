@@ -37,7 +37,8 @@ def check_counts(data):
     material = [r for r in pub if r["grade"] >= 5]
     central_affected = [r for r in material if r["impact"] in {"weakened", "overturned"}
                         and any((r["paperId"], c) in central_claims for c in r["claimIds"])]
-    counts.update(papersWithMaterialOrCriticalPublicationFindings=len({r["paperId"] for r in material}),
+    counts.update(materialOrCriticalPublicationFindings=len(material),
+                  papersWithMaterialOrCriticalPublicationFindings=len({r["paperId"] for r in material}),
                   papersWithCentralClaimWeakenedOrOverturned=len({r["paperId"] for r in central_affected}),
                   papersWithCentralClaimOverturned=len({r["paperId"] for r in central_affected
                                                        if r["impact"] == "overturned"}))

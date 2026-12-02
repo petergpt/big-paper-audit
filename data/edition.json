@@ -11,6 +11,7 @@
     "claims": 14541,
     "findings": 3764,
     "holds": 611,
+    "materialOrCriticalPublicationFindings": 873,
     "papers": 1000,
     "papersWithCentralClaimOverturned": 46,
     "papersWithCentralClaimWeakenedOrOverturned": 97,

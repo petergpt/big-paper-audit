@@ -1,19 +1,37 @@
 {
   "file": "01.wav",
-  "sha256": "a7990316c454e08bae2f42295bfaeb86efe548900bc93a198f7fee58dae42e1e",
+  "sha256": "e46d1e93576bd60e5fc831a1f1013373013d318ee6fa46c0641b5e7d9baab859",
   "sample_rate_hz": 22050,
   "cues": [
     {
-      "text": "and found problems",
-      "basis": "Piper phoneme alignment",
-      "sample": 232174,
-      "seconds": 10.529433
+      "text": "a thousand",
+      "basis": "Piper phoneme alignment for 1,000",
+      "sample": 17929,
+      "seconds": 0.813107
     },
     {
-      "text": "Those claims came",
-      "basis": "rendered sentence start",
-      "sample": 316276,
-      "seconds": 14.343583
+      "text": "ninety-seven",
+      "basis": "Piper phoneme alignment for 97",
+      "sample": 100646,
+      "seconds": 4.564444
+    },
+    {
+      "text": "Nearly half",
+      "basis": "Piper phoneme alignment for 446",
+      "sample": 211829,
+      "seconds": 9.606757
+    },
+    {
+      "text": "three thousand three hundred and forty-eight",
+      "basis": "Piper phoneme alignment for 3,348",
+      "sample": 341165,
+      "seconds": 15.472336
+    },
+    {
+      "text": "eight hundred and fifty-five",
+      "basis": "Piper phoneme alignment for 855",
+      "sample": 410541,
+      "seconds": 18.618639
     }
   ]
 }

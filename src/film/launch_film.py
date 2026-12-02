@@ -1,6 +1,5 @@
 """Build the public launch cut from the public register and the timed Alba narration."""
 import argparse
-from collections import Counter
 from functools import lru_cache
 import hashlib
 import json
@@ -11,8 +10,8 @@ import subprocess
 import tempfile
 import wave
 
-from PIL import Image, ImageDraw
-from film_style import BG, FG, GOLD, MINT, MUTED, RULE, CAPTION_BG, CAPTION_FG, face
+from PIL import Image, ImageDraw, ImageOps
+from film_style import face
 from recut_cases import render_case
 
 FPS = 24
@@ -32,121 +31,115 @@ def smooth(x):
     return x*x*(3-2*x)
 
 
-def write(draw, xy, text, size, role="body", color=FG, anchor="lt"):
-    draw.text(xy, text, font=face(size, role), fill=color, anchor=anchor)
+INK = "#302623"
+COPPER = "#94422D"
+PINE = "#105B50"
+PLATES = Path(__file__).with_name("film-assets") / "v15"
 
 
-class PaperGrid:
-    """The same paper occupies the same square throughout the opening."""
+def write(draw, xy, text, size, role="body", color=INK, anchor="ls"):
+    draw.text(xy, text, fill=color, font=face(size, role), anchor=anchor)
 
-    def __init__(self, data):
+
+@lru_cache(maxsize=1)
+def paper_art():
+    with Image.open(PLATES / "paper.jpg") as source:
+        return ImageOps.fit(source.convert("RGB"), (1600, 900), method=Image.Resampling.LANCZOS)
+
+
+def paper_frame(amount):
+    """Move through one photographic shot, keeping the fan's lower-right fold in view."""
+    art = paper_art()
+    zoom = 1.005 + .085 * amount
+    width, height = art.width / zoom, art.height / zoom
+    left = (art.width - width) * .77
+    top = (art.height - height) * .41
+    return art.resize((1280, 720), Image.Resampling.BILINEAR,
+                      box=(left, top, left + width, top + height))
+
+
+class Opening:
+    def __init__(self, data, sync, intro):
         central = {(c["paperId"], c["id"]) for c in data["claims"] if c["role"] == "central"}
-        self.affected = {f["paperId"] for f in data["findings"]
-                         if f["scopeType"] == "publication" and f["grade"] >= 5
-                         and f["impact"] in ("weakened", "overturned")
-                         and any((f["paperId"], cid) in central for cid in f["claimIds"])}
-        self.failures = Counter(c["paperId"] for c in data["claims"] if c["outcome"] == "discrepancy")
-        self.ids = [p["id"] for p in data["papers"]]
-        self.checked = sum(c["coverage"] in ("direct", "partial") for c in data["claims"])
-        assert (len(self.ids), len(self.affected), self.failures.total(), len(self.failures)) == (1000, 97, 1531, 681)
-        assert self.checked == 14408 and max(self.failures.values()) <= 9
-        assert round(self.checked / len(self.ids)) == 14
+        publication = [f for f in data["findings"] if f["scopeType"] == "publication"]
+        serious = [f for f in publication if f["grade"] >= 5]
+        affected = {f["paperId"] for f in serious if f["impact"] in ("weakened", "overturned")
+                    and any((f["paperId"], cid) in central for cid in f["claimIds"])}
+        checked = sum(c["coverage"] in ("direct", "partial") for c in data["claims"])
+        self.papers = len(data["papers"])
+        self.average = round(checked / self.papers)
+        self.main = len(affected)
+        self.material = len({f["paperId"] for f in serious})
+        self.serious_errors = len(serious)
+        self.errors = len(publication)
+        self.with_errors = len({f["paperId"] for f in publication})
+        assert (self.papers, checked, self.main, self.material, self.serious_errors,
+                self.errors, self.with_errors) == (1000, 14408, 97, 446, 873, 3348, 855)
+        timed = {cue["text"]:cue["seconds"] for cue in sync["cues"]}
+        self.starts = (timed["a thousand"], timed["ninety-seven"], timed["Nearly half"],
+                       timed["three thousand three hundred and forty-eight"],
+                       timed["eight hundred and fifty-five"], intro["sentence_cues"][-1]["start_seconds"])
+        self.duration = intro["duration_seconds"]
 
-    @lru_cache(maxsize=4)
-    def matrix(self, stage):
-        # Ten groups of one hundred. The gap every ten rows/columns is intentional.
-        im = Image.new("RGB", (615, 344), BG)
+    @lru_cache(maxsize=6)
+    def metric(self, stage):
+        layer = Image.new("RGBA", (730, 330))
+        if stage == 5:
+            return layer
+        d = ImageDraw.Draw(layer)
+        entries = (
+            (self.papers, "papers", PINE, (f"About {self.average} claims checked per paper",)),
+            (self.main, "papers", COPPER, ("where an error weakened", "or overturned a main claim")),
+            (self.material, "papers", COPPER, (f"with {self.serious_errors} material or critical errors",)),
+            (self.errors, "errors", INK, ("in the papers themselves",)),
+            (self.errors, "errors", INK, (f"across {self.with_errors} papers",)),
+        )
+        number, unit, color, detail = entries[stage]
+        numeral = f"{number:,}"
+        write(d, (0, 178), numeral, 157, "display", color)
+        number_end = face(157,"display").getlength(numeral)
+        write(d, (number_end+17, 176), unit, 43, "display", color)
+        for i,line in enumerate(detail):
+            write(d,(5,239+i*43),line,32,"label",INK)
+        return layer
+
+    def frame(self, seconds):
+        progress = min(1., max(0., seconds / self.duration))
+        im = paper_frame(smooth(progress))
         d = ImageDraw.Draw(im)
-        for i, pid in enumerate(self.ids):
-            block, cell = divmod(i, 100)
-            by, bx = divmod(block, 5)
-            cy, cx = divmod(cell, 10)
-            x, y = 125*bx + 11*cx, 181*by + 15*cy
-            if stage == 0:
-                d.rectangle((x, y, x+7, y+9), fill=MINT)
-            elif stage == 1:
-                ink = GOLD if pid in self.affected else "#D7DAD0"
-                d.rectangle((x, y, x+7, y+9), fill=ink)
-            elif self.failures[pid]:
-                d.rectangle((x, y, x+7, y+9), fill=("#F0D4C6" if stage == 2 else "#DFA68E"))
-                # Each small horizontal mark is one claim. Up to nine marks fit.
-                for k in range(self.failures[pid]):
-                    ry, rx = divmod(k, 3)
-                    left, top = x+rx*3, y+ry*3
-                    d.rectangle((left, top, left+1, top+1), fill=GOLD)
+        write(d, (62, 144), "Big Paper Audit", 108, "display")
+        if seconds < self.starts[0]:
+            return im
+        stage = max(i for i,start in enumerate(self.starts) if seconds >= start)
+        current = self.metric(stage)
+        change = smooth((seconds - self.starts[stage]) / .42)
+        if change < 1:
+            previous = self.metric(stage-1) if stage else self.metric(5)
+            # Slide type through a short optical dissolve on a single continuous shot.
+            if stage == 4:
+                composite = Image.blend(previous, current, change)
             else:
-                d.rectangle((x, y, x+7, y+9), fill="#E3E5DC")
-        return im
-
-    @lru_cache(maxsize=4)
-    def copy_block(self, stage):
-        block = Image.new("RGB", (555, 394), BG)
-        d = ImageDraw.Draw(block)
-        if stage == 0:
-            number, color = f"{len(self.ids):,}", FG
-            lines = ("papers audited",)
-        elif stage == 1:
-            number, color = str(len(self.affected)), GOLD
-            lines = ("papers where errors", "weakened or overturned", "a main claim")
-        else:
-            number, color = f"{self.failures.total():,}", GOLD
-            lines = ("claims failed a check",)
-        write(d, (0, 17), number, 143, "number", color)
-        for i, line in enumerate(lines):
-            write(d, (5, 166 + i*40), line, 32, "body")
-        if stage == 3:
-            write(d, (5, 214), f"across {len(self.failures)} papers", 34, "label", MINT)
-        return block
-
-    @lru_cache(maxsize=1)
-    def background(self):
-        im = Image.new("RGB", (1280, 720), BG)
-        d = ImageDraw.Draw(im)
-        write(d, (60, 46), "Big Paper Audit", 108, "title")
-        d.line((64, 164, 1216, 164), fill=RULE, width=2)
-        return im
-
-    def frame(self, seconds, sentences, claim_cue):
-        starts = (0., sentences[1]["start_seconds"], claim_cue, sentences[3]["start_seconds"])
-        stage = max([0] + [i for i, start in enumerate(starts) if seconds >= start])
-        t = smooth((seconds - starts[stage]) / .64)
-        im = self.background().copy()
-        copy = self.copy_block(stage)
-        matrix = self.matrix(stage)
-        if stage and t < 1:
-            copy = Image.blend(self.copy_block(stage-1), copy, t)
-            old = self.matrix(stage-1).copy()
-            # Each bundle changes in sequence while the reader keeps their place.
-            for col in range(5):
-                box = (125*col, 0, min(125*col+118, old.width), old.height)
-                amount = smooth((t-.10*col)/.60)
-                old.paste(Image.blend(old.crop(box), matrix.crop(box), amount), box[:2])
-            matrix = old
-        im.paste(copy, (60, 203))
-        im.paste(matrix, (606, 223))
+                prev_shift = Image.new("RGBA", current.size)
+                next_shift = Image.new("RGBA", current.size)
+                prev_shift.paste(previous,(0,-round(8*change)))
+                next_shift.paste(current,(0,round(10*(1-change))))
+                composite = Image.blend(prev_shift, next_shift, change)
+            current = composite
+        im.paste(current, (62, 201), current)
         return im
 
 
-def outro():
-    im = Image.new("RGB", (1280, 720), BG)
+def outro(seconds, duration):
+    progress = min(1., max(0., seconds / duration))
+    im = paper_frame(1 - .75*smooth(progress))
     d = ImageDraw.Draw(im)
-    # Three paper outlines echo the opening field of one thousand small sheets.
-    for i, shade in enumerate(("#B7CEC2", "#91B5A4", MINT)):
-        x, y = 979-i*20, 116+i*21
-        d.polygon(((x,y),(x+125,y),(x+177,y+52),(x+177,y+254),(x,y+254)),
-                  fill=BG, outline=shade, width=3)
-        d.line((x+125,y,x+125,y+52,x+177,y+52), fill=shade, width=3)
-        if i == 2:
-            for j, width in enumerate((111, 92, 108, 65)):
-                d.rectangle((x+27,y+95+26*j,x+27+width,y+99+26*j),fill=shade)
-    write(d, (64, 176), "Big Paper Audit", 96, "title")
-    write(d, (69, 332), REPO, 43, "label", MINT)
+    write(d, (61, 240), "Big Paper Audit", 107, "display")
+    write(d, (69, 341), REPO, 43, "label", PINE)
     return im
 
 
 CAPTION_SIZE = 46
 CAPTION_WIDTH = 1136
-CAPTION_TOP = 594
 
 
 def caption_lines(text):
@@ -174,21 +167,43 @@ def caption_lines(text):
     return first + "\n" + second
 
 
+@lru_cache(maxsize=2)
+def caption_veil(dark):
+    # Feather contrast into the underlying scene. No rectangular subtitle panel.
+    shade = "#151717" if dark else "#FAF6EF"
+    maximum = .85 if dark else .90
+    values = [round(255*maximum*smooth((y-568)/94)) for y in range(568,720)]
+    alpha = Image.new("L", (1, len(values)))
+    alpha.putdata(values)
+    alpha = alpha.resize((1280, len(values)))
+    veil = Image.new("RGB", alpha.size, shade)
+    return veil, alpha
+
+
 @lru_cache(maxsize=96)
-def caption_band(message):
-    band = Image.new("RGB", (1280, 720-CAPTION_TOP), CAPTION_BG)
+def caption_ink(message, dark):
+    ink = Image.new("RGBA", (1280, 142))
+    d = ImageDraw.Draw(ink)
+    lines = message.splitlines()
+    for i,line in enumerate(lines):
+        center = 79 + (i - (len(lines)-1)/2) * 49
+        font = face(CAPTION_SIZE, "caption")
+        color = "#FFFDF6" if dark else "#1E2423"
+        d.text((640, center), line, fill=color, font=font, anchor="mm",
+               stroke_width=1 if dark else 0, stroke_fill="#343631")
+    return ink
+
+
+def subtitles(im, message, dark):
+    veil, alpha = caption_veil(dark)
+    im.paste(veil, (0, 568), alpha)
     if message:
-        d = ImageDraw.Draw(band)
-        lines = message.splitlines()
-        for i, line in enumerate(lines):
-            baseline = 62 + (i-(len(lines)-1)/2)*49
-            write(d, (640, baseline), line, CAPTION_SIZE, "caption", CAPTION_FG, "mm")
-    return band
+        ink = caption_ink(message, dark)
+        im.paste(ink, (0,578), ink)
 
 
 def build(args):
     register = json.loads(args.register.read_bytes())
-    grid = PaperGrid(register)
     for fid in CASE_IDS:
         f = next(x for x in register['findings'] if x['id']==fid)
         assert f['scopeType'] == 'publication' and f['grade'] >= 5 and f['novelty'] == 'no_prior_found'
@@ -198,15 +213,14 @@ def build(args):
     script = (args.voice/'script.json').read_bytes()
     assert timing['voice_id']==VOICE and hashlib.sha256(script).hexdigest()==timing['script_sha256']
     rows = timing['scenes']
-    assert len(rows) == len(SCENES) and len(rows[0]['sentence_cues']) == 4
+    assert len(rows) == len(SCENES) and len(rows[0]['sentence_cues']) == 5
     sr = timing['sample_rate_hz']
     caption_rows = json.loads((args.voice/'caption-cues.json').read_bytes())['scenes']
     sync = json.loads((args.voice/'opening-sync.json').read_bytes())
     assert len(caption_rows) == len(rows) and sync['sha256'] == rows[0]['sha256']
-    claim_cue = next(c['seconds'] for c in sync['cues'] if c['text'] == 'and found problems')
+    opening = Opening(register, sync, rows[0])
     vtt, transcript = ['WEBVTT',''], ['# Big Paper Audit','']
     clock = 0
-    last = outro()
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         audio = tmp/'sound.wav'
@@ -248,13 +262,13 @@ def build(args):
                 for j in range(frames):
                     voice_time=j/FPS-lead
                     if i == 0:
-                        im = grid.frame(voice_time, rows[0]['sentence_cues'], claim_cue)
+                        im = opening.frame(voice_time)
                     elif i <= len(CASE_IDS):
                         im = render_case(CASE_IDS[i-1], max(0., voice_time), duration)
                     else:
-                        im = last.copy()
+                        im = outro(voice_time, duration)
                     msg=next((txt for a,b,txt in cues if a<=voice_time<b),None)
-                    im.paste(caption_band(msg), (0, CAPTION_TOP))
+                    subtitles(im, msg, dark=i in (1, 3, 5))
                     enc.stdin.write(im.tobytes())
             enc.stdin.close()
             if enc.wait(): raise RuntimeError('launch film encode failed')

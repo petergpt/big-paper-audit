@@ -13,6 +13,7 @@ CAPTION_BG, CAPTION_FG = FG, BG
 _ASSETS = Path(__file__).resolve().with_name("film-assets")
 # Original OFL fonts from google/fonts at 659809eda7ec80537c26fcc286990c183a71dab0.
 _ROLES = {
+    "display": ("Newsreader[opsz,wght].ttf", 490),
     "title": ("Geist[wght].ttf", 700),
     "number": ("Geist[wght].ttf", 550),
     "body": ("Geist[wght].ttf", 450),
@@ -26,7 +27,8 @@ def face(size, role):
     """Return a shared Pillow font for the role at the requested pixel size."""
     filename, weight = _ROLES[role]
     font = ImageFont.truetype(str(_ASSETS / filename), size)
-    font.set_variation_by_axes([weight])
+    axes = [weight, min(72, size)] if role == "display" else [weight]
+    font.set_variation_by_axes(axes)
     return font
 
 

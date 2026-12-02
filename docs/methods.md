@@ -8,7 +8,9 @@ Only specific documented disagreements that could change a finding, its attribut
 
 ## How we counted papers
 
-We counted each paper once per row. A main claim is one the audit mapped as `central`. To identify the 97 papers, we joined each publication finding to its linked claims on the same paper. A paper qualified when at least one grade 5–10 finding linked to a central claim had an impact of `weakened` or `overturned`. [Counting query](paper-counts.sql) · [Register definitions](data-dictionary.md)
+We counted **3,348 publication errors** by counting each accepted finding ID once where `scopeType = 'publication'`. Of these findings, **873 were serious**, meaning material (grades 5–7) or critical (grades 8–10). Grades 1–4 are local. The grade describes the consequence for the specified object.
+
+The paper counts below are nested. Each row selects a subset of the papers in the row above it, and a paper counts once per row regardless of how many findings qualify. A main claim is one the audit mapped as `central`. To identify the 97 papers, we joined each publication finding to its linked claims on the same paper. A paper qualified when at least one grade 5–10 finding linked to a central claim had an impact of `weakened` or `overturned`. [Counting query](paper-counts.sql) · [Register definitions](data-dictionary.md)
 
 | Criterion | Papers out of 1,000 |
 | --- | ---: |
@@ -17,13 +19,13 @@ We counted each paper once per row. A main claim is one the audit mapped as `cen
 | At least one such material or critical finding weakened or overturned a main claim | 97 |
 | At least one such material or critical finding overturned a main claim | 46 |
 
-The register contains 3,348 publication findings. Including findings on a release or downstream use gives 3,764 findings across 882 papers. Count each finding ID once, even when it links to several claims. Grades 1–4 are local, 5–7 material and 8–10 critical. The grade describes the consequence for the specified object. Another 611 cases remain ungraded holds. Prior disclosure is recorded separately.
+Including findings on a release or downstream use gives 3,764 findings across 882 papers. Another 611 cases remain ungraded holds. Prior disclosure is recorded separately.
 
 ## How we counted discrepancies
 
-Of 14,541 mapped claims, 6,704 received a direct check, 7,704 a partial check and 133 were blocked. Of the 14,408 claims checked directly or in part, 1,531 (10.6%) had a discrepancy. Those 1,531 claims came from 681 of the 1,000 papers with a checked claim. The second query counts both claim rows and distinct paper IDs. [Counting queries](paper-counts.sql) · [SQLite instructions](offline.md#count-checked-claims-and-papers)
+Of 14,541 mapped claims, 6,704 received a direct check, 7,704 a partial check and 133 were blocked. That gives 14,408 checked claims across the 1,000 papers, an average of 14.408 per paper. Of those checked claims, 1,531 (10.6%) had a `discrepancy` outcome. They came from 681 distinct papers. The SQL counts claim records and distinct paper IDs separately. [Counting queries](paper-counts.sql) · [SQLite instructions](offline.md#count-checked-claims-and-papers)
 
-The two paper counts overlap. Of the 97 papers with a material or critical finding that weakened or overturned a main claim, 88 had at least one claim with a discrepancy outcome.
+A discrepancy records the outcome of a check on a claim. A finding records an accepted error, its scope and its grade. A finding can link to several claims, so there is no one-to-one correspondence between the 1,531 claim records and the publication findings. Of the 97 papers with a material or critical finding that weakened or overturned a main claim, 88 had at least one claim with a discrepancy outcome.
 
 Of the other checked claims, 9,508 agreed within the scope tested, 2,602 had mixed results and 767 were inconclusive. A claim’s check can reach only part of what the paper says. The data dictionary defines each outcome and its display group. [Claim outcome codes](data-dictionary.md#claims)
 

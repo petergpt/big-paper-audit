@@ -1,14 +1,14 @@
 # Big Paper Audit
 
-**We audited 1,000 papers. In 97, we found material or critical errors that weakened or overturned a main claim.**
+**We audited 1,000 papers, checking about 14 claims per paper. In 97 papers, a material or critical error weakened or overturned a main claim.**
+
+Across all grades, we found 3,348 errors in 855 papers. Of those errors, 873 were material or critical. They appeared in 446 papers, nearly half the papers we audited.
 
 [Watch the film](media/launch.mp4) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt)
 
-We checked about 14 claims per paper and found problems in 1,531 of them. Those claims came from 681 papers. [Reproduce both counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
+[Reproduce the counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
 
-We chose papers across nine fields for their influence and for opportunities to test their claims. The results describe this roster.
-
-## Five findings in the film
+## Five examples
 
 | Finding | What the check found |
 | --- | --- |
