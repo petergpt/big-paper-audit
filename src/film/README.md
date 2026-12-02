@@ -1,14 +1,14 @@
 # Rebuild the launch film
 
-The renderer reads the public register, six supplied PCM narration clips, sentence timings and two supplied fonts. It produces a 1280 × 720 film at 24 frames per second with captions burned into the image, a separate WebVTT file and a Markdown transcript. The three featured finding IDs are 22, 18 and 37.
+The v13 cut uses seven narration clips. In order, they cover the introduction, ecology [#500](../../docs/cases/500.md), economics [#22](../../docs/cases/22.md), social science [#164](../../docs/cases/164.md), materials science [#67](../../docs/cases/67.md), astronomy [#154](../../docs/cases/154.md), and closing. [Case sources](../../docs/sources.md) · [Public register](../../data/register.json)
 
-From the repository root, use a Python environment with NumPy and Pillow, and an FFmpeg executable with the libx264 and AAC encoders. The build is offline once these dependencies are available. The release verification used NumPy 2.3.5, Pillow 13.0.0 and FFmpeg 7.0.2 on Linux. Other library or encoder builds can produce different bytes.
+To rebuild v13 offline, use the matching renderer, seven narration WAVs, script, sentence timings and fonts. From the repository root, run the renderer with Python 3.11 or later, Pillow and FFmpeg with the libx264 and AAC encoders.
 
 ```sh
-mkdir film-output
-python3 -B src/film/launch_film.py data/register.json src/film/narration film-output/launch.mp4
+mkdir -p film-output
+python3 -B src/film/launch_film.py data/register.json src/film/narration film-output/big-paper-audit-launch-v13.mp4
 ```
 
-An FFmpeg executable on the command search path is sufficient. To select another copy, append `--ffmpeg path/to/ffmpeg`. Choose a new output folder to keep the published files intact. The Markdown and VTT outputs share the MP4 basename. To compare the resulting files, see the [published media digests](../../media/checksums.json).
+The renderer also writes `big-paper-audit-launch-v13.md` (transcript) and `big-paper-audit-launch-v13.vtt` (captions) in the output directory. To use an FFmpeg executable outside your search path, append `--ffmpeg path/to/ffmpeg`. Encoded bytes can vary with library and encoder versions. [Published media digests](../../media/checksums.json)
 
-The opening graphic counts distinct papers in the register. The case animations draw the published and recalculated values, and the final card identifies the repository. The voice inputs include the exact script and sentence timings used in this cut. [Narration credits](narration/CREDIT.md) · [Project and font notices](../../NOTICES.md)
+[Narration script](narration/script.json) · [Sentence timings](narration/timings.json) · [Narration credits](narration/CREDIT.md) · [Font licenses and project notices](../../NOTICES.md)

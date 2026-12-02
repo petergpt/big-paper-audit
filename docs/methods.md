@@ -6,11 +6,26 @@ The register covers a fixed roster of 1,000 influential papers in nine fields. I
 
 Only specific documented disagreements that could change a finding, its attribution or the reach of a test were checked during the merge. The editors did not repeat the 1,000-paper audit or independently confirm every finding. A record can describe an independent check when the evidence identifies the exact proposition tested, the source used and what the check found.
 
-## What the counts measure
+## How we counted papers
 
-Of 14,541 mapped claims, 6,704 received a direct check, 7,704 received a partial check and 133 were blocked. The discrepancy rate is 1,531 of 14,408 directly or partially checked claims (10.6%). Mixed outcomes stay in the denominator. Look up a claim by paper ID and claim ID together.
+We counted each paper once per row. A main claim is one the audit mapped as `central`. To identify the 97 papers, we joined each publication finding to its linked claims on the same paper. A paper qualified when at least one grade 5–10 finding linked to a central claim had an impact of `weakened` or `overturned`. [Counting query](paper-counts.sql) · [Register definitions](data-dictionary.md)
 
-The register contains 3,764 editorially accepted findings across 882 papers and 611 ungraded holds. Count each finding ID once, even when it appears against several claims. A finding identifies a defect in a publication, a particular release or a downstream use. Its grade describes the consequence for that object. Grades 1–4 are local, 5–7 material and 8–10 critical. Prior disclosure is a separate judgment. An unresolved disclosure history gives no basis for priority.
+| Criterion | Papers out of 1,000 |
+| --- | ---: |
+| At least one finding on the publication itself | 855 |
+| At least one such finding graded material or critical | 446 |
+| At least one such material or critical finding weakened or overturned a main claim | 97 |
+| At least one such material or critical finding overturned a main claim | 46 |
+
+The register contains 3,348 publication findings. Including findings on a release or downstream use gives 3,764 findings across 882 papers. Count each finding ID once, even when it links to several claims. Grades 1–4 are local, 5–7 material and 8–10 critical. The grade describes the consequence for the specified object. Another 611 cases remain ungraded holds. Prior disclosure is recorded separately.
+
+## How we counted discrepancies
+
+Of 14,541 mapped claims, 6,704 received a direct check, 7,704 a partial check and 133 were blocked. Of the 14,408 claims checked directly or in part, 1,531 (10.6%) had a discrepancy. Those 1,531 claims came from 681 of the 1,000 papers with a checked claim. The second query counts both claim rows and distinct paper IDs. [Counting queries](paper-counts.sql) · [SQLite instructions](offline.md#count-checked-claims-and-papers)
+
+The two paper counts overlap. Of the 97 papers with a material or critical finding that weakened or overturned a main claim, 88 had at least one claim with a discrepancy outcome.
+
+Of the other checked claims, 9,508 agreed within the scope tested, 2,602 had mixed results and 767 were inconclusive. A claim’s check can reach only part of what the paper says. The data dictionary defines each outcome and its display group. [Claim outcome codes](data-dictionary.md#claims)
 
 Claim coverage describes the evidence for a proposition. A direct check decides it at the stated scope. A partial check reaches one component and leaves an identified question open. A blocked check records the missing input. Reading a whole paper measures reading depth. Complete central coverage requires direct checks of every mapped central claim. Field totals describe the selected papers, the evidence available and the checks performed. The roster was selected for influence and test opportunities, so these totals cannot estimate the prevalence of errors across the literature.
 

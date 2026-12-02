@@ -1,177 +1,172 @@
 {
   "voice_id": "en_GB-alba-medium",
-  "script_sha256": "c6330a543b23231f9f088193f27b772acf88a38434bf13008d4813a304ff5f8e",
+  "script_sha256": "208ab68523d49deb21b70f121361d6feba9ac06f06887332b3e7d5597f2d8b4f",
   "sample_rate_hz": 22050,
   "channels": 1,
-  "total_seconds": 87.328707,
+  "total_seconds": 88.368753,
   "scenes": [
     {
       "file": "01.wav",
-      "text": "In ninety-seven of the thousand papers we audited, a material or critical error weakened or overturned a central claim. In forty-six, it overturned one. Nearly half the papers contained a material or critical error. Eight hundred and fifty-five contained at least one error.",
-      "frames": 359864,
-      "duration_seconds": 16.320363,
+      "text": "We audited a thousand papers. In ninety-seven, we found material or critical errors that weakened or overturned a main claim. A paper can make many claims. Across the full audit, we found one thousand five hundred and thirty-one claims that failed a check, spread across six hundred and eighty-one papers.",
+      "frames": 429861,
+      "duration_seconds": 19.49483,
       "start_seconds": 0.0,
-      "end_seconds": 16.320363,
+      "end_seconds": 19.49483,
       "sentence_cues": [
         {
-          "text": "In ninety-seven of the thousand papers we audited, a material or critical error weakened or overturned a central claim.",
+          "text": "We audited a thousand papers.",
           "start_seconds": 0.044989,
-          "end_seconds": 6.474603
+          "end_seconds": 2.472562
         },
         {
-          "text": "In forty-six, it overturned one.",
-          "start_seconds": 6.654603,
-          "end_seconds": 8.9878
+          "text": "In ninety-seven, we found material or critical errors that weakened or overturned a main claim.",
+          "start_seconds": 2.652562,
+          "end_seconds": 8.125397
         },
         {
-          "text": "Nearly half the papers contained a material or critical error.",
-          "start_seconds": 9.1678,
-          "end_seconds": 12.496463
+          "text": "A paper can make many claims.",
+          "start_seconds": 8.305397,
+          "end_seconds": 10.186213
         },
         {
-          "text": "Eight hundred and fifty-five contained at least one error.",
-          "start_seconds": 12.676463,
-          "end_seconds": 16.240363
+          "text": "Across the full audit, we found one thousand five hundred and thirty-one claims that failed a check, spread across six hundred and eighty-one papers.",
+          "start_seconds": 10.366213,
+          "end_seconds": 19.41483
         }
       ]
     },
     {
       "file": "02.wav",
-      "text": "We checked more than fourteen thousand claims across nine fields. One thousand five hundred and thirty-one of those checks found a discrepancy. Here are three papers where the correction changes a result.",
-      "frames": 254165,
-      "duration_seconds": 11.526757,
-      "start_seconds": 16.320363,
-      "end_seconds": 27.84712,
+      "text": "First, ecology. Do sheep outweigh all wild mammals, as one paper claims? Add land and marine mammals in the authors' own data. Wild mammals weigh sixty-one million tonnes. Sheep weigh thirty-nine million.",
+      "frames": 298431,
+      "duration_seconds": 13.534286,
+      "start_seconds": 19.49483,
+      "end_seconds": 33.029116,
       "sentence_cues": [
         {
-          "text": "We checked more than fourteen thousand claims across nine fields.",
+          "text": "First, ecology.",
           "start_seconds": 0.044989,
-          "end_seconds": 3.393469
+          "end_seconds": 1.510385
         },
         {
-          "text": "One thousand five hundred and thirty-one of those checks found a discrepancy.",
-          "start_seconds": 3.573469,
-          "end_seconds": 8.031701
+          "text": "Do sheep outweigh all wild mammals, as one paper claims?",
+          "start_seconds": 1.690385,
+          "end_seconds": 5.20771
         },
         {
-          "text": "Here are three papers where the correction changes a result.",
-          "start_seconds": 8.211701,
-          "end_seconds": 11.446757
+          "text": "Add land and marine mammals in the authors' own data.",
+          "start_seconds": 5.38771,
+          "end_seconds": 8.434331
+        },
+        {
+          "text": "Wild mammals weigh sixty-one million tonnes.",
+          "start_seconds": 8.614331,
+          "end_seconds": 11.1961
+        },
+        {
+          "text": "Sheep weigh thirty-nine million.",
+          "start_seconds": 11.3761,
+          "end_seconds": 13.454286
         }
       ]
     },
     {
       "file": "03.wav",
-      "text": "Our first example comes from economics. The Penn World Table paper said that adding a new price benchmark would leave earlier growth rates unchanged. In a three-country example, we kept one country's own records fixed. A new benchmark elsewhere moved its measured growth from zero to nearly twenty per cent.",
-      "frames": 392945,
-      "duration_seconds": 17.820635,
-      "start_seconds": 27.84712,
-      "end_seconds": 45.667755,
+      "text": "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged. In a three-country test, a price update abroad moved one country's measured growth from zero to nearly twenty per cent.",
+      "frames": 274623,
+      "duration_seconds": 12.454558,
+      "start_seconds": 33.029116,
+      "end_seconds": 45.483673,
       "sentence_cues": [
         {
-          "text": "Our first example comes from economics.",
+          "text": "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged.",
           "start_seconds": 0.044989,
-          "end_seconds": 2.474649
+          "end_seconds": 5.839501
         },
         {
-          "text": "The Penn World Table paper said that adding a new price benchmark would leave earlier growth rates unchanged.",
-          "start_seconds": 2.654649,
-          "end_seconds": 8.300454
-        },
-        {
-          "text": "In a three-country example, we kept one country's own records fixed.",
-          "start_seconds": 8.480454,
-          "end_seconds": 12.63678
-        },
-        {
-          "text": "A new benchmark elsewhere moved its measured growth from zero to nearly twenty per cent.",
-          "start_seconds": 12.81678,
-          "end_seconds": 17.740635
+          "text": "In a three-country test, a price update abroad moved one country's measured growth from zero to nearly twenty per cent.",
+          "start_seconds": 6.019501,
+          "end_seconds": 12.374558
         }
       ]
     },
     {
       "file": "04.wav",
-      "text": "Next, statistics. In Stability Selection, a theorem puts a ceiling on false discoveries. In a model covered by the theorem, the ceiling is five failures in a billion. Yet at the minimum permitted penalty, a single noise variable is selected more than seven times in a hundred.",
-      "frames": 358042,
-      "duration_seconds": 16.237732,
-      "start_seconds": 45.667755,
-      "end_seconds": 61.905488,
+      "text": "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year. Use the same provincial internet-user count throughout their calculation, and the estimate falls to three hundred and twenty-eight million.",
+      "frames": 328832,
+      "duration_seconds": 14.913016,
+      "start_seconds": 45.483673,
+      "end_seconds": 60.396689,
       "sentence_cues": [
         {
-          "text": "Next, statistics.",
+          "text": "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year.",
           "start_seconds": 0.044989,
-          "end_seconds": 1.589116
+          "end_seconds": 7.823175
         },
         {
-          "text": "In Stability Selection, a theorem puts a ceiling on false discoveries.",
-          "start_seconds": 1.769116,
-          "end_seconds": 5.628118
-        },
-        {
-          "text": "In a model covered by the theorem, the ceiling is five failures in a billion.",
-          "start_seconds": 5.808118,
-          "end_seconds": 9.896599
-        },
-        {
-          "text": "Yet at the minimum permitted penalty, a single noise variable is selected more than seven times in a hundred.",
-          "start_seconds": 10.076599,
-          "end_seconds": 16.157732
+          "text": "Use the same provincial internet-user count throughout their calculation, and the estimate falls to three hundred and twenty-eight million.",
+          "start_seconds": 8.003175,
+          "end_seconds": 14.833016
         }
       ]
     },
     {
       "file": "05.wav",
-      "text": "Our last example comes from statistical computing. Gelfand and Smith compared three ways to estimate a probability distribution. Their benchmark favoured the two iterative methods. Give all three the same budget of random draws and apply the stated weights. Importance sampling now has the smallest error. The ranking reverses.",
-      "frames": 412899,
-      "duration_seconds": 18.725578,
-      "start_seconds": 61.905488,
-      "end_seconds": 80.631066,
+      "text": "In materials science, a computer search counted thirty-two billion possible four-ion combinations. Some appeared several times. Counting each combination and ratio once leaves fewer than six billion.",
+      "frames": 250622,
+      "duration_seconds": 11.366077,
+      "start_seconds": 60.396689,
+      "end_seconds": 71.762766,
       "sentence_cues": [
         {
-          "text": "Our last example comes from statistical computing.",
+          "text": "In materials science, a computer search counted thirty-two billion possible four-ion combinations.",
           "start_seconds": 0.044989,
-          "end_seconds": 2.838776
+          "end_seconds": 5.39093
         },
         {
-          "text": "Gelfand and Smith compared three ways to estimate a probability distribution.",
-          "start_seconds": 3.018776,
-          "end_seconds": 7.144172
+          "text": "Some appeared several times.",
+          "start_seconds": 5.57093,
+          "end_seconds": 7.263175
         },
         {
-          "text": "Their benchmark favoured the two iterative methods.",
-          "start_seconds": 7.324172,
-          "end_seconds": 10.064127
-        },
-        {
-          "text": "Give all three the same budget of random draws and apply the stated weights.",
-          "start_seconds": 10.244127,
-          "end_seconds": 14.276961
-        },
-        {
-          "text": "Importance sampling now has the smallest error.",
-          "start_seconds": 14.456961,
-          "end_seconds": 16.99873
-        },
-        {
-          "text": "The ranking reverses.",
-          "start_seconds": 17.17873,
-          "end_seconds": 18.645578
+          "text": "Counting each combination and ratio once leaves fewer than six billion.",
+          "start_seconds": 7.443175,
+          "end_seconds": 11.286077
         }
       ]
     },
     {
       "file": "06.wav",
-      "text": "Explore all one thousand papers, inspect each finding, and follow the evidence in Big Paper Audit on GitHub.",
-      "frames": 147683,
-      "duration_seconds": 6.697642,
-      "start_seconds": 80.631066,
-      "end_seconds": 87.328707,
+      "text": "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one. The authors' final calculations still favoured the moon model, but by just twenty-seven to one.",
+      "frames": 233333,
+      "duration_seconds": 10.581995,
+      "start_seconds": 71.762766,
+      "end_seconds": 82.344762,
       "sentence_cues": [
         {
-          "text": "Explore all one thousand papers, inspect each finding, and follow the evidence in Big Paper Audit on GitHub.",
+          "text": "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one.",
           "start_seconds": 0.044989,
-          "end_seconds": 6.617642
+          "end_seconds": 5.261088
+        },
+        {
+          "text": "The authors' final calculations still favoured the moon model, but by just twenty-seven to one.",
+          "start_seconds": 5.441088,
+          "end_seconds": 10.501995
+        }
+      ]
+    },
+    {
+      "file": "07.wav",
+      "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+      "frames": 132829,
+      "duration_seconds": 6.023991,
+      "start_seconds": 82.344762,
+      "end_seconds": 88.368753,
+      "sentence_cues": [
+        {
+          "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+          "start_seconds": 0.044989,
+          "end_seconds": 5.943991
         }
       ]
     }

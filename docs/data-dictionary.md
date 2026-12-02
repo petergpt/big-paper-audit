@@ -2,6 +2,8 @@
 
 This dictionary describes the public JSON register for one edition. Its seven top-level fields are the four row arrays `papers`, `claims`, `findings` and `holds`, the issue vocabulary `issueTypes`, the derived counts in `snapshot` and the reserved empty object `discoveryRoutes` (`{}`). A paper is the bibliographic unit. Each claim is a mapped statement on one paper. A finding records an issue the editors accepted within the scope of its evidence. A hold records an ungraded case and the reason the editors kept it outside the finding total. All identifiers and counts refer to the selected edition.
 
+For the 97-paper headline, join publication findings to claims using both the paper ID and the linked claim ID. For the 1,531 checked claims with discrepancies, count claim rows and group by paper ID to find the 681 papers they came from. The methods give the exact filters for both measures. [Paper criteria](methods.md#how-we-counted-papers) · [Claim criteria and denominators](methods.md#how-we-counted-discrepancies)
+
 In the tables below, **required** means the key must be present. **Optional** keys can be omitted. **Conditional** keys are required under the condition shown. A type ending in `?` also accepts JSON `null`. Lists contain zero or more items unless a rule below requires evidence. Text must contain a non-whitespace character, except for `readingLimits`. Integers must be JSON integers between 0 and 9,007,199,254,740,991 inclusive. Positive integers start at 1. Enumeration values are case-sensitive. Objects accept only the listed keys.
 
 ## Papers

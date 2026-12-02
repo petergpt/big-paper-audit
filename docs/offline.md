@@ -4,7 +4,7 @@
 2. Extract the ZIP. In the extracted folder, double-click **browser/index.html**. A current browser with JavaScript enabled will display the index. GitHub’s HTML file view shows the source code.
 3. Select **Findings**, **Papers**, **Claims** or **Holds**. Search by title, DOI, text or record ID. Open a row for the reported claim, evidence, scope and source links. Bookmark the address to return to that record in the same copy.
 
-The index embeds all four collections and works as a single file. External publications and data archives need an internet connection. The launch film and its burned-in captions play locally from the media folder. A separate VTT and transcript are included.
+The index embeds all four collections and works as a single file. External publications and data archives need an internet connection. The media folder contains the launch film, WebVTT captions and a transcript for offline use.
 
 ## Reproduce the public results
 
@@ -28,6 +28,10 @@ WHERE scopeType = 'publication';
 
 The result is 3,348 findings on 855 papers. Removing the scope condition gives 3,764 findings linked to 882 papers. The 611 ungraded holds have their own table.
 
-[Register fields](data-dictionary.md) · [Methods and scope](methods.md) · [Edition and digests](../data/edition.json)
+The published query joins each finding to its claims and counts each paper once for each criterion, including the 97 with a material or critical publication finding that weakened or overturned a main claim. [Paper-count query](paper-counts.sql) · [Paper criteria and results](methods.md#how-we-counted-papers)
 
-[paper-counts.sql](paper-counts.sql) reproduces the four nested README totals from the SQLite export. It joins each finding to every linked claim on the same paper and counts each paper only once in each column.
+## Count checked claims and papers
+
+Run the second query in the [counting SQL file](paper-counts.sql) against the exported SQLite database. Each row in `claims` represents one claim on one paper. The query counts both rows and distinct paper IDs.
+
+The result is 14,408 checked claims across 1,000 papers, with 1,531 discrepancy outcomes across 681 of those papers. [Register fields](data-dictionary.md) · [Methods and scope](methods.md) · [Edition and digests](../data/edition.json)

@@ -1,22 +1,24 @@
 """Build the public launch cut from the public register and the timed Alba narration."""
 import argparse
+from collections import Counter
 from functools import lru_cache
 import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
-import textwrap
 import wave
 
 from PIL import Image, ImageDraw
-from five_claims_overview import BG, FG, GOLD, MINT, MUTED, RED, _font, render_overview
-from launch_cases import render_case
+from film_style import BG, FG, GOLD, MINT, MUTED, RED, RULE, _font
+from recut_cases import render_case
 
 FPS = 24
-CASE_IDS = (22, 18, 37)
+CASE_IDS = (500, 22, 164, 67, 154)
+SCENES = ("The audit", "Ecology", "Economics", "Social science", "Materials science", "Astronomy", "Explore the audit")
 REPO = "github.com/petergpt/big-paper-audit"
 VOICE = "en_GB-alba-medium"
 
@@ -36,85 +38,134 @@ def write(draw, x, y, text, size, color=FG, serif=False, anchor="lm"):
 
 
 class PaperGrid:
-    def __init__(self, data):
-        central = {(c['paperId'], c['id']) for c in data['claims'] if c['role'] == 'central'}
-        pub = [f for f in data['findings'] if f['scopeType'] == 'publication']
-        material = [f for f in pub if f['grade'] >= 5]
-        outcomes = [f for f in material if f['impact'] in ('weakened', 'overturned')
-                    and any((f['paperId'], c) in central for c in f['claimIds'])]
-        groups = [outcomes, [f for f in outcomes if f['impact'] == 'overturned'], material, pub]
-        self.sets = [{f['paperId'] for f in rows} for rows in groups]
-        assert [len(g) for g in self.sets] == [97,46,446,855]
-        # Keep every paper in the same position as the definition changes.
-        self.ids = sorted((p['id'] for p in data['papers']), key=lambda p: (
-            p not in self.sets[1], p not in self.sets[0], p not in self.sets[2], p not in self.sets[3], p))
-        assert len(self.ids) == 1000
+    """A persistent tile for each paper. Each gold dot is one failed claim check."""
 
-    @lru_cache(maxsize=4)
-    def image(self, idx):
-        selected = self.sets[idx]
-        titles = [("A central claim weakened", "or overturned"), ("A central claim", "overturned"),
-                  ("A material or", "critical error"), ("At least", "one error")]
-        color = (MINT, MINT, GOLD, RED)[idx]
-        im = Image.new('RGB', (1280,720), BG)
+    def __init__(self, data):
+        central = {(c["paperId"], c["id"]) for c in data["claims"] if c["role"] == "central"}
+        self.affected = {f["paperId"] for f in data["findings"]
+                         if f["scopeType"] == "publication" and f["grade"] >= 5
+                         and f["impact"] in ("weakened", "overturned")
+                         and any((f["paperId"], cid) in central for cid in f["claimIds"])}
+        self.failures = Counter(c["paperId"] for c in data["claims"] if c["outcome"] == "discrepancy")
+        self.ids = [p["id"] for p in data["papers"]]
+        assert (len(self.ids), len(self.affected), self.failures.total(), len(self.failures)) == (1000, 97, 1531, 681)
+        assert max(self.failures.values()) <= 9
+
+    @lru_cache(maxsize=3)
+    def image(self, stage):
+        im = Image.new("RGB", (1280, 720), BG)
         d = ImageDraw.Draw(im)
-        write(d,68,86,"Big Paper Audit",30,MUTED)
-        write(d,62,235,str(len(selected)),136,color,True)
-        write(d,70,325,"of 1,000 papers",40)
-        for line,txt in enumerate(titles[idx]): write(d,70,435+line*56,txt,46,FG,True)
-        for i,pid in enumerate(self.ids):
-            row,col = divmod(i,40)
-            x,y = 528+17*col,120+17*row
-            if pid in selected: d.rounded_rectangle((x,y,x+11,y+14),radius=2,fill=color)
-            else: d.rounded_rectangle((x,y,x+11,y+14),radius=2,outline="#54606c")
+        write(d, 640, 74, "Big Paper Audit", 132, FG, True, "mm")
+        d.line((64, 167, 1216, 167), fill=RULE, width=2)
+        labels = (
+            (f"{len(self.ids):,}", FG, ("papers audited",)),
+            (str(len(self.affected)), MINT, ("papers where errors", "weakened or overturned", "a main claim")),
+            (f"{self.failures.total():,}", GOLD, ("claims failed a check", f"across {len(self.failures)} papers")),
+        )
+        number, color, lines = labels[stage]
+        write(d, 64, 320, number, 125, color, True)
+        for i, line in enumerate(lines):
+            write(d, 70, 425 + 47*i, line, 36, FG)
+        for i, pid in enumerate(self.ids):
+            row, col = divmod(i, 40)
+            x, y = 565 + 16.5*col, 205 + 15*row
+            x = round(x)
+            if stage == 0:
+                d.rounded_rectangle((x, y, x+12, y+12), 2, fill="#92a0aa")
+            elif stage == 1 and pid in self.affected:
+                d.rounded_rectangle((x, y, x+12, y+12), 2, fill=MINT)
+            elif stage == 2 and self.failures[pid]:
+                d.rounded_rectangle((x, y, x+12, y+12), 2, fill="#534632")
+            else:
+                d.rounded_rectangle((x, y, x+12, y+12), 2, outline=RULE)
+            if stage == 2:
+                for j in range(self.failures[pid]):
+                    dy, dx = divmod(j, 3)
+                    px, py = x+2+3*dx, y+2+3*dy
+                    d.rectangle((px, py, px+2, py+2), fill=GOLD)
         return im
 
     def frame(self, seconds, sentence_cues):
-        cues = [v['start_seconds'] for v in sentence_cues]
-        idx = max([i for i,t in enumerate(cues) if seconds>=t] or [0])
-        if idx and seconds-cues[idx]<.55:
-            return Image.blend(self.image(idx-1), self.image(idx), smooth((seconds-cues[idx])/.55))
-        return self.image(idx).copy()
+        # The first two sentences count papers. The third introduces individual claims,
+        # and the fourth gives the result in those same paper positions.
+        starts = (0, sentence_cues[1]["start_seconds"], sentence_cues[3]["start_seconds"])
+        stage = max([0] + [i for i, start in enumerate(starts) if seconds >= start])
+        progress = (seconds - starts[stage]) / .65
+        if stage == 0 or progress >= 1:
+            return self.image(stage).copy()
+        return Image.blend(self.image(stage-1), self.image(stage), smooth(progress))
 
 
 def outro():
-    im = Image.new('RGB',(1280,720),BG)
+    im = Image.new("RGB", (1280, 720), BG)
     d = ImageDraw.Draw(im)
-    write(d,640,236,"Big Paper Audit",91,FG,True,"mm")
-    write(d,640,354,REPO,44,MINT,anchor="mm")
-    write(d,640,440,"Papers, findings and evidence",30,MUTED,anchor="mm")
+    write(d, 640, 268, "Big Paper Audit", 102, FG, True, "mm")
+    write(d, 640, 395, REPO, 48, MINT, anchor="mm")
     return im
 
 
+# Keep each spoken number together. The screen uses digits so viewers can read
+# the value while they watch the change. Time each part by its spoken length.
+NUMERALS = {
+    "one thousand five hundred and thirty-one": "1,531",
+    "six hundred and eighty-one": "681",
+    "four hundred and forty-eight million": "448 million",
+    "three hundred and twenty-eight million": "328 million",
+    "sixty-one million": "61 million", "thirty-nine million": "39 million",
+    "thirty-two billion": "32 billion", "six billion": "6 billion",
+    "seven thousand to one": "7,000 to 1", "twenty-seven to one": "27 to 1",
+    "twenty per cent": "20%", "a thousand": "1,000", "one thousand": "1,000",
+    "ninety-seven": "97",
+}
+NUMBER_WORDS = re.compile(r"\b(" + "|".join(sorted(NUMERALS, key=len, reverse=True)) + r")\b", re.I)
+
+
+def caption_words(sentence):
+    # Use a placeholder so punctuation stays attached to the right number.
+    numbered = []
+    def record(match):
+        phrase = match[0].lower()
+        numbered.append((NUMERALS[phrase], len(phrase.split())))
+        return f"~{len(numbered)-1}~"
+    result = []
+    for word in NUMBER_WORDS.sub(record, sentence).split():
+        placeholder = re.search(r"~(\d+)~", word)
+        if placeholder:
+            label, weight = numbered[int(placeholder[1])]
+            result.append((word.replace(placeholder[0], label), weight))
+        else:
+            result.append((word, 1))
+    return result
+
+
 def split_cues(row):
-    ans = []
-    for s in row['sentence_cues']:
-        words=s['text'].split()
-        count=len(words)
-        chunks=max(1, math.ceil(len(s['text'])/98))
-        consumed=0
-        for left in range(chunks,0,-1):
-            stop=count
-            if left>1:
-                target=(count-consumed)/left
-                choices=range(max(consumed+3,consumed+round(target)-4),
-                              min(count-3*(left-1),consumed+round(target)+4)+1)
-                def penalty(i):
-                    clause=words[i-1].endswith((',', ';')) or words[i].lower() in ('and','but','yet')
-                    return abs(i-consumed-target) - 2.5*clause
-                stop=min(choices,key=penalty)
-            phrase=words[consumed:stop]
-            display=' '.join(phrase)
-            if len(display)>54:
-                cut=min(range(1,len(phrase)), key=lambda i: abs(
-                    len(' '.join(phrase[:i]))-len(' '.join(phrase[i:]))))
-                display=' '.join(phrase[:cut])+'\n'+' '.join(phrase[cut:])
-            dur = s['end_seconds']-s['start_seconds']
-            start = s['start_seconds'] + dur*consumed/count
-            consumed=stop
-            end = s['start_seconds'] + dur*consumed/count
-            ans.append((start,end,display))
-    return ans
+    cues = []
+    for sentence in row["sentence_cues"]:
+        tokens = caption_words(sentence["text"])
+        duration = sentence["end_seconds"] - sentence["start_seconds"]
+        total = sum(weight for _, weight in tokens)
+        used = 0
+        while tokens:
+            text = " ".join(word for word, _ in tokens)
+            end = len(tokens)
+            if len(text) > 82:
+                target = min(68, len(text)/2)
+                def score(i):
+                    phrase = " ".join(word for word, _ in tokens[:i])
+                    return abs(len(phrase)-target) - 12*phrase.endswith(",")
+                end = min(range(1,len(tokens)), key=score)
+            group, tokens = tokens[:end], tokens[end:]
+            words = [word for word, _ in group]
+            display = " ".join(words)
+            if _font(30).getlength(display) > 940 and len(words) > 1:
+                split = min(range(1, len(words)), key=lambda i:
+                            abs(len(" ".join(words[:i]))-len(" ".join(words[i:]))))
+                display = " ".join(words[:split])+"\n"+" ".join(words[split:])
+            start = sentence["start_seconds"] + duration*used/total
+            used += sum(weight for _, weight in group)
+            stop = sentence["start_seconds"] + duration*used/total
+            cues.append((start, stop, display))
+    return cues
 
 
 def subtitles(im, message):
@@ -123,7 +174,7 @@ def subtitles(im, message):
     lines = message.splitlines()
     for idx,line in enumerate(lines):
         y = 672 + (idx-(len(lines)-1)/2)*33
-        write(d,640,y,line,27,FG,anchor="mm")
+        write(d,640,y,line,30,FG,anchor="mm")
 
 
 def build(args):
@@ -131,14 +182,15 @@ def build(args):
     grid = PaperGrid(register)
     for fid in CASE_IDS:
         f = next(x for x in register['findings'] if x['id']==fid)
-        assert f['scopeType']=='publication' and f['grade']>=8 and f['novelty']=='no_prior_found'
+        assert f['scopeType'] == 'publication' and f['grade'] >= 5 and f['novelty'] == 'no_prior_found'
+        assert any(c['id'] in f['claimIds'] and c['outcome'] == 'discrepancy'
+                   for c in register['claims'] if c['paperId'] == f['paperId'])
     timing = json.loads((args.voice/'timings.json').read_bytes())
     script = (args.voice/'script.json').read_bytes()
     assert timing['voice_id']==VOICE and hashlib.sha256(script).hexdigest()==timing['script_sha256']
     rows = timing['scenes']
-    assert len(rows)==6
+    assert len(rows) == len(SCENES) and len(rows[0]['sentence_cues']) == 4
     sr = timing['sample_rate_hz']
-    cards = ['The papers','The checks','Economics','Statistics','Statistical computing','Explore the audit']
     vtt, transcript = ['WEBVTT',''], ['# Big Paper Audit','']
     clock = 0
     last = outro()
@@ -149,8 +201,8 @@ def build(args):
         with wave.open(str(audio),'wb') as track:
             track.setparams((1,2,sr,0,'NONE','not compressed'))
             for i,row in enumerate(rows):
-                lead = 1.2 if 2<=i<=4 else .18
-                tail = 1.55 if 2<=i<=4 else 2.4 if i==5 else .35
+                lead = .65 if 1 <= i <= len(CASE_IDS) else .18
+                tail = 1.05 if i < len(SCENES)-1 else 2.6
                 with wave.open(str(args.voice/row['file']),'rb') as w:
                     assert w.getparams()[:3]==(1,2,sr)
                     duration = w.getnframes()/sr
@@ -160,7 +212,7 @@ def build(args):
                 cues = split_cues(row)
                 for start,end,txt in cues:
                     vtt.extend([stamp(clock/FPS+lead+start)+' --> '+stamp(clock/FPS+lead+end),txt,''])
-                transcript.extend([f"**{stamp(clock/FPS)[:8]} · {cards[i]}**",row['text'],''])
+                transcript.extend([f"**{stamp(clock/FPS)[:8]} · {SCENES[i]}**",row['text'],''])
                 scenes.append((i,frames,lead,duration,cues))
                 clock+=frames
                 track.writeframes(bytes(2*(round(clock*sr/FPS)-track.getnframes())))
@@ -174,26 +226,16 @@ def build(args):
              '-c:a','aac','-b:a','96k','-metadata:s:a:0','language=eng','-metadata','title=Big Paper Audit',
              '-metadata','comment=Alba synthetic voice, University of Edinburgh, CC BY 4.0. https://doi.org/10.7488/ds/2506',
              '-movflags','+faststart',str(dest)]
-        blank=Image.new('RGB',(1280,720),BG)
         with subprocess.Popen(cmd,stdin=subprocess.PIPE) as enc:
             for i,frames,lead,duration,cues in scenes:
                 for j in range(frames):
                     voice_time=j/FPS-lead
-                    t=min(1,max(0,voice_time/duration))
-                    if i==0:
-                        im=grid.frame(voice_time,rows[0]['sentence_cues'])
-                    elif i==1:
-                        if t<.30: chart=render_overview(0, .76, register)
-                        elif t<.78: chart=render_overview(1,(t-.30)/.48,register)
-                        else: chart=render_overview(2,min(.53,(t-.78)/.22*.53),register)
-                        im=blank.copy()
-                        im.paste(chart.resize((1184,666), Image.Resampling.LANCZOS),(48,-25))
-                    elif i<5:
-                        scene_progress=(max(-1.15,min(duration+1.20,voice_time))+1.15)/(1.15+duration+1.20)
-                        im=render_case(CASE_IDS[i-2],scene_progress)
-                    else: im=last.copy()
-                    if i>=2 and j<8: im=Image.blend(blank,im,smooth(j/7))
-                    if i<5 and j>frames-8: im=Image.blend(im,blank,smooth((j-frames+8)/7))
+                    if i == 0:
+                        im = grid.frame(voice_time, rows[0]['sentence_cues'])
+                    elif i <= len(CASE_IDS):
+                        im = render_case(CASE_IDS[i-1], j/FPS, frames/FPS)
+                    else:
+                        im = last.copy()
                     msg=next((txt for a,b,txt in cues if a<=voice_time<b),None)
                     subtitles(im,msg)
                     enc.stdin.write(im.tobytes())

@@ -1,36 +1,25 @@
 # Big Paper Audit
 
-**In 97 of the 1,000 audited papers, a material or critical error in the publication weakened or overturned a central claim. In 46 of those papers, a central claim was overturned.** Nearly half the roster (446 papers) had a material or critical publication error. Across all grades, 855 papers had at least one publication error.
+**We audited 1,000 papers. In 97, we found material or critical errors that weakened or overturned a main claim.**
 
-[Watch the launch film](media/launch.mp4) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt) · [Open the findings browser offline](docs/offline.md) · [Explore the sources](docs/sources.md)
+[Watch the film](media/launch.mp4) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt)
 
-## How far did the errors reach?
+Across the full audit, 1,531 claims failed a check. They appeared in 681 papers and included both main claims and supporting details. [Reproduce both counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
 
-| Papers out of 1,000 | Narrower outcome within the preceding row |
-| ---: | --- |
-| **855** | At least one accepted finding on the publication itself |
-| **446** | At least one material or critical publication finding (grade 5–10) |
-| **97** | At least one such finding weakened or overturned a linked **central claim** |
-| **46** | At least one such finding overturned a linked **central claim** |
+We chose papers across nine fields for their influence and for opportunities to test their claims. The results describe this roster.
 
-Each row counts distinct papers. A central claim is a proposition the audit classified as central to that paper. A paper can retain other central claims after one is overturned. [Reproduce the four counts](docs/paper-counts.sql)
+## Five findings in the film
 
-## Three findings in the film
-
-| Paper | What changed |
+| Finding | What the check found |
 | --- | --- |
-| [Penn World Table](docs/cases/22.md) | With one country’s own accounts fixed, a new benchmark elsewhere moved its earlier measured growth from 0% to 19.98% in a constructed example. |
-| [Stability selection](docs/cases/18.md) | At the theorem’s minimum penalty, one irrelevant variable entered about 7.6% of the time in an example with a total failure allowance of five per billion. |
-| [Sampling-based marginal densities](docs/cases/37.md) | Applying the printed weights reversed the benchmark ranking. At the same random-draw budget, importance sampling had the smallest error of the three methods. |
+| [#500 · Ecology](docs/cases/500.md) | The paper says sheep outweigh all wild mammals. Its own tables put sheep at 38.9 million tonnes and wild land and marine mammals together at 61.4 million tonnes. |
+| [#22 · Economics](docs/cases/22.md) | In a worked example, a new price benchmark in one country moved another country’s earlier measured growth from 0% to 19.98%, even though its own accounts stayed fixed. |
+| [#164 · Social science](docs/cases/164.md) | The authors projected that the Chinese government fabricated about 448 million social media posts nationwide in 2013. Using one estimate of Jiangxi’s internet users throughout their model lowers the projection to about 328 million. |
+| [#67 · Materials science](docs/cases/67.md) | A computer search counted 32.38 billion entries. Counting each combination of four ions and their proportions once gave 5.66 billion candidates. |
+| [#154 · Astronomy](docs/cases/154.md) | In one analysis of Kepler-1625b, the published table favored a model with a moon over a planet-only model by about 7,369 to 1. The archived results gave about 27 to 1. |
 
-All three findings were graded critical (8–9). The papers had between 3,394 and 7,968 citations in the audit’s November 2026 OpenAlex snapshot.
+## Explore the audit
 
-## What the audit covered
+[Open the findings browser offline](docs/offline.md) · [Find the original sources](docs/sources.md) · [Download the public register](data/register.json) · [Read the data dictionary](docs/data-dictionary.md)
 
-The editors accepted 3,348 publication findings. Including findings on associated releases and downstream uses brings the total to 3,764 findings across 882 papers.
-
-The roster spans nine fields and was selected for influence and opportunities to test claims. The counts describe these papers. The review mapped 14,541 claims, checked 14,408 directly or in part, and recorded a discrepancy on 1,531 checked claims. Mixed outcomes are counted separately. Another 611 cases remain ungraded holds. [Read the methods and limitations](docs/methods.md)
-
-## Work with the data
-
-[Sanitized public register](data/register.json) · [Edition, counts and SHA-256 digests](data/edition.json) · [Data dictionary](docs/data-dictionary.md) · [Reproduce the counts and export SQLite or JSONL](docs/offline.md) · [Rebuild the film](src/film/README.md) · [Licenses and credits](NOTICES.md)
+[Edition and file digests](data/edition.json) · [Rebuild the film](src/film/README.md) · [Licenses and credits](NOTICES.md)

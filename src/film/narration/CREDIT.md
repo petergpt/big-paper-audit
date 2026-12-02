@@ -6,4 +6,4 @@ The selected Piper weights were fine-tuned from the medium US English Lessac bas
 
 Piper 1.4.2 render settings are length scale 0.96, noise scale 0.60, noise width 0.68 and volume 0.85. Audio format is 22,050 Hz, 16-bit mono PCM. Scene times in `timings.json` use a continuous timeline with the WAVs placed end to end. Sentence cues are relative to the start of each WAV.
 
-The [timing file](timings.json) and [narration script](script.json) accompany the six audio files in this directory. The launch renderer adds lead-ins and pauses between scenes.
+The narration script gives the words for each scene. The timing file pairs each scene with its WAV file and gives the sentence cues used for captions. [Narration script](script.json) · [Timing file](timings.json)
