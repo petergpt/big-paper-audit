@@ -1,16 +1,13 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An audit of 1,000 influential papers across nine fields. Read the findings, inspect eight case studies and reproduce the counts.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An illustrated audit of 1,000 influential papers across nine fields, with checks, original sources and a reusable audit guide.">
 <title>Big Paper Audit</title>
-<style>$styles</style>
+<style>$styles</style><style media="print">$print_styles</style>
 <!-- Embedded Geist license
 $font_license
 -->
-</head>
-<body id="top">
+</head><body id="top">
 <a class="skip" href="#paper">Skip to paper</a>
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><defs>
 <pattern id="ink-cobalt" patternUnits="userSpaceOnUse" width="8" height="16"><rect width="8" height="16" fill="#253fa2"/><g fill="#fff1dd"><circle cx="2" cy="2" r="1.55"/><circle cx="6" cy="10" r="1.55"/></g></pattern>
@@ -18,137 +15,24 @@ $font_license
 <pattern id="ink-red" patternUnits="userSpaceOnUse" width="8" height="16"><rect width="8" height="16" fill="#b53a30"/><g fill="#fff1dd"><circle cx="2" cy="2" r="1.55"/><circle cx="6" cy="10" r="1.55"/></g></pattern>
 </defs></svg>
 <div class="wrap">
-<header class="mast"><p>Public research paper · 2 December 2026</p>
-<nav aria-label="Contents"><a href="#cases">Case evidence</a><a href="#results">Results</a><a href="#methods">Methods</a><a href="#data">Data</a><a href="#run-an-audit">Run an audit</a></nav></header>
+<header class="mast"><p>Public research paper <span> / </span> 2 December 2026</p>
+<nav aria-label="Contents"><a href="#cases">Case studies</a><a href="#references">Evidence</a><a href="#run-an-audit">Run an audit</a></nav></header>
 <main id="paper">
-<section class="hero" aria-labelledby="title">
-<div><h1 id="title"><span>Big Paper</span> <span>Audit</span></h1>
-<p class="intro">We audited 1,000 influential papers across nine fields using GPT-6.2 Astra and Sol. In 97 papers, an error undermined a main conclusion.</p></div>
-<figure class="hero-plot"><figcaption class="figure-title">Of the 1,000 papers audited</figcaption>
-$headline_plot
-<p class="note">Each row counts papers once. The 97 are part of the 446, and the 446 are part of the 855.</p>
-</figure>
+<section class="cover" aria-labelledby="title">
+<div class="cover-title"><h1 id="title">Big Paper<br>Audit</h1>
+<p>We used GPT-6.2 Astra and Sol to check claims in 1,000 influential papers across nine fields. At standard API prices, the audit work would cost about $$7 per paper.</p></div>
+<figure class="cover-chart"><figcaption>Of 1,000 papers audited</figcaption>$results</figure>
+<p class="cover-note">We selected papers for their influence and testable claims, including some with known errors. These counts describe that roster. <a class="screen-link" href="#methods-reference">Methods and counting rules</a><a class="print-link" href="https://github.com/petergpt/big-paper-audit/blob/main/docs/methods.md">Methods and counting rules</a>.</p>
 </section>
-<section id="cases" class="section"><div class="section-head">
-<h2>Case evidence</h2><p>Two published comparisons can be checked directly against their inputs. Six further cases follow the results.</p></div>
-
-<article class="case" id="finding-164">
-<div><p class="case-id">Finding 164 · Social science · Grade 6/10</p>
-<h3>Two counts for the same province</h3>
-<p>King, Pan and Roberts projected that the Chinese government fabricated about 448 million social media posts nationwide in 2013. Their calculation scaled a district estimate up to Jiangxi province, then converted the provincial total back to posts per internet user.</p>
-<p>Those two steps used different counts of Jiangxi users. Using one count throughout preserves the district rate of 0.531 posts per user. Applied to 617.58 million users nationally, that yields about 328 million posts. Both projections depend on the district rate applying nationwide.</p>
-<p class="links source-paper">$reference164</p>
-<p class="links"><a href="../docs/cases/164.md">Case and source locators</a><a href="../browser/index.html#finding-164">Register entry</a></p></div>
-<figure><figcaption class="figure-title">Jiangxi users in the published calculation</figcaption>
-<div class="rates"><div>Scale up to the province<strong>× 20.1m</strong></div><div>Convert back to posts per user<strong>÷ 14.68m</strong></div></div>
-<div class="figure-title">Projected posts per year across China</div>$posts</figure></article>
-
-<article class="case" id="finding-500">
-<div><p class="case-id">Finding 500 · Ecology · Grade 5/10</p>
-<h3>Do sheep outweigh all wild mammals?</h3>
-<p>In their Discussion, Greenspoon and colleagues say sheep or dogs individually outweigh all wild mammals. Their original tables put wild land mammals at 22.44 million tonnes and wild marine mammals at 39.0 million. Together they outweigh sheep at the published point estimates.</p>
-<p>The estimates have broad uncertainty ranges. Sheep outweigh wild land mammals alone, and livestock taken together outweigh all wild mammals.</p>
-<p class="links source-paper">$reference500</p>
-<p class="links"><a href="../docs/cases/500.md">Case and source locators</a><a href="../examples/500/case.md">Repeat the calculation</a></p></div>
-<figure><figcaption class="figure-title">Estimated biomass, million tonnes of wet mass</figcaption>$mammals</figure></article>
-
-
+<section id="cases" aria-labelledby="case-title"><h2 id="case-title">Selected publication errors</h2>$cases</section>
+<section class="closing" aria-label="Repeat the procedure">
+<div id="run-an-audit" class="handoff"><h2>Run your own audit</h2>
+<p>Give an agent the paper and this prompt.</p>
+<blockquote>Follow the audit guide for [paper or topic]. Record how you selected papers. Map the central claims and save what would change your mind before testing. For each check, give the source and location, a repeatable calculation, what it establishes and what remains open. Mark proposed findings pending independent review.</blockquote>
+<p class="guide-links"><a href="../docs/run-an-audit.md" data-offline-target="audit-guide">Audit guide</a> <a class="screen-link" href="#audit-guide">Read offline</a><a class="print-link guide-url" href="https://github.com/petergpt/big-paper-audit/blob/main/docs/run-an-audit.md">https://github.com/petergpt/big-paper-audit/blob/main/docs/run-an-audit.md</a></p></div>
 </section>
-
-<section id="results" class="section"><div class="section-head"><h2>What the checks found</h2>
-<p>The register distinguishes a check on a claim from an accepted finding. One finding can explain discrepancies in several claims.</p></div>
-<div class="two">
-<figure class="chart"><figcaption class="figure-title">Outcomes across 14,408 checked claims</figcaption>
-$outcome_plot
-<p class="note">The 1,531 discrepancies occurred in 681 papers. Of the 97 papers with a serious finding that weakened or overturned a main claim, 88 had a claim with a discrepancy outcome.</p></figure>
-<div class="narrative"><h3>What a discrepancy counts</h3><p>A check can agree with a claim, find a difference, give a mixed result or leave the question open. Of the 14,541 mapped claims, 133 were blocked. The other 14,408 each contribute one outcome here.</p>
-<p>A finding brings together the affected claim, the error, its grade and its impact. It may concern the publication, a released artifact or downstream use. Throughout the paper the caption identifies which records enter each figure.</p></div>
-</div>
-</section>
-$analysis
-<section class="section" id="fields"><div class="section-head"><h2>The nine fields</h2>
-<p>Among 855 papers with a publication error, 446 had a serious one. The final column shows the share of each field’s audited papers with a serious publication error.</p></div>
-<div class="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Papers audited</th><th scope="col">Any error</th><th scope="col">Serious error</th><th scope="col">Share with a serious error</th></tr></thead>
-<tbody>$field_rows</tbody></table></div>
-<p class="note">The roster was selected for influence and opportunities to test published claims. Field totals reflect that selection, the sources available and the checks performed.</p></section>
-
-<section id="more-cases" class="section"><div class="section-head"><h2>Six more cases</h2>
-<p>These checks range from recounting observed decisions to testing a theorem on a constructed example.</p></div>
-<article class="case" id="finding-22">
-<div><p class="case-id">Finding 22 · Economics · Grade 9/10</p>
-<h3>A later survey changes earlier growth</h3>
-<p>Feenstra, Inklaar and Timmer say a new benchmark leaves earlier growth between existing benchmarks unchanged when a country’s accounts stay fixed. In a constructed example, a new 2011 price survey in country C changes the international reference prices used for country B.</p>
-<p>Country B’s measured growth changes even though its accounts and benchmarks stay fixed. Its separate national-accounts growth series keeps its original path.</p>
-<p class="links source-paper">$reference22</p>
-<p class="links"><a href="../docs/cases/22.md">Case and source locators</a><a href="../browser/index.html#finding-22">Register entry</a></p></div>
-<figure><figcaption class="figure-title">Measured growth in country B, 2003–04</figcaption>$growth</figure></article>
-
-<article class="case" id="finding-67">
-<div><p class="case-id">Finding 67 · Materials and engineering · Grade 7/10</p>
-<h3>Counting the same combination twice</h3>
-<p>Davies and colleagues reported that more than ten billion four-ion combinations passed their screen. The published code could visit the same ions in the same proportions through different element sets.</p>
-<p>Keeping both screening rules and counting each ion combination once gives 5.66 billion candidates. Several candidates may share an elemental formula. The screen alone cannot establish which materials exist.</p>
-<p class="links source-paper">$reference67</p>
-<p class="links"><a href="../docs/cases/67.md">Case and source locators</a><a href="../browser/index.html#finding-67">Register entry</a></p></div>
-<figure><figcaption class="figure-title">Four-ion candidates passing both filters</figcaption>$ions</figure></article>
-
-<article class="case" id="finding-154">
-<div><p class="case-id">Finding 154 · Physics and astronomy · Grade 6/10</p>
-<h3>How strongly did the evidence favor a moon?</h3>
-<p>In one analysis of Kepler-1625b, Teachey and Kipping’s table favored a planet with a moon over a planet alone by about 7,369 to 1. The archived final results for the same models give about 27 to 1. The table value matches an earlier fit.</p>
-<p>The moon model still leads under this analysis. The eight other evidence comparisons reproduce.</p>
-<p class="links source-paper">$reference154</p>
-<p class="links"><a href="../docs/cases/154.md">Case and source locators</a><a href="../browser/index.html#finding-154">Register entry</a></p></div>
-<figure><figcaption class="figure-title">Twice the natural logarithm of the evidence ratio</figcaption>$moon
-<p class="note">Table 1, exponential detrending, models M and T. The ratio equals <i>e</i> raised to half the plotted value.</p></figure></article>
-<article class="case" id="finding-54"><div><p class="case-id">Finding 54 · Social science · Grade 7/10</p>
-<h3>Who punished whom?</h3>
-<p>Fehr and Gächter report that 74.2% of punishments went from above-average to below-average contributors. In 942 of 1,270 decisions the punisher had contributed more than the recipient. Comparing both people with their four-person group’s mean gives 733 such decisions, or 57.7%.</p>
-<p>The recount still finds a majority. The original calculation is unknown, and average contributions remained higher with punishment available in all ten paired sessions.</p>
-<p class="links source-paper">$reference54</p>
-<p class="links"><a href="../docs/cases/54.md">Case and source locators</a><a href="../browser/index.html#finding-54">Register entry</a></p></div>
-<figure><figcaption class="figure-title">Punishment decisions, out of 1,270</figcaption>$punishments</figure></article>
-<article class="case" id="finding-37"><div><p class="case-id">Finding 37 · Statistics · Grade 8/10</p>
-<h3>Replaying a sampler at a known percentile</h3>
-<p>Gelfand and Smith tested a sampling method at known percentiles. With 200 draws per run, Table 2 gave an average estimate of 15% at the true fifth percentile. Applying the printed model and weighting rule gives an expected mean of 4.9874%.</p>
-<p>Omitting one binomial coefficient reproduced all 20 printed cells to within 0.002 in probability units. Without the original code or draws, this remains a possible explanation.</p>
-<p class="links source-paper">$reference37</p>
-<p class="links"><a href="../docs/cases/37.md">Case and source locators</a><a href="../browser/index.html#finding-37">Register entry</a></p></div>
-<figure><figcaption class="figure-title">Estimated probability at the fifth percentile</figcaption>$sampler</figure></article>
-<article class="case" id="finding-18"><div><p class="case-id">Finding 18 · Statistics · Grade 9/10</p>
-<h3>When a guarantee admits noise</h3>
-<p>Theorem 2 in Meinshausen and Bühlmann gives a probability guarantee for removing irrelevant variables. The check uses a centered orthonormal design, one billion observations, 7,057 variables and seven true coefficients of 1,000.</p>
-<p>The printed variance and unit-column scaling make an orthogonal null score standard normal. In this design, one irrelevant variable alone survives often enough to exceed the total failure allowance. This counterexample applies to the printed theorem.</p>
-<p class="links source-paper">$reference18</p>
-<p class="links"><a href="../docs/cases/18.md">Case and source locators</a><a href="../browser/index.html#finding-18">Register entry</a></p></div>
-<div class="numbers"><p class="figure-title">Probability in the constructed design</p><dl class="rates"><div><dt>Printed total failure allowance</dt><dd><strong>5 × 10<sup>−9</sup></strong></dd></div>
-<div><dt>Probability of an event selecting the null variable</dt><dd><strong>0.07604</strong></dd></div></dl></div></article>
-</section>
-<section id="methods" class="section"><div class="section-head"><h2>How we audited</h2>
-<p>The roster combined 246 papers from earlier rounds, including known-error calibration cases, with 754 expansion papers. These results describe that fixed roster.</p></div>
-<div class="two narrative"><div><h3>From reading to a check</h3>
-<p>GPT-6.2 Sol and Astra conducted the original audit. Astra then independently reviewed all 1,000 papers with the Ultra reasoning setting and submitted its records before comparison with the earlier findings.</p>
-<p>Reviewers mapped 14,541 claims. Direct checks decided 6,704 at the stated scope. Partial checks reached a component of another 7,704. For 133, a missing input blocked a decision.</p>
-<p>Reviewers recorded full reading for 994 papers. In 91 papers, direct checks covered every mapped central claim. A paper could be read in full while the evidence for a central claim remained incomplete.</p></div>
-<div><h3>From a check to a finding</h3>
-<p>After the independent review, editors accepted Astra’s proposed findings by default at the scope supported by the recorded evidence. They retained earlier findings on issues Astra missed, combined repeated accounts of the same defect, and checked specific disagreements that could change a finding or its scope.</p>
-<p>Grades 1–4 describe local errors, 5–7 material errors and 8–10 critical errors. Of 3,348 publication findings, 873 received grades of 5 or higher. The 97-paper count requires such a finding to link to a central claim on the same paper and have a recorded impact of weakened or overturned.</p>
-<p>Including released artifacts and downstream use brings the total to 3,764 findings across 882 papers. A further 611 cases remain ungraded holds. Prior disclosure is recorded separately.</p></div></div>
-<section id="run-an-audit" class="audit-handoff" aria-labelledby="run-title">
-<h3 id="run-title">Run your own audit</h3>
-<p>Give an agent this report and a paper, or a topic and a paper limit.</p>
-<p><q>Follow the audit guide for [paper or topic]. Record how you selected papers. Map the central claims and save what would change your mind before testing. For each check, give the source and location, a repeatable calculation, what it establishes and what remains open. Mark proposed findings pending independent review.</q></p>
-<p>The <a href="../docs/run-an-audit.md">guide in this checkout</a> covers paper selection, claim records and comparisons between auditing models.<br>https://github.com/petergpt/big-paper-audit/blob/main/docs/run-an-audit.md</p>
-</section>
-<p class="links register-links"><a href="../docs/methods.md">Methods and scope decisions</a><a href="../docs/paper-counts.sql">Exact counting queries</a><a href="../docs/data-dictionary.md">Register definitions</a></p></section>
-
-<section class="section" id="data"><div class="section-head"><h2>Cost and public data</h2>
-<p>The recorded scientific work would cost <strong>$$$price</strong> at standard API prices on 2 December 2026, about <strong>$$6.99 per paper</strong>. The project ran on subscriptions.</p></div>
-<div class="two narrative"><div><h3>What the estimate covers</h3>
-<p>The calculation covers the original audit, the independent review and identifiable follow-up work. It counts 120,457 responses and 26,052 completed searches. Staff time, subscription fees, local computing and the production of the film and explorer fall outside the estimate.</p>
-<p class="links"><a href="../docs/review-cost.md">Cost breakdown</a><a href="../data/review-usage.json">Usage and rates</a></p></div>
-<div><h3>Trace a finding</h3><p>The offline browser links each paper to its claims, findings and holds. The public register and counting queries support an independent recount. The source guide identifies the publications and released materials used for the checks.</p>
-<p class="links"><a href="../browser/index.html">Open the findings browser</a><a href="../docs/offline.md">Reproduction instructions</a><a href="../docs/sources.md">Source guide</a><a href="../data/register.json">Public register</a><a href="../data/edition.json">Edition record</a></p></div></div>
-</section></main>
-<footer><span>Big Paper Audit contributors · Public edition</span><div class="links"><a href="../NOTICES.md">Rights and credits</a><a href="#top">Back to top</a></div></footer>
+<section class="print-index" aria-label="Further reading"><h2>Evidence and figures</h2>
+<p><a href="https://github.com/petergpt/big-paper-audit/tree/main/docs/cases">Case files</a> · <a href="https://github.com/petergpt/big-paper-audit/blob/main/docs/paper-counts.sql">Counting queries</a> · <a href="https://github.com/petergpt/big-paper-audit/blob/main/docs/sources.md">Sources</a> · <a href="https://raw.githubusercontent.com/petergpt/big-paper-audit/main/paper/index.html">Illustrated HTML with plots and offline evidence</a></p></section>
+$references
+</main><footer><span>Big Paper Audit contributors</span><a class="screen-link" href="#top">Back to top</a></footer>
 </div></body></html>

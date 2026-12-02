@@ -1,25 +1,24 @@
-// Native case charts share a title area above y=153 and a byline below y=535.
+// The player also uses these full credits for the accessible chapter list.
 const caseTitles = [
   {
-    id: '10.1073/pnas.2204892120',
-    title: 'The global biomass of wild mammals',
-    author: 'Greenspoon et al., 2023', journal: 'PNAS', draw: drawEcology
+    id: '10.1080/01621459.1990.10476213',
+    title: 'Sampling-Based Approaches to Calculating Marginal Densities',
+    author: 'Gelfand & Smith, 1990', journal: 'Journal of the American Statistical Association',
+    draw: drawStatistics
   },
   {
-    id: '10.1257/aer.20130954',
-    title: 'The Next Generation of the Penn World Table',
-    author: 'Feenstra, Inklaar & Timmer, 2015', journal: 'American Economic Review', draw: drawEconomics
+    id: '10.1257/aer.100.5.2031',
+    title: 'An Exploration of Technology Diffusion',
+    author: 'Comin & Hobijn, 2010', journal: 'American Economic Review', draw: drawEconomics
   },
   {
-    id: '10.1017/s0003055417000144',
-    title: 'How the Chinese Government Fabricates Social Media Posts for Strategic Distraction, Not Engaged Argument',
-    lines: ['How the Chinese Government Fabricates Social Media Posts', 'for Strategic Distraction, Not Engaged Argument'],
-    author: 'King, Pan & Roberts, 2017', journal: 'American Political Science Review', draw: drawSocial
+    id: '10.1038/415137a',
+    title: 'Altruistic punishment in humans',
+    author: 'Fehr & Gächter, 2002', journal: 'Nature', draw: drawSocial
   },
   {
     id: '10.1016/j.chempr.2016.09.010',
     title: 'Computational Screening of All Stoichiometric Inorganic Materials',
-    lines: ['Computational Screening of All', 'Stoichiometric Inorganic Materials'],
     author: 'Davies et al., 2016', journal: 'Chem', draw: drawMaterials
   },
   {
@@ -29,38 +28,41 @@ const caseTitles = [
   }
 ];
 
-function makePaperFrames(data) {
-  const formatDate = new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+// Both t and the caption intervals are local to the recorded scene.
+function caseProgress(t, cue) {
+  return M.ease(t, cue.start, cue.end);
+}
+
+function caseHeading(ctx, text) {
+  M.text(ctx, text, 64, 111, 64, {weight: 780});
+}
+
+// Each comparison has one zero and one scale. Print the estimate above the
+// ink so even the smallest marks can carry a readable value.
+function caseRow(ctx, y, label, measure, fraction, progress, reported = false) {
+  const {cobalt, cream, coral, red} = M.c;
+  M.text(ctx, label, 64, y, 35, {weight: 600});
+  if (progress <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= progress;
+  M.text(ctx, measure, 1216, y, 50, {
+    align: 'right', weight: 760, color: reported ? red : cobalt
   });
+  ctx.restore();
+  M.printBar(ctx, 64, y + 18, 1152 * fraction * progress, 36,
+    reported ? coral : cobalt, reported ? red : cream);
+}
+
+function makePaperFrames(data) {
   const credits = caseTitles.map(item => {
     const paper = data.papers.find(p => p.id === item.id);
     if (!Number.isInteger(paper?.citations) || paper.citations < 0) {
       throw new Error('Missing citation count for ' + item.id);
     }
-    // All five records in this edition come from the 28 November OpenAlex snapshot.
-    const source = paper.citationSource || 'OpenAlex';
-    const date = paper.citationDate ? formatDate.format(new Date(paper.citationDate)) : '28 Nov 2026';
-    return paper.citations.toLocaleString('en-US') + ' citations  ·  ' + source + ', ' + date;
+    return item.author + '  ·  ' + paper.citations.toLocaleString('en-US') + ' citations';
   });
   return function drawPaper(ctx, i, t, scene) {
-    const item = caseTitles[i - 1];
-    const lines = item.lines || [item.title];
-    const left = 64, right = 1216;
-    M.text(ctx, scene.name, left, 35, 24, {color: M.c.rust, weight: 700});
-    const maxSize = lines.length === 1 ? 52 : 44;
-    ctx.font = '750 ' + maxSize + 'px Geist, sans-serif';
-    const width = Math.max(...lines.map(line => ctx.measureText(line).width));
-    const size = maxSize * Math.min(1, (right - left) / width);
-    lines.forEach((line, n) => {
-      const y = lines.length === 1 ? 111 : 81 + n * 46;
-      M.text(ctx, line, left, y, size, {color: M.c.ink, weight: 750});
-    });
-    M.line(ctx, left, 145, right, 145, M.c.ink, 2);
-    ctx.save();
-    item.draw(ctx, t, scene);
-    ctx.restore();
-    M.text(ctx, item.author + '  ·  ' + item.journal, left, 561, 22, {color: M.c.ink, weight: 550});
-    M.text(ctx, credits[i - 1], right, 561, 22, {color: M.c.ink, weight: 650, align: 'right'});
+    caseTitles[i - 1].draw(ctx, t, scene);
+    M.text(ctx, scene.name + '  ·  ' + credits[i - 1], 64, 551, 25, {weight: 530});
   };
 }

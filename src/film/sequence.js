@@ -12,23 +12,19 @@ function makeSequence(data) {
     throw new Error("Expected the seven opening cues in narration order");
   }
 
-  const [, modelsAt, costAt, anyAt, seriousAt, mainAt, examplesAt] = cues.map(c => c.seconds);
+  const [, modelsAt, costAt, anyAt, seriousAt, mainAt] = cues.map(c => c.seconds);
   const total = data.papers.length;
   const format = n => n.toLocaleString("en-US");
   const rows = [
-    ["any", "had a publication error", anyAt, cobalt, cream],
-    ["serious", "had a serious publication error", seriousAt, coral, red],
-    ["main", "had an error that undermined a main conclusion", mainAt, red, cream]
+    ["any", "had an error, including minor ones", anyAt, cobalt, cream],
+    ["serious", "had a material or critical error", seriousAt, coral, red],
+    ["main", "had a main conclusion undermined", mainAt, red, cream]
   ].map(([key, label, start, fill, dots]) => ({
     count: data.papers.filter(p => p[key]).length, label, start, fill, dots
   }));
 
   function opening(ctx, t) {
     M.text(ctx, "Big Paper Audit", 1216, 71, 42, {weight: 760, align: "right"});
-    if (t >= examplesAt) {
-      M.text(ctx, "Five examples", 58, 335, 117, {weight: 800});
-      return;
-    }
 
     // Bring the study's stacked heading up to make room for its shared count axis.
     const compact = M.ease(t, anyAt - .60, anyAt);

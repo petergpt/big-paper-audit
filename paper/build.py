@@ -14,6 +14,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT))
 from reproduce import check_counts
 from analysis_views import ANALYSIS_CSS, render_analysis
+from references import render_references
+from selected_cases import CASES, CASE_CSS, render_cases
 
 
 def read_json(name):
@@ -127,12 +129,32 @@ def main():
             )
     assets = ROOT / "src/film/film-assets"
     font = b64encode((assets / "Geist[wght].ttf").read_bytes()).decode("ascii")
-    page = Template((HERE / "template.html").read_text()).substitute(
-        styles=(HERE / "style.css").read_text().replace("GEIST_FONT", font) + ANALYSIS_CSS,
-        font_license=(assets / "Geist-OFL.txt").read_text().replace("--", "—"),
+    styles = (HERE / "style.css").read_text().replace("GEIST_FONT", font) + ANALYSIS_CSS
+    font_license = (assets / "Geist-OFL.txt").read_text().replace("--", "—")
+    prior_html = Template((HERE / "archive-template.html").read_text()).substitute(
+        styles="",
+        font_license="",
         headline_plot=headline_plot, field_rows=field_rows, analysis=render_analysis(register, mark),
         outcome_plot=outcome_plot, price=f'{float(usage["total"]["estimated_usd"]):,.2f}',
         **comparisons)
+    cases = render_cases(register)
+    case_ids = [case.finding for case in CASES]
+    if not case_ids:
+        raise ValueError("The paper needs at least one selected case")
+    rows = (
+        ("papersWithPublicationFindings", "had at least one error, counting minor ones.", "cobalt"),
+        ("papersWithMaterialOrCriticalPublicationFindings", "of those had material or critical errors.", "coral"),
+        ("papersWithCentralClaimWeakenedOrOverturned", "of those had an error that undermined a main conclusion.", "red"),
+    )
+    results = "".join(
+        f'<div class="result-row"><strong>{counts[key]}</strong><span>{label}</span>'
+        f'{mark(counts[key], sample_n, ink)}</div>' for key, label, ink in rows)
+    page = Template((HERE / "template.html").read_text()).substitute(
+        styles=styles + (HERE / "edition.css").read_text() + CASE_CSS,
+        print_styles=(HERE / "print.css").read_text(),
+        font_license=font_license,
+        results=results, cases=cases, references=render_references(register, mark, prior_html, case_ids))
+    page = "\n".join(line.rstrip() for line in page.split("\n"))
     (HERE / "index.html").write_text(page, encoding="utf-8")
 
 

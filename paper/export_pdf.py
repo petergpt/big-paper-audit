@@ -21,7 +21,8 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         if tag == "a" and (href := dict(attrs).get("href")):
-            self.hrefs.add(href)
+            if not href.startswith("data:"):
+                self.hrefs.add(href)
 
 
 def public_url(href, article):
@@ -31,6 +32,12 @@ def public_url(href, article):
     if url.scheme or url.netloc:
         raise ValueError(f"Unsupported destination {href}")
     if not url.path:
+        if url.fragment.startswith("evidence-"):
+            record = url.fragment.removeprefix("evidence-")
+            note = article.parent.parent / "docs/cases" / f"{record}.md"
+            if note.is_file():
+                return GITHUB + f"/blob/main/docs/cases/{record}.md"
+            return public_url("../browser/index.html#finding-" + record, article)
         return href
     root = article.parent.parent
     target = (article.parent / unquote(url.path)).resolve()
@@ -68,11 +75,9 @@ for (const a of document.querySelectorAll('a[href]')) {
   const href = a.getAttribute('href');
   if (printTargets.has(href)) a.setAttribute('href', printTargets.get(href));
 }
-for (const disclosure of document.querySelectorAll('details')) disclosure.open = true;
+
 </script>""".replace("MAPPING", mapping)
-    css = (HERE / "print.css").read_text(encoding="utf-8")
-    page = source.replace("</head>", '<style media="print">' + css + "</style></head>", 1)
-    page = page.replace("</body>", prep + "</body>", 1)
+    page = source.replace("</body>", prep + "</body>", 1)
     chrome = os.environ.get("CHROME_BIN") or shutil.which("google-chrome") or shutil.which("chromium")
     if not chrome:
         raise RuntimeError("Set CHROME_BIN to the Chrome or Chromium executable.")

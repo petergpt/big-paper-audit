@@ -1,6 +1,6 @@
 # Rebuild the launch film
 
-The opening uses three bars on a common scale of 1,000 papers. They show the 855 papers with an error, the 446 with a serious error and the 97 where an error undermined a main conclusion. The five comparisons that follow use the measurements in the case records. [Ecology](../../docs/cases/500.md) · [Economics](../../docs/cases/22.md) · [Social science](../../docs/cases/164.md) · [Materials science](../../docs/cases/67.md) · [Astronomy](../../docs/cases/154.md)
+The opening uses three bars on a common scale of 1,000 papers. They show the 855 papers with an error of any severity, the 446 with a material or critical error and the 97 where an error undermined a main conclusion. The five comparisons that follow use the measurements in the case records. [Statistics](../../docs/cases/37.md) · [Economics](../../docs/cases/56.md) · [Social science](../../docs/cases/54.md) · [Materials science](../../docs/cases/67.md) · [Astronomy](../../docs/cases/154.md)
 
 The $7,000 estimate covers the original audit, the independent re-audit and their follow-up checks at standard API prices. [Cost calculation](../../docs/review-cost.md)
 

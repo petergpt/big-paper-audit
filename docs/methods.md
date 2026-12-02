@@ -18,7 +18,7 @@ The paper counts below are nested. Each row selects a subset of the papers in th
 
 | Criterion | Papers out of 1,000 |
 | --- | ---: |
-| At least one finding on the publication itself | 855 |
+| At least one error in the publication, including minor errors | 855 |
 | At least one such finding graded material or critical | 446 |
 | At least one such material or critical finding weakened or overturned a main claim | 97 |
 | At least one such material or critical finding overturned a main claim | 46 |

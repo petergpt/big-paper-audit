@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="328" viewBox="0 0 320 328" role="img" aria-labelledby="title desc">
+<title id="title">Of 1,000 audited papers</title>
+<desc id="desc">855 had an error, including minor ones; 446 had a material or critical error; 97 had a main conclusion undermined. Each bar uses the same scale.</desc>
+<rect width="320" height="328" fill="#fff1dd"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#253fa2">
+<text x="12" y="38" font-size="25" font-weight="700">Of 1,000 audited papers</text>
+<pattern id="ink0" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#253fa2"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#fff1dd" stroke-width="2" stroke-linecap="round"/></pattern>
+<text x="12" y="79" font-size="27" font-weight="700">855</text>
+<text x="68" y="79" font-size="19">had an error, including</text>
+<text x="68" y="100" font-size="19">minor ones</text>
+<rect x="12" y="109" width="253.08" height="13" fill="url(#ink0)"/>
+<pattern id="ink1" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f07962"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#b53a30" stroke-width="2" stroke-linecap="round"/></pattern>
+<text x="12" y="161" font-size="27" font-weight="700">446</text>
+<text x="68" y="161" font-size="19">had a material or</text>
+<text x="68" y="182" font-size="19">critical error</text>
+<rect x="12" y="191" width="132.02" height="13" fill="url(#ink1)"/>
+<pattern id="ink2" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#b53a30"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#fff1dd" stroke-width="2" stroke-linecap="round"/></pattern>
+<text x="12" y="243" font-size="27" font-weight="700">97</text>
+<text x="68" y="243" font-size="19">had a main conclusion</text>
+<text x="68" y="264" font-size="19">undermined</text>
+<rect x="12" y="273" width="28.71" height="13" fill="url(#ink2)"/>
+<path d="M12 296h296" stroke="#253fa2"/><text x="12" y="316" font-size="16">0</text><text x="308" y="316" text-anchor="end" font-size="16">1,000 papers</text></g></svg>

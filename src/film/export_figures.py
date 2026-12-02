@@ -1,4 +1,4 @@
-"""Export the README chart and five paper figures from the published audit and film."""
+"""Export the README charts and five paper figures from the published audit and film."""
 
 import argparse
 from html import escape
@@ -11,12 +11,21 @@ from build_film import CASE_IDS, paper_data
 ROOT = Path(__file__).resolve().parents[2]
 
 
+# Both layouts plot the same nested paper counts on a common scale.
+ROWS = (
+    ("any", "#253fa2", "#fff1dd", "had an error, including minor ones", ("had an error, including", "minor ones")),
+    ("serious", "#f07962", "#b53a30", "had a material or critical error", ("had a material or", "critical error")),
+    ("main", "#b53a30", "#fff1dd", "had a main conclusion undermined",
+     ("had a main conclusion", "undermined")),
+)
+
+
+def ink_pattern(i, base, ink):
+    return (f'<pattern id="ink{i}" width="8" height="8" patternUnits="userSpaceOnUse">'
+            f'<rect width="8" height="8" fill="{base}"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="{ink}" stroke-width="2" stroke-linecap="round"/></pattern>')
+
+
 def overview(papers):
-    rows = [
-        ("had at least one error", "any", "#253fa2", "#fff1dd"),
-        ("had a serious error", "serious", "#f07962", "#b53a30"),
-        ("had an error that undermined a main conclusion", "main", "#b53a30", "#fff1dd"),
-    ]
     total = len(papers)
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">',
@@ -26,12 +35,11 @@ def overview(papers):
         '<g font-family="Arial, Helvetica, sans-serif" fill="#253fa2">',
         f'<text x="34" y="66" font-size="47" font-weight="700">We audited {total:,} papers.</text>',
     ]
-    for i, (label, key, base, ink) in enumerate(rows):
+    for i, (key, base, ink, label, _) in enumerate(ROWS):
         count = sum(p[key] for p in papers)
         y = 128 + i * 101
         parts += [
-            f'<pattern id="ink{i}" width="8" height="8" patternUnits="userSpaceOnUse">'
-            f'<rect width="8" height="8" fill="{base}"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="{ink}" stroke-width="2" stroke-linecap="round"/></pattern>',
+            ink_pattern(i, base, ink),
             f'<text x="35" y="{y}" font-size="34" font-weight="700">{count}</text>',
             f'<text x="116" y="{y}" font-size="26">{escape(label)}</text>',
             f'<rect x="36" y="{y+15}" width="{828*count/total:.2f}" height="25" fill="url(#ink{i})"/>',
@@ -41,12 +49,39 @@ def overview(papers):
     return '\n'.join(parts) + '\n'
 
 
+def mobile_overview(papers):
+    total = len(papers)
+    counts = [sum(p[key] for p in papers) for key, *_ in ROWS]
+    description = "; ".join(f"{count} {' '.join(row[4])}" for row, count in zip(ROWS, counts))
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="328" viewBox="0 0 320 328" role="img" aria-labelledby="title desc">',
+        f'<title id="title">Of {total:,} audited papers</title>',
+        f'<desc id="desc">{escape(description)}. Each bar uses the same scale.</desc>',
+        '<rect width="320" height="328" fill="#fff1dd"/>',
+        '<g font-family="Arial, Helvetica, sans-serif" fill="#253fa2">',
+        f'<text x="12" y="38" font-size="25" font-weight="700">Of {total:,} audited papers</text>',
+    ]
+    y = 79
+    for i, ((_, base, ink, _, lines), count) in enumerate(zip(ROWS, counts)):
+        parts.extend([ink_pattern(i, base, ink),
+                      f'<text x="12" y="{y}" font-size="27" font-weight="700">{count}</text>'])
+        for line_num, line in enumerate(lines):
+            parts.append(f'<text x="68" y="{y + line_num * 21}" font-size="19">{escape(line)}</text>')
+        bar_y = y + (len(lines) - 1) * 21 + 9
+        parts.append(f'<rect x="12" y="{bar_y}" width="{296 * count / total:.2f}" height="13" fill="url(#ink{i})"/>')
+        y = bar_y + 52
+    parts.append('<path d="M12 296h296" stroke="#253fa2"/><text x="12" y="316" font-size="16">0</text>'
+                 f'<text x="308" y="316" text-anchor="end" font-size="16">{total:,} papers</text></g></svg>')
+    return '\n'.join(parts) + '\n'
+
+
 def export(ffmpeg):
     media = ROOT / "media"
     figures = media / "figures"
     figures.mkdir(exist_ok=True)
     rows = paper_data(json.loads((ROOT / "data/register.json").read_bytes()))
     (figures / "audit-overview.svg").write_text(overview(rows), encoding="utf-8")
+    (figures / "audit-overview-mobile.svg").write_text(mobile_overview(rows), encoding="utf-8")
 
     player = (media / "launch.html").read_text(encoding="utf-8")
     marker = "const filmData = "

@@ -31,9 +31,9 @@ ASSETS = HERE / "film-assets"
 CAPTION_FONT = "SourceSans3[wght].ttf"
 SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "paper-plot.js", "sequence.js")
 FPS = 24
-SCENES = ("The audit", "Ecology", "Economics", "Social science",
+SCENES = ("The audit", "Statistics", "Economics", "Social science",
           "Materials science", "Astronomy", "Explore the audit")
-CASE_IDS = (500, 22, 164, 67, 154)
+CASE_IDS = (37, 56, 54, 67, 154)
 REPO = "https://github.com/petergpt/big-paper-audit"
 CREDIT = "Alba synthetic voice, University of Edinburgh, CC BY 4.0. https://doi.org/10.7488/ds/2506"
 
@@ -41,7 +41,9 @@ CREDIT = "Alba synthetic voice, University of Edinburgh, CC BY 4.0. https://doi.
 def paper_data(register):
     claims = register["claims"]
     central = {(c["paperId"], c["id"]) for c in claims if c["role"] == "central"}
-    failed = {(c["paperId"], c["id"]) for c in claims if c["outcome"] == "discrepancy"}
+    # A material finding can narrow a claim that still holds in part.
+    affected = {(c["paperId"], c["id"]) for c in claims
+                if c["outcome"] in ("discrepancy", "mixed") and c["coverage"] in ("direct", "partial")}
     discrepancies = Counter(c["paperId"] for c in claims if c["outcome"] == "discrepancy")
     checked = Counter(c["paperId"] for c in claims if c["coverage"] in ("direct", "partial"))
     publication = [f for f in register["findings"] if f["scopeType"] == "publication"]
@@ -74,7 +76,7 @@ def paper_data(register):
     cases = {f["id"]: f for f in serious if f["novelty"] == "no_prior_found"}
     for fid in CASE_IDS:
         case = cases.get(fid)
-        if not case or not any((case["paperId"], cid) in failed for cid in case["claimIds"]):
+        if not case or not any((case["paperId"], cid) in affected for cid in case["claimIds"]):
             raise ValueError(f"Case #{fid} fails the published film's finding or claim checks")
     featured_ids = {cases[fid]["paperId"] for fid in CASE_IDS}
     for source, paper in zip(register["papers"], papers):

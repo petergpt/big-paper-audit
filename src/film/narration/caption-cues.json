@@ -17,186 +17,201 @@
         "text": "The estimated cost was $7,000."
       },
       {
-        "start": 7.781,
-        "end": 10.939,
-        "text": "We found errors in about 85% of the papers."
+        "start": 7.77,
+        "end": 9.372,
+        "text": "Counting minor errors,"
       },
       {
-        "start": 11.24,
-        "end": 13.029,
-        "text": "Nearly half had a serious error."
+        "start": 9.372,
+        "end": 12.458,
+        "text": "we found mistakes in 855 papers."
       },
       {
-        "start": 13.343,
-        "end": 16.9,
-        "text": "In 97 papers, an error undermined\na main conclusion."
+        "start": 13.084,
+        "end": 15.673,
+        "text": "Of those, 446"
       },
       {
-        "start": 17.196,
-        "end": 18.903,
-        "text": "Here are 5 examples."
+        "start": 15.673,
+        "end": 17.468,
+        "text": "had a material or critical error."
+      },
+      {
+        "start": 17.771,
+        "end": 20.979,
+        "text": "In 97, an error undermined a main conclusion."
+      },
+      {
+        "start": 21.264,
+        "end": 23.435,
+        "text": "Here are 5 findings from the audit."
       }
     ],
     [
       {
-        "start": 0.37,
-        "end": 1.589,
-        "text": "First, ecology."
+        "start": 0.08,
+        "end": 3.226,
+        "text": "This statistics paper has nearly 8,000 citations."
       },
       {
-        "start": 1.827,
-        "end": 4.543,
-        "text": "The paper says sheep outweigh\nall wild mammals."
+        "start": 3.476,
+        "end": 5.734,
+        "text": "It judged a sampling method inaccurate."
       },
       {
-        "start": 4.758,
-        "end": 6.656,
-        "text": "That works for land mammals alone."
+        "start": 5.95,
+        "end": 7.705,
+        "text": "The target was 5%."
       },
       {
-        "start": 6.887,
-        "end": 9.522,
-        "text": "Add marine mammals\nand the paper’s own estimates"
+        "start": 7.943,
+        "end": 9.556,
+        "text": "The paper reported 15%."
       },
       {
-        "start": 9.522,
-        "end": 12.506,
-        "text": "put wild mammals at just over\n60 million tonnes,"
+        "start": 9.795,
+        "end": 12.803,
+        "text": "Its own formula gives 4.99%."
       },
       {
-        "start": 12.506,
-        "end": 13.957,
-        "text": "versus 39 for sheep."
+        "start": 13.041,
+        "end": 14.596,
+        "text": "At a matched draw budget,"
+      },
+      {
+        "start": 14.596,
+        "end": 16.399,
+        "text": "the accuracy ranking reverses."
       }
     ],
     [
       {
-        "start": 0.103,
-        "end": 2.808,
-        "text": "In economics, the Penn World Table paper says"
+        "start": 0.115,
+        "end": 2.611,
+        "text": "An economics paper attributed at least 25%"
       },
       {
-        "start": 2.808,
-        "end": 5.746,
-        "text": "a new price survey leaves\nearlier growth rates unchanged."
+        "start": 2.611,
+        "end": 4.108,
+        "text": "of the income gap between countries"
       },
       {
-        "start": 5.973,
-        "end": 9.449,
-        "text": "But its formula uses new surveys\nto revise earlier prices."
+        "start": 4.108,
+        "end": 5.8,
+        "text": "to delays in adopting technology."
       },
       {
-        "start": 9.672,
-        "end": 11.82,
-        "text": "In our test, a survey in one country"
-      },
-      {
-        "start": 11.82,
-        "end": 13.503,
-        "text": "moved another country’s measured growth"
-      },
-      {
-        "start": 13.503,
-        "end": 15.511,
-        "text": "from 0 to nearly 20%."
+        "start": 6.049,
+        "end": 8.823,
+        "text": "Its graph and spreadsheet give about 15%."
       }
     ],
     [
       {
-        "start": 0.097,
-        "end": 2.791,
-        "text": "In political science, researchers estimated"
+        "start": 0.417,
+        "end": 1.926,
+        "text": "A cooperation study said that"
       },
       {
-        "start": 2.791,
-        "end": 5.49,
-        "text": "how many social media posts\nthe Chinese government wrote."
+        "start": 1.926,
+        "end": 4.41,
+        "text": "in 74% of punishments,"
       },
       {
-        "start": 5.705,
-        "end": 7.899,
-        "text": "They used two different counts of internet users"
+        "start": 4.41,
+        "end": 5.699,
+        "text": "an above-average contributor"
       },
       {
-        "start": 7.899,
-        "end": 9.006,
-        "text": "for the same province."
+        "start": 5.699,
+        "end": 7.51,
+        "text": "punished someone below average."
       },
       {
-        "start": 9.221,
-        "end": 11.914,
-        "text": "Using one count consistently\ncuts the national estimate"
+        "start": 7.725,
+        "end": 9.861,
+        "text": "The records give 58%."
       },
       {
-        "start": 11.914,
-        "end": 15.026,
-        "text": "from 448 million posts a year"
+        "start": 10.092,
+        "end": 12.135,
+        "text": "A majority still fits that pattern,"
       },
       {
-        "start": 15.026,
-        "end": 17.109,
-        "text": "to 328 million."
+        "start": 12.135,
+        "end": 13.459,
+        "text": "but a much smaller one."
       }
     ],
     [
       {
-        "start": 0.103,
-        "end": 2.483,
-        "text": "In materials science, the paper reports"
+        "start": 0.102,
+        "end": 1.565,
+        "text": "A materials search counted"
       },
       {
-        "start": 2.483,
-        "end": 4.979,
-        "text": "over 10 billion four-ion combinations."
+        "start": 1.565,
+        "end": 4.115,
+        "text": "over 32 billion four-ion combinations."
       },
       {
-        "start": 5.229,
-        "end": 8.317,
-        "text": "Its code counted the same four ions\nin the same proportions"
+        "start": 4.342,
+        "end": 6.943,
+        "text": "Its code counted the same ions in the same proportions"
       },
       {
-        "start": 8.317,
-        "end": 10.293,
-        "text": "again under different sets of elements."
+        "start": 6.943,
+        "end": 8.684,
+        "text": "under different lists of elements."
       },
       {
-        "start": 10.543,
-        "end": 14.13,
-        "text": "Counting each combination once\nleaves fewer than 6 billion."
+        "start": 8.934,
+        "end": 10.803,
+        "text": "Counting each combination once"
+      },
+      {
+        "start": 10.803,
+        "end": 12.521,
+        "text": "leaves fewer than 6 billion."
       }
     ],
     [
       {
-        "start": 0.091,
-        "end": 1.52,
-        "text": "Finally, astronomy."
+        "start": 0.099,
+        "end": 2.885,
+        "text": "In one comparison, an astronomy paper reported"
       },
       {
-        "start": 1.74,
-        "end": 4.971,
-        "text": "One entry in the paper’s table\nmatches an earlier model fit."
+        "start": 2.885,
+        "end": 5.451,
+        "text": "evidence for a moon of over 7,000 to 1."
       },
       {
-        "start": 5.256,
-        "end": 8.437,
-        "text": "It puts the evidence for a moon\nat over 7,000 to 1."
+        "start": 6.049,
+        "end": 8.695,
+        "text": "That table entry matches an earlier model fit."
       },
       {
-        "start": 8.651,
-        "end": 11.9,
-        "text": "The final fit gives 27 to 1\nfor the same comparison."
+        "start": 8.914,
+        "end": 11.221,
+        "text": "The final fit gives 27 to 1."
+      },
+      {
+        "start": 11.447,
+        "end": 14.202,
+        "text": "The moon still leads, with much weaker support."
       }
     ],
     [
       {
-        "start": 0.045,
-        "end": 2.172,
-        "text": "Explore all 1,000 papers"
+        "start": 0.125,
+        "end": 3.004,
+        "text": "Explore the papers and the evidence behind each finding"
       },
       {
-        "start": 2.172,
-        "end": 5.944,
-        "text": "and the evidence behind each finding\nin Big Paper Audit on GitHub."
+        "start": 3.004,
+        "end": 4.85,
+        "text": "in Big Paper Audit on GitHub."
       }
     ]
   ]

@@ -1,16 +1,16 @@
 {
   "voice_id": "en_GB-alba-medium",
-  "script_sha256": "7ebe7f2256fc0354f8ddddaa9d343a8725fd999cf6b97eaffe6a0c49582a64a2",
-  "sample_rate_hz": 22050,
   "channels": 1,
-  "total_seconds": 98.013651,
+  "sample_rate_hz": 22050,
+  "total_seconds": 94.249388,
+  "script_sha256": "48b59b4f6c32b7b6ae350ab014f586b19b0d9accf8f6b2099f71e9d315bee5bf",
   "scenes": [
     {
       "file": "01.wav",
-      "text": "We audited one thousand papers with GPT-6.2 Astra and Sol. The estimated cost was seven thousand dollars. We found errors in about eighty-five per cent of the papers. Nearly half had a serious error. In ninety-seven papers, an error undermined a main conclusion. Here are five examples.",
-      "sha256": "9163ab94c3f496732b1062723c84786b7b18b3279ffc528165889160a985a9f2",
-      "frames": 418567,
-      "duration_seconds": 18.98263,
+      "text": "We audited one thousand papers with GPT-6.2 Astra and Sol. The estimated cost was seven thousand dollars. Counting minor errors, we found mistakes in eight hundred and fifty-five papers. Of those, four hundred and forty-six had a material or critical error. In ninety-seven, an error undermined a main conclusion. Here are five findings from the audit.",
+      "sha256": "189874cb2eefdcef443db9ba9c274481ef06ddaea6ea76df04ff8c12f073dc89",
+      "frames": 518507,
+      "duration_seconds": 23.515057,
       "sentence_cues": [
         {
           "text": "We audited one thousand papers with GPT-6.2 Astra and Sol.",
@@ -23,184 +23,189 @@
           "end_seconds": 7.496417
         },
         {
-          "text": "We found errors in about eighty-five per cent of the papers.",
+          "text": "Counting minor errors, we found mistakes in eight hundred and fifty-five papers.",
           "start_seconds": 7.746395,
-          "end_seconds": 10.939138
+          "end_seconds": 12.457823
         },
         {
-          "text": "Nearly half had a serious error.",
-          "start_seconds": 11.189116,
-          "end_seconds": 13.02907
+          "text": "Of those, four hundred and forty-six had a material or critical error.",
+          "start_seconds": 13.02195,
+          "end_seconds": 17.467664
         },
         {
-          "text": "In ninety-seven papers, an error undermined a main conclusion.",
-          "start_seconds": 13.279048,
-          "end_seconds": 16.899546
+          "text": "In ninety-seven, an error undermined a main conclusion.",
+          "start_seconds": 17.717642,
+          "end_seconds": 20.979184
         },
         {
-          "text": "Here are five examples.",
-          "start_seconds": 17.149524,
-          "end_seconds": 18.90263
+          "text": "Here are five findings from the audit.",
+          "start_seconds": 21.229161,
+          "end_seconds": 23.435057
         }
       ],
       "start_seconds": 0.0,
-      "end_seconds": 18.98263
+      "end_seconds": 23.515057
     },
     {
       "file": "02.wav",
-      "text": "First, ecology. The paper says sheep outweigh all wild mammals. That works for land mammals alone. Add marine mammals and the paper’s own estimates put wild mammals at just over sixty million tonnes, versus thirty-nine for sheep.",
-      "sha256": "a4e8d9918da823341ce1f374d3a27d9cde7975ee453db0d0dc6f082e675ff7bc",
-      "frames": 309525,
-      "duration_seconds": 14.037415,
+      "text": "This statistics paper has nearly eight thousand citations. It judged a sampling method inaccurate. The target was five per cent. The paper reported fifteen. Its own formula gives four point nine nine per cent. At a matched draw budget, the accuracy ranking reverses.",
+      "sha256": "b3a1c52102858e93c63344ced2df89eae43f18038cd55d0225a9db2125a88a6a",
+      "frames": 363364,
+      "duration_seconds": 16.479093,
       "sentence_cues": [
         {
-          "text": "First, ecology.",
+          "text": "This statistics paper has nearly eight thousand citations.",
           "start_seconds": 0.044989,
-          "end_seconds": 1.589116
+          "end_seconds": 3.226122
         },
         {
-          "text": "The paper says sheep outweigh all wild mammals.",
-          "start_seconds": 1.769116,
-          "end_seconds": 4.543492
+          "text": "It judged a sampling method inaccurate.",
+          "start_seconds": 3.406122,
+          "end_seconds": 5.733696
         },
         {
-          "text": "That works for land mammals alone.",
-          "start_seconds": 4.723492,
-          "end_seconds": 6.656236
+          "text": "The target was five per cent.",
+          "start_seconds": 5.913696,
+          "end_seconds": 7.704626
         },
         {
-          "text": "Add marine mammals and the paper’s own estimates put wild mammals at just over sixty million tonnes, versus thirty-nine for sheep.",
-          "start_seconds": 6.836236,
-          "end_seconds": 13.957415
+          "text": "The paper reported fifteen.",
+          "start_seconds": 7.884626,
+          "end_seconds": 9.556463
+        },
+        {
+          "text": "Its own formula gives four point nine nine per cent.",
+          "start_seconds": 9.736463,
+          "end_seconds": 12.80254
+        },
+        {
+          "text": "At a matched draw budget, the accuracy ranking reverses.",
+          "start_seconds": 12.98254,
+          "end_seconds": 16.399093
         }
       ],
-      "start_seconds": 18.98263,
-      "end_seconds": 33.020045
+      "start_seconds": 23.515057,
+      "end_seconds": 39.99415
     },
     {
       "file": "03.wav",
-      "text": "In economics, the Penn World Table paper says a new price survey leaves earlier growth rates unchanged. But its formula uses new surveys to revise earlier prices. In our test, a survey in one country moved another country’s measured growth from zero to nearly twenty per cent.",
-      "sha256": "4fc1b66a890b4ad3c64b2edfa676f02c234e40c24284251ab2bc6ab19aaf0705",
-      "frames": 343774,
-      "duration_seconds": 15.590658,
+      "text": "An economics paper attributed at least a quarter of the income gap between countries to delays in adopting technology. Its graph and spreadsheet give about fifteen per cent.",
+      "sha256": "5f6d543a75643750a78babdaeb85d235822bac3e2154245acaacc3122329a9a8",
+      "frames": 196318,
+      "duration_seconds": 8.903311,
       "sentence_cues": [
         {
-          "text": "In economics, the Penn World Table paper says a new price survey leaves earlier growth rates unchanged.",
+          "text": "An economics paper attributed at least a quarter of the income gap between countries to delays in adopting technology.",
           "start_seconds": 0.044989,
-          "end_seconds": 5.746213
+          "end_seconds": 5.799955
         },
         {
-          "text": "But its formula uses new surveys to revise earlier prices.",
-          "start_seconds": 5.926213,
-          "end_seconds": 9.449342
-        },
-        {
-          "text": "In our test, a survey in one country moved another country’s measured growth from zero to nearly twenty per cent.",
-          "start_seconds": 9.629342,
-          "end_seconds": 15.510658
+          "text": "Its graph and spreadsheet give about fifteen per cent.",
+          "start_seconds": 5.979955,
+          "end_seconds": 8.823311
         }
       ],
-      "start_seconds": 33.020045,
-      "end_seconds": 48.610703
+      "start_seconds": 39.99415,
+      "end_seconds": 48.89746
     },
     {
       "file": "04.wav",
-      "text": "In political science, researchers estimated how many social media posts the Chinese government wrote. They used two different counts of internet users for the same province. Using one count consistently cuts the national estimate from four hundred and forty-eight million posts a year to three hundred and twenty-eight million.",
-      "sha256": "ba5eabc8bf6184d8a8c38637f5186d4a8a072433b8028da8fc8966bad37e297a",
-      "frames": 379008,
-      "duration_seconds": 17.188571,
+      "text": "A cooperation study said that in seventy-four per cent of punishments, an above-average contributor punished someone below average. The records give fifty-eight per cent. A majority still fits that pattern, but a much smaller one.",
+      "sha256": "1334a0ff088333a3fc9229bb80641c26d464e54486a3c74a736cd8db324e4f34",
+      "frames": 298535,
+      "duration_seconds": 13.539002,
       "sentence_cues": [
         {
-          "text": "In political science, researchers estimated how many social media posts the Chinese government wrote.",
+          "text": "A cooperation study said that in seventy-four per cent of punishments, an above-average contributor punished someone below average.",
           "start_seconds": 0.044989,
-          "end_seconds": 5.490023
+          "end_seconds": 7.510204
         },
         {
-          "text": "They used two different counts of internet users for the same province.",
-          "start_seconds": 5.670023,
-          "end_seconds": 9.005714
+          "text": "The records give fifty-eight per cent.",
+          "start_seconds": 7.690204,
+          "end_seconds": 9.861043
         },
         {
-          "text": "Using one count consistently cuts the national estimate from four hundred and forty-eight million posts a year to three hundred and twenty-eight million.",
-          "start_seconds": 9.185714,
-          "end_seconds": 17.108571
+          "text": "A majority still fits that pattern, but a much smaller one.",
+          "start_seconds": 10.041043,
+          "end_seconds": 13.459002
         }
       ],
-      "start_seconds": 48.610703,
-      "end_seconds": 65.799274
+      "start_seconds": 48.89746,
+      "end_seconds": 62.436463
     },
     {
       "file": "05.wav",
-      "text": "In materials science, the paper reports over ten billion four-ion combinations. Its code counted the same four ions in the same proportions again under different sets of elements. Counting each combination once leaves fewer than six billion.",
-      "sha256": "5ffba003868a1894c4f9cee078b8d84921dba067ed0279c2e1b58a623eaf6e1e",
-      "frames": 313333,
-      "duration_seconds": 14.210113,
+      "text": "A materials search counted over thirty-two billion four-ion combinations. Its code counted the same ions in the same proportions under different lists of elements. Counting each combination once leaves fewer than six billion.",
+      "sha256": "177f668b71624f72b28a11eac5cf0155c0c269cf10b035fc44722210fa901651",
+      "frames": 277856,
+      "duration_seconds": 12.601179,
       "sentence_cues": [
         {
-          "text": "In materials science, the paper reports over ten billion four-ion combinations.",
+          "text": "A materials search counted over thirty-two billion four-ion combinations.",
           "start_seconds": 0.044989,
-          "end_seconds": 4.979229
+          "end_seconds": 4.115465
         },
         {
-          "text": "Its code counted the same four ions in the same proportions again under different sets of elements.",
-          "start_seconds": 5.159229,
-          "end_seconds": 10.292971
+          "text": "Its code counted the same ions in the same proportions under different lists of elements.",
+          "start_seconds": 4.295465,
+          "end_seconds": 8.684036
         },
         {
           "text": "Counting each combination once leaves fewer than six billion.",
-          "start_seconds": 10.472971,
-          "end_seconds": 14.130113
+          "start_seconds": 8.864036,
+          "end_seconds": 12.521179
         }
       ],
-      "start_seconds": 65.799274,
-      "end_seconds": 80.009388
+      "start_seconds": 62.436463,
+      "end_seconds": 75.037642
     },
     {
       "file": "06.wav",
-      "text": "Finally, astronomy. One entry in the paper’s table matches an earlier model fit. It puts the evidence for a moon at over seven thousand to one. The final fit gives twenty-seven to one for the same comparison.",
-      "sha256": "0be47761d3866cfed7dcfc9f939565081d75a7db8c0f1e3695fb4689de4fbc3b",
-      "frames": 264165,
-      "duration_seconds": 11.980272,
+      "text": "In one comparison, an astronomy paper reported evidence for a moon of over seven thousand to one. That table entry matches an earlier model fit. The final fit gives twenty-seven to one. The moon still leads, with much weaker support.",
+      "sha256": "3ccbf29ee5662aad7f9e4e0dbf8a2ce6468add425437d766e5b11e2b04bb210c",
+      "frames": 314918,
+      "duration_seconds": 14.281995,
       "sentence_cues": [
         {
-          "text": "Finally, astronomy.",
+          "text": "In one comparison, an astronomy paper reported evidence for a moon of over seven thousand to one.",
           "start_seconds": 0.044989,
-          "end_seconds": 1.519728
+          "end_seconds": 5.451111
         },
         {
-          "text": "One entry in the paper’s table matches an earlier model fit.",
-          "start_seconds": 1.699728,
-          "end_seconds": 4.97102
+          "text": "That table entry matches an earlier model fit.",
+          "start_seconds": 5.631111,
+          "end_seconds": 8.695102
         },
         {
-          "text": "It puts the evidence for a moon at over seven thousand to one.",
-          "start_seconds": 5.15102,
-          "end_seconds": 8.436644
+          "text": "The final fit gives twenty-seven to one.",
+          "start_seconds": 8.875102,
+          "end_seconds": 11.22068
         },
         {
-          "text": "The final fit gives twenty-seven to one for the same comparison.",
-          "start_seconds": 8.616644,
-          "end_seconds": 11.900272
+          "text": "The moon still leads, with much weaker support.",
+          "start_seconds": 11.40068,
+          "end_seconds": 14.201995
         }
       ],
-      "start_seconds": 80.009388,
-      "end_seconds": 91.98966
+      "start_seconds": 75.037642,
+      "end_seconds": 89.319637
     },
     {
       "file": "07.wav",
-      "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
-      "sha256": "692b1ac3aa67c1b22b83741266b631ee2a60cb03ae11092f6316ae56abdfaa4f",
-      "frames": 132829,
-      "duration_seconds": 6.023991,
-      "start_seconds": 91.98966,
-      "end_seconds": 98.013651,
+      "text": "Explore the papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+      "sha256": "6c368b5c3ed79e49afeb5bacaa3401a9dc5b5bc4cdb850b0eac7e66cd867400d",
+      "frames": 108701,
+      "duration_seconds": 4.929751,
       "sentence_cues": [
         {
-          "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+          "text": "Explore the papers and the evidence behind each finding in Big Paper Audit on GitHub.",
           "start_seconds": 0.044989,
-          "end_seconds": 5.943991
+          "end_seconds": 4.849751
         }
-      ]
+      ],
+      "start_seconds": 89.319637,
+      "end_seconds": 94.249388
     }
   ]
 }
