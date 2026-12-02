@@ -1,62 +1,66 @@
-// Each point keeps the same paper, row and position throughout the film.
-function makePaperPlot(papers, examples) {
-  const fields = [
-    ["Computing", "Computing"],
-    ["Earth science", "Earth science"],
-    ["Ecology", "Ecology"],
-    ["Economics", "Economics"],
-    ["Materials and engineering", "Materials & engineering"],
-    ["Medicine and health", "Medicine & health"],
-    ["Physics and astronomy", "Physics & astronomy"],
-    ["Social science", "Social science"],
-    ["Statistics and mathematical methods", "Statistics & maths"]
-  ];
-  const rows = new Map(fields.map(([name]) => [name, []]));
-  for (const paper of papers) {
-    if (!rows.has(paper.field)) throw new Error("Unknown paper field: " + paper.field);
-    rows.get(paper.field).push(paper);
+// Native case charts share a title area above y=153 and a byline below y=535.
+const caseTitles = [
+  {
+    id: '10.1073/pnas.2204892120',
+    title: 'The global biomass of wild mammals',
+    author: 'Greenspoon et al., 2023', journal: 'PNAS', draw: drawEcology
+  },
+  {
+    id: '10.1257/aer.20130954',
+    title: 'The Next Generation of the Penn World Table',
+    author: 'Feenstra, Inklaar & Timmer, 2015', journal: 'American Economic Review', draw: drawEconomics
+  },
+  {
+    id: '10.1017/s0003055417000144',
+    title: 'How the Chinese Government Fabricates Social Media Posts for Strategic Distraction, Not Engaged Argument',
+    lines: ['How the Chinese Government Fabricates Social Media Posts', 'for Strategic Distraction, Not Engaged Argument'],
+    author: 'King, Pan & Roberts, 2017', journal: 'American Political Science Review', draw: drawSocial
+  },
+  {
+    id: '10.1016/j.chempr.2016.09.010',
+    title: 'Computational Screening of All Stoichiometric Inorganic Materials',
+    lines: ['Computational Screening of All', 'Stoichiometric Inorganic Materials'],
+    author: 'Davies et al., 2016', journal: 'Chem', draw: drawMaterials
+  },
+  {
+    id: '10.1126/sciadv.aav1784',
+    title: 'Evidence for a large exomoon orbiting Kepler-1625b',
+    author: 'Teachey & Kipping, 2018', journal: 'Science Advances', draw: drawAstronomy
   }
+];
 
-  const category = paper => paper.main ? 3 : paper.serious ? 2 : paper.any ? 1 : 0;
-  const exampleIds = new Set(examples.map(item => item.id));
-  const marks = [];
-  fields.forEach(([field], rowIndex) => {
-    const row = rows.get(field);
-    row.sort((a, b) => category(b) - category(a) || a.id.localeCompare(b.id));
-    row.forEach((paper, index) => marks.push({
-      paper,
-      x: 820 + Math.floor(index / 3) * 10.4,
-      y: 96 + rowIndex * 50.5 + (index % 3 - 1) * 9
-    }));
+function makePaperFrames(data) {
+  const formatDate = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
   });
-
-  function colour(paper, mode) {
-    if (mode === "all") return "#006858";
-    const active = mode === "examples" ? exampleIds.has(paper.id) : paper[mode];
-    return active ? "#a6432e" : "#d7d9cf";
-  }
-
-  function draw(ctx, previous, current, progress) {
-    const key = current === "examples" ? "Five featured papers in colour" : "Each dot is one paper";
-    M.text(ctx, key, 1209, 49, 23, {align: "right", color: M.c.muted});
-    fields.forEach(([, label], i) => {
-      M.text(ctx, label, 797, 104 + i * 50.5, 22, {align: "right", weight: 505});
-    });
-    for (const {paper, x, y} of marks) {
-      const oldColour = colour(paper, previous);
-      const newColour = colour(paper, current);
-      ctx.beginPath();
-      ctx.arc(x, y, 3.8, 0, Math.PI * 2);
-      ctx.fillStyle = progress >= 1 ? newColour : oldColour;
-      ctx.fill();
-      if (progress > 0 && progress < 1 && oldColour !== newColour) {
-        ctx.save();
-        ctx.globalAlpha *= progress;
-        ctx.fillStyle = newColour;
-        ctx.fill();
-        ctx.restore();
-      }
+  const credits = caseTitles.map(item => {
+    const paper = data.papers.find(p => p.id === item.id);
+    if (!Number.isInteger(paper?.citations) || paper.citations < 0) {
+      throw new Error('Missing citation count for ' + item.id);
     }
-  }
-  return {draw};
+    // All five records in this edition come from the 28 November OpenAlex snapshot.
+    const source = paper.citationSource || 'OpenAlex';
+    const date = paper.citationDate ? formatDate.format(new Date(paper.citationDate)) : '28 Nov 2026';
+    return paper.citations.toLocaleString('en-US') + ' citations  ·  ' + source + ', ' + date;
+  });
+  return function drawPaper(ctx, i, t, scene) {
+    const item = caseTitles[i - 1];
+    const lines = item.lines || [item.title];
+    const left = 64, right = 1216;
+    M.text(ctx, scene.name, left, 35, 24, {color: M.c.rust, weight: 700});
+    const maxSize = lines.length === 1 ? 52 : 44;
+    ctx.font = '750 ' + maxSize + 'px Geist, sans-serif';
+    const width = Math.max(...lines.map(line => ctx.measureText(line).width));
+    const size = maxSize * Math.min(1, (right - left) / width);
+    lines.forEach((line, n) => {
+      const y = lines.length === 1 ? 111 : 81 + n * 46;
+      M.text(ctx, line, left, y, size, {color: M.c.ink, weight: 750});
+    });
+    M.line(ctx, left, 145, right, 145, M.c.ink, 2);
+    ctx.save();
+    item.draw(ctx, t, scene);
+    ctx.restore();
+    M.text(ctx, item.author + '  ·  ' + item.journal, left, 561, 22, {color: M.c.ink, weight: 550});
+    M.text(ctx, credits[i - 1], right, 561, 22, {color: M.c.ink, weight: 650, align: 'right'});
+  };
 }

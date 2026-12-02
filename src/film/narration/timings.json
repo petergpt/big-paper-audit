@@ -1,170 +1,190 @@
 {
   "voice_id": "en_GB-alba-medium",
-  "script_sha256": "94d53b5c79987dc17ab625d192e5d2f8e12efd07c063809e60e3640d8eb4ef19",
+  "script_sha256": "7ebe7f2256fc0354f8ddddaa9d343a8725fd999cf6b97eaffe6a0c49582a64a2",
   "sample_rate_hz": 22050,
   "channels": 1,
-  "total_seconds": 89.472018,
+  "total_seconds": 98.013651,
   "scenes": [
     {
       "file": "01.wav",
-      "text": "We audited one thousand papers with GPT-6.2 Astra and Sol for about seven thousand dollars at API prices, or seven dollars per paper. We found errors in about eighty-five per cent of the papers. Nearly half had a serious error. In ninety-seven papers, an error undermined a main conclusion. Here are five examples.",
-      "sha256": "6b07197a4f9d0ce8837def00d713077025b1a921e45005ffe272842179f06666",
-      "frames": 454188,
-      "duration_seconds": 20.598095,
-      "start_seconds": 0.0,
-      "end_seconds": 20.598095,
+      "text": "We audited one thousand papers with GPT-6.2 Astra and Sol. The estimated cost was seven thousand dollars. We found errors in about eighty-five per cent of the papers. Nearly half had a serious error. In ninety-seven papers, an error undermined a main conclusion. Here are five examples.",
+      "sha256": "9163ab94c3f496732b1062723c84786b7b18b3279ffc528165889160a985a9f2",
+      "frames": 418567,
+      "duration_seconds": 18.98263,
       "sentence_cues": [
         {
-          "text": "We audited one thousand papers with GPT-6.2 Astra and Sol for about seven thousand dollars at API prices, or seven dollars per paper.",
+          "text": "We audited one thousand papers with GPT-6.2 Astra and Sol.",
           "start_seconds": 0.044989,
-          "end_seconds": 9.111882
+          "end_seconds": 4.497506
+        },
+        {
+          "text": "The estimated cost was seven thousand dollars.",
+          "start_seconds": 4.747483,
+          "end_seconds": 7.496417
         },
         {
           "text": "We found errors in about eighty-five per cent of the papers.",
-          "start_seconds": 9.361859,
-          "end_seconds": 12.554603
+          "start_seconds": 7.746395,
+          "end_seconds": 10.939138
         },
         {
           "text": "Nearly half had a serious error.",
-          "start_seconds": 12.80458,
-          "end_seconds": 14.644535
+          "start_seconds": 11.189116,
+          "end_seconds": 13.02907
         },
         {
           "text": "In ninety-seven papers, an error undermined a main conclusion.",
-          "start_seconds": 14.894512,
-          "end_seconds": 18.515011
+          "start_seconds": 13.279048,
+          "end_seconds": 16.899546
         },
         {
           "text": "Here are five examples.",
-          "start_seconds": 18.764989,
-          "end_seconds": 20.518095
+          "start_seconds": 17.149524,
+          "end_seconds": 18.90263
         }
-      ]
+      ],
+      "start_seconds": 0.0,
+      "end_seconds": 18.98263
     },
     {
       "file": "02.wav",
-      "text": "First, ecology. Do sheep outweigh all wild mammals, as one paper claims? Add land and marine mammals in the authors' own data. Wild mammals weigh sixty-one million tonnes. Sheep weigh thirty-nine million.",
-      "sha256": "09984b1d18b95c3055bee0be8214b9af0437acc92ab9b8e003fb3d34f443a7b3",
-      "frames": 298431,
-      "duration_seconds": 13.534286,
-      "start_seconds": 20.598095,
-      "end_seconds": 34.132381,
+      "text": "First, ecology. The paper says sheep outweigh all wild mammals. That works for land mammals alone. Add marine mammals and the paper’s own estimates put wild mammals at just over sixty million tonnes, versus thirty-nine for sheep.",
+      "sha256": "a4e8d9918da823341ce1f374d3a27d9cde7975ee453db0d0dc6f082e675ff7bc",
+      "frames": 309525,
+      "duration_seconds": 14.037415,
       "sentence_cues": [
         {
           "text": "First, ecology.",
           "start_seconds": 0.044989,
-          "end_seconds": 1.510385
+          "end_seconds": 1.589116
         },
         {
-          "text": "Do sheep outweigh all wild mammals, as one paper claims?",
-          "start_seconds": 1.690385,
-          "end_seconds": 5.20771
+          "text": "The paper says sheep outweigh all wild mammals.",
+          "start_seconds": 1.769116,
+          "end_seconds": 4.543492
         },
         {
-          "text": "Add land and marine mammals in the authors' own data.",
-          "start_seconds": 5.38771,
-          "end_seconds": 8.434331
+          "text": "That works for land mammals alone.",
+          "start_seconds": 4.723492,
+          "end_seconds": 6.656236
         },
         {
-          "text": "Wild mammals weigh sixty-one million tonnes.",
-          "start_seconds": 8.614331,
-          "end_seconds": 11.1961
-        },
-        {
-          "text": "Sheep weigh thirty-nine million.",
-          "start_seconds": 11.3761,
-          "end_seconds": 13.454286
+          "text": "Add marine mammals and the paper’s own estimates put wild mammals at just over sixty million tonnes, versus thirty-nine for sheep.",
+          "start_seconds": 6.836236,
+          "end_seconds": 13.957415
         }
-      ]
+      ],
+      "start_seconds": 18.98263,
+      "end_seconds": 33.020045
     },
     {
       "file": "03.wav",
-      "text": "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged. In a three-country test, a price update abroad moved one country's measured growth from zero to nearly twenty per cent.",
-      "sha256": "70936d82d9d2d4aa6ac9d5ab64f89e81e3778dde3cb0c27eaa62ad44c341f89e",
-      "frames": 274623,
-      "duration_seconds": 12.454558,
-      "start_seconds": 34.132381,
-      "end_seconds": 46.586939,
+      "text": "In economics, the Penn World Table paper says a new price survey leaves earlier growth rates unchanged. But its formula uses new surveys to revise earlier prices. In our test, a survey in one country moved another country’s measured growth from zero to nearly twenty per cent.",
+      "sha256": "4fc1b66a890b4ad3c64b2edfa676f02c234e40c24284251ab2bc6ab19aaf0705",
+      "frames": 343774,
+      "duration_seconds": 15.590658,
       "sentence_cues": [
         {
-          "text": "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged.",
+          "text": "In economics, the Penn World Table paper says a new price survey leaves earlier growth rates unchanged.",
           "start_seconds": 0.044989,
-          "end_seconds": 5.839501
+          "end_seconds": 5.746213
         },
         {
-          "text": "In a three-country test, a price update abroad moved one country's measured growth from zero to nearly twenty per cent.",
-          "start_seconds": 6.019501,
-          "end_seconds": 12.374558
+          "text": "But its formula uses new surveys to revise earlier prices.",
+          "start_seconds": 5.926213,
+          "end_seconds": 9.449342
+        },
+        {
+          "text": "In our test, a survey in one country moved another country’s measured growth from zero to nearly twenty per cent.",
+          "start_seconds": 9.629342,
+          "end_seconds": 15.510658
         }
-      ]
+      ],
+      "start_seconds": 33.020045,
+      "end_seconds": 48.610703
     },
     {
       "file": "04.wav",
-      "text": "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year. Use the same provincial internet-user count throughout their calculation, and the estimate falls to three hundred and twenty-eight million.",
-      "sha256": "ae64f854a065b2af2bcd363227622864b8197e9ac2bd19b5dd8a855cb2184559",
-      "frames": 328832,
-      "duration_seconds": 14.913016,
-      "start_seconds": 46.586939,
-      "end_seconds": 61.499955,
+      "text": "In political science, researchers estimated how many social media posts the Chinese government wrote. They used two different counts of internet users for the same province. Using one count consistently cuts the national estimate from four hundred and forty-eight million posts a year to three hundred and twenty-eight million.",
+      "sha256": "ba5eabc8bf6184d8a8c38637f5186d4a8a072433b8028da8fc8966bad37e297a",
+      "frames": 379008,
+      "duration_seconds": 17.188571,
       "sentence_cues": [
         {
-          "text": "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year.",
+          "text": "In political science, researchers estimated how many social media posts the Chinese government wrote.",
           "start_seconds": 0.044989,
-          "end_seconds": 7.823175
+          "end_seconds": 5.490023
         },
         {
-          "text": "Use the same provincial internet-user count throughout their calculation, and the estimate falls to three hundred and twenty-eight million.",
-          "start_seconds": 8.003175,
-          "end_seconds": 14.833016
+          "text": "They used two different counts of internet users for the same province.",
+          "start_seconds": 5.670023,
+          "end_seconds": 9.005714
+        },
+        {
+          "text": "Using one count consistently cuts the national estimate from four hundred and forty-eight million posts a year to three hundred and twenty-eight million.",
+          "start_seconds": 9.185714,
+          "end_seconds": 17.108571
         }
-      ]
+      ],
+      "start_seconds": 48.610703,
+      "end_seconds": 65.799274
     },
     {
       "file": "05.wav",
-      "text": "In materials science, a computer search counted thirty-two billion possible four-ion combinations. Some appeared several times. Counting each combination and ratio once leaves fewer than six billion.",
-      "sha256": "877c3b906138c04ce6bee253ab56ac6eeb0269c5a94f0f2c68c68c08541467ef",
-      "frames": 250622,
-      "duration_seconds": 11.366077,
-      "start_seconds": 61.499955,
-      "end_seconds": 72.866032,
+      "text": "In materials science, the paper reports over ten billion four-ion combinations. Its code counted the same four ions in the same proportions again under different sets of elements. Counting each combination once leaves fewer than six billion.",
+      "sha256": "5ffba003868a1894c4f9cee078b8d84921dba067ed0279c2e1b58a623eaf6e1e",
+      "frames": 313333,
+      "duration_seconds": 14.210113,
       "sentence_cues": [
         {
-          "text": "In materials science, a computer search counted thirty-two billion possible four-ion combinations.",
+          "text": "In materials science, the paper reports over ten billion four-ion combinations.",
           "start_seconds": 0.044989,
-          "end_seconds": 5.39093
+          "end_seconds": 4.979229
         },
         {
-          "text": "Some appeared several times.",
-          "start_seconds": 5.57093,
-          "end_seconds": 7.263175
+          "text": "Its code counted the same four ions in the same proportions again under different sets of elements.",
+          "start_seconds": 5.159229,
+          "end_seconds": 10.292971
         },
         {
-          "text": "Counting each combination and ratio once leaves fewer than six billion.",
-          "start_seconds": 7.443175,
-          "end_seconds": 11.286077
+          "text": "Counting each combination once leaves fewer than six billion.",
+          "start_seconds": 10.472971,
+          "end_seconds": 14.130113
         }
-      ]
+      ],
+      "start_seconds": 65.799274,
+      "end_seconds": 80.009388
     },
     {
       "file": "06.wav",
-      "text": "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one. The authors' final calculations still favoured the moon model, but by just twenty-seven to one.",
-      "sha256": "e799185855ec6949dc3ea3b30688c900386a1da97d851a9f354f950ce244b8d4",
-      "frames": 233333,
-      "duration_seconds": 10.581995,
-      "start_seconds": 72.866032,
-      "end_seconds": 83.448027,
+      "text": "Finally, astronomy. One entry in the paper’s table matches an earlier model fit. It puts the evidence for a moon at over seven thousand to one. The final fit gives twenty-seven to one for the same comparison.",
+      "sha256": "0be47761d3866cfed7dcfc9f939565081d75a7db8c0f1e3695fb4689de4fbc3b",
+      "frames": 264165,
+      "duration_seconds": 11.980272,
       "sentence_cues": [
         {
-          "text": "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one.",
+          "text": "Finally, astronomy.",
           "start_seconds": 0.044989,
-          "end_seconds": 5.261088
+          "end_seconds": 1.519728
         },
         {
-          "text": "The authors' final calculations still favoured the moon model, but by just twenty-seven to one.",
-          "start_seconds": 5.441088,
-          "end_seconds": 10.501995
+          "text": "One entry in the paper’s table matches an earlier model fit.",
+          "start_seconds": 1.699728,
+          "end_seconds": 4.97102
+        },
+        {
+          "text": "It puts the evidence for a moon at over seven thousand to one.",
+          "start_seconds": 5.15102,
+          "end_seconds": 8.436644
+        },
+        {
+          "text": "The final fit gives twenty-seven to one for the same comparison.",
+          "start_seconds": 8.616644,
+          "end_seconds": 11.900272
         }
-      ]
+      ],
+      "start_seconds": 80.009388,
+      "end_seconds": 91.98966
     },
     {
       "file": "07.wav",
@@ -172,8 +192,8 @@
       "sha256": "692b1ac3aa67c1b22b83741266b631ee2a60cb03ae11092f6316ae56abdfaa4f",
       "frames": 132829,
       "duration_seconds": 6.023991,
-      "start_seconds": 83.448027,
-      "end_seconds": 89.472018,
+      "start_seconds": 91.98966,
+      "end_seconds": 98.013651,
       "sentence_cues": [
         {
           "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",

@@ -1,5 +1,7 @@
 # How to read the unified audit
 
+To apply the method to another paper or compare auditing agents, use the [guide for a new audit](run-an-audit.md).
+
 The public launch edition derives from the unified audit. The [edition record](../data/edition.json) identifies the upstream register and the sanitized public copy.
 
 The original audit used GPT-6.2 Sol and GPT-6.2 Astra. GPT-6.2 Astra then independently reviewed the fixed roster of 1,000 influential papers across nine fields using the Ultra reasoning setting. The reviewers submitted their paper records before the comparison with the earlier findings. The register’s finding counts are **editorially accepted findings**. After Astra's paper records were locked, the editors accepted its proposed findings by default at the scope of the recorded evidence. They retained earlier findings on issues Astra had not addressed and counted repeated accounts of the same defect in the same object once. Explicit holds remain ungraded.

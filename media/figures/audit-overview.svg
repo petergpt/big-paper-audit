@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">Big Paper Audit · 1,000 papers</title>
+<desc id="desc">Each row measures a subset of the same 1,000 papers on the same scale.</desc>
+<rect width="900" height="420" fill="#fff1dd"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#253fa2">
+<text x="34" y="66" font-size="47" font-weight="700">We audited 1,000 papers.</text>
+<pattern id="ink0" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#253fa2"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#fff1dd" stroke-width="2" stroke-linecap="round"/></pattern>
+<text x="35" y="128" font-size="34" font-weight="700">855</text>
+<text x="116" y="128" font-size="26">had at least one error</text>
+<rect x="36" y="143" width="707.94" height="25" fill="url(#ink0)"/>
+<pattern id="ink1" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f07962"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#b53a30" stroke-width="2" stroke-linecap="round"/></pattern>
+<text x="35" y="229" font-size="34" font-weight="700">446</text>
+<text x="116" y="229" font-size="26">had a serious error</text>
+<rect x="36" y="244" width="369.29" height="25" fill="url(#ink1)"/>
+<pattern id="ink2" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#b53a30"/><path d="M2 2h.01m4 4h.01" fill="none" stroke="#fff1dd" stroke-width="2" stroke-linecap="round"/></pattern>
+<text x="35" y="330" font-size="34" font-weight="700">97</text>
+<text x="116" y="330" font-size="26">had an error that undermined a main conclusion</text>
+<rect x="36" y="345" width="80.32" height="25" fill="url(#ink2)"/>
+<path d="M36 374h828" stroke="#253fa2"/><text x="36" y="401" font-size="18">0</text><text x="864" y="401" text-anchor="end" font-size="18">1,000 papers</text></g></svg>

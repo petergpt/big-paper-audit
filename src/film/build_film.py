@@ -76,6 +76,13 @@ def paper_data(register):
         case = cases.get(fid)
         if not case or not any((case["paperId"], cid) in failed for cid in case["claimIds"]):
             raise ValueError(f"Case #{fid} fails the published film's finding or claim checks")
+    featured_ids = {cases[fid]["paperId"] for fid in CASE_IDS}
+    for source, paper in zip(register["papers"], papers):
+        if paper["id"] in featured_ids:
+            if type(source["citations"]) is not int or source["citations"] < 0:
+                raise ValueError(f"Missing citation count for {paper['id']}")
+            for key in ("citations", "citationDate", "citationSource", "citationUrl"):
+                paper[key] = source[key]
     return papers
 
 

@@ -1,0 +1,46 @@
+@page {
+  size: A4;
+  margin: 16mm 17mm 18mm;
+  @bottom-right {
+    content: counter(page);
+    font: 9pt "Geist", sans-serif;
+    color: #343b45;
+  }
+}
+* { print-color-adjust: exact; }
+body { margin: 0; }
+figure, tr, .plot-row { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+p { orphans: 3; widows: 3; }
+/* Set the spreads explicitly so each comparison stays beside its evidence. */
+#finding-500, #mapping, #severity, #issue-impact, #fields, #more-cases,
+#finding-154, #finding-37, #methods { break-before: page; }
+.case { padding-block: 7mm; }
+.case p { font-size: 10.5pt; line-height: 1.48; }
+.case .case-id { font-size: 8.5pt; }
+.case .links, .links { font-size: 8.6pt; }
+.hero-plot .row-label { font-size: 10pt; }
+#results .chart .plot-row { margin-bottom: 2.1mm; }
+#fields { padding-top: 4mm; }
+#fields .table-wrap { margin-top: 3mm; }
+#fields .note { max-width: none; }
+#methods, #data { padding-block: 4mm; }
+/* The native PDF destinations make the web contents links useful in print exports. */
+.mast nav { display: flex; font-size: 8pt; gap: 3mm; }
+.mast nav a { text-decoration: underline; }
+footer a[href="#top"] { display: inline; }
+/* Leave room for the public audit guide and cost note on the closing page. */
+#methods .narrative p, #data .narrative p { line-height: 1.38; }
+#methods .narrative p + p, #data .narrative p + p { margin-top: 2mm; }
+#methods .register-links { margin-top: 3mm; padding-top: 2.5mm; }
+.audit-handoff { margin: 3mm 0; padding-top: 2mm; }
+#methods .section-head, #data .section-head { margin-bottom: 3mm; }
+/* Allow dot densities and the tabular values to be read at the same scale. */
+.analysis-view .scatter-strip { height: 5.4mm; }
+.analysis-view .count-table th, .analysis-view .count-table td { padding-block: 2mm; }
+#fields th, #fields td { padding-block: 2.5mm; }
+.analysis-view .dist-label { font-size: 9.5pt; }
+thead th { font-size: 8pt; }
+.analysis-view .scatter-axis { font-size: 8pt; }
+.case .source-paper { display: block; }
+.source-paper + .links { margin-top: 2mm; }

@@ -1,100 +1,129 @@
-// Copying the same Jiangxi estimate into both sides of the provincial ratio
-// changes only the multiplier. Hold the national extrapolation on a fixed scale.
-function drawSocial(ctx, t) {
-  const {ink, muted, rust, green, soft} = M.c;
-  const match=M.ease(t,8.0,10.05), revised=M.ease(t,9.45,12.25);
-  const left=641, right=1200, tip=left+(right-left)*M.lerp(1,328/448,revised);
-  ctx.save();
-  M.text(ctx,'Jiangxi internet users',81,202,35,{weight:570});
-  M.text(ctx,'Projected posts per year',left,202,35,{weight:570});
-  M.line(ctx,85,321,365,321,ink,2);
-  M.text(ctx,'14.68m',89,391,61,{color:match>0?green:ink,weight:540});
-  ctx.save();ctx.globalAlpha*=1-match;
-  M.text(ctx,'20.05m',89,298,61,{color:rust,weight:540});
-  ctx.restore();
-  ctx.save();ctx.globalAlpha*=match;
-  M.text(ctx,'14.68m',89,M.lerp(391,298,match),61,{color:green,weight:540});
-  ctx.restore();
-  const appear=M.ease(t,2.15,3.4);
-  ctx.save();ctx.globalAlpha*=appear;
-  ctx.fillStyle=soft;ctx.fillRect(left,367,right-left,25);
-  ctx.fillStyle=revised===0?rust:green;ctx.fillRect(left,367,tip-left,25);
-  ctx.save();ctx.globalAlpha*=1-M.ease(revised,0,.36);
-  M.text(ctx,'448 million',left,325,75,{color:rust,weight:620});
-  ctx.restore();
-  ctx.globalAlpha*=M.ease(revised,.60,1);
-  M.text(ctx,'328 million',left,325,75,{color:green,weight:620});
-  ctx.restore();
-  ctx.restore();
-}
+// Private helpers keep the three scene renderers independent of the other film scripts.
+const {drawSocial, drawMaterials, drawAstronomy} = (() => {
+  const {cream, cobalt, coral, darkRed} = M.c;
+  const left = 72, right = 1208;
 
-function drawMaterials(ctx, t) {
-  const {ink, muted, rust, green} = M.c;
-  const visits = 32381953858;
-  const distinct = 5656900958;
-  const left = 80, width = 1120, y = 303;
-  const distinctWidth = width * distinct / visits;
-  const repeat = M.ease(t, 5.57, 6.36);
-  const countedOnce = M.ease(t, 7.44, 9.32);
-  const billions = n => (n / 1e9).toFixed(2) + " billion";
-
-  M.text(ctx, "Search entries passing both filters", left, 180, 35, {weight: 550});
-  M.text(ctx, billions(visits), left, 266, 76, {color: rust, weight: 615});
-  ctx.fillStyle = rust;
-  ctx.fillRect(left, y, width, 46);
-
-  ctx.save();
-  ctx.globalAlpha *= repeat;
-  ctx.fillStyle = "#d7d9cf";
-  ctx.fillRect(left + distinctWidth, y, width - distinctWidth, 46);
-  M.text(ctx, billions(visits - distinct) + " repeat visits", left + distinctWidth + 22, 396, 33, {color: muted});
-  ctx.restore();
-
-  ctx.save();
-  ctx.globalAlpha *= countedOnce;
-  ctx.fillStyle = green;
-  ctx.fillRect(left, y, distinctWidth, 46);
-  M.line(ctx, left + distinctWidth / 2, y + 46, left + distinctWidth / 2, 429, green, 2);
-  M.text(ctx, billions(distinct) + " distinct combinations", left, 482, 47, {color: green, weight: 595});
-  ctx.restore();
-}
-
-function drawAstronomy(ctx, t) {
-  const {ink, muted, soft, rust, green} = M.c;
-  const left = 119, right = 1161, axis = 349;
-  const x = ratio => left + (right - left) * Math.log10(ratio) / 4;
-  const published = x(7369), final = x(27);
-  const change = M.ease(t, 5.75, 9.2);
-
-  M.text(ctx, "Evidence for the moon model", 76, 180, 38, {weight: 570});
-  M.text(ctx, "Relative to the planet-only model", 78, 223, 29, {color: muted});
-  M.line(ctx, left, axis, right, axis, soft, 3);
-  [1, 10, 100, 1000, 10000].forEach(ratio => {
-    const tick = x(ratio);
-    M.line(ctx, tick, axis - 7, tick, axis + 10, muted, 2);
-    M.text(ctx, ratio.toLocaleString("en-US") + ":1", tick, 391, 28, {align: "center", color: ink});
-  });
-
-  function point(at, colour) {
-    ctx.fillStyle = colour;
-    ctx.beginPath();
-    ctx.arc(at, axis, 10, 0, Math.PI * 2);
-    ctx.fill();
+  function type(ctx, text, x, y, size, color = cobalt, weight = 650, align = "left") {
+    M.text(ctx, text, x, y, size, {color, weight, align, family: "Geist"});
   }
-  point(published, rust);
-  M.line(ctx, published, axis - 13, published, 266, rust, 2);
-  M.text(ctx, "Published Table 1", published, 173, 29, {align: "right", color: rust});
-  M.text(ctx, "7,369:1", published, 248, 74, {align: "right", color: rust, weight: 620});
 
-  if (change > 0) {
-    const cursor = M.lerp(published, final, change);
-    M.line(ctx, cursor, axis, published, axis, green, 4);
-    point(published, rust);
-    point(cursor, green);
+  // Position each reveal within its corresponding spoken caption, including wrapped text.
+  function reveal(scene, t, words, start = 0, end = 0.55) {
+    const cue = scene.captions.find(c => words.test(c.text.replace(/\s+/g, " ")));
+    if (!cue) throw new Error("Missing chart narration cue " + words);
+    const span = cue.end - cue.start;
+    return M.ease(t, cue.start + span * start, cue.start + span * end);
+  }
+
+  function layer(ctx, amount, paint) {
+    if (amount <= 0) return;
     ctx.save();
-    ctx.globalAlpha *= M.ease(t, 8.68, 9.52);
-    M.text(ctx, "27:1", final, 487, 70, {align: "center", color: green, weight: 615});
-    M.text(ctx, "Archived final fit", final + 96, 482, 32, {color: green});
+    ctx.globalAlpha *= amount;
+    paint();
     ctx.restore();
   }
-}
+
+  // docs/cases/164.md — both operands are Jiangxi internet users. The bars measure
+  // estimated annual posts nationwide, using the same zero and units for both rows.
+  function drawSocial(ctx, t, scene) {
+    type(ctx, "Jiangxi internet users in the national projection", left, 194, 39, cobalt, 760);
+    M.line(ctx, left, 212, right, 212, cobalt, 2);
+    type(ctx, "Scale up to Jiangxi", left, 251, 27, darkRed);
+    type(ctx, "Convert back to posts per user", 633, 251, 27);
+    layer(ctx, reveal(scene, t, /how many social media/i), () =>
+      type(ctx, "× 20.1m", left - 3, 320, 78, darkRed, 780));
+    layer(ctx, reveal(scene, t, /two different counts/i), () =>
+      type(ctx, "÷ 14.68m", 630, 320, 78, cobalt, 780));
+
+    type(ctx, "Projected fabricated posts per year across China", left, 373, 31);
+    const origin = 332, pixelsPerMillion = 1.50;
+    M.line(ctx, origin, 389, origin, 513, cobalt, 2);
+
+    function row(label, y, value, fill, dots, color, labelProgress, barProgress, valueProgress) {
+      layer(ctx, labelProgress, () => type(ctx, label, left, y + 32, 26));
+      const width = value * pixelsPerMillion;
+      M.printBar(ctx, origin, y, width * barProgress, 44, fill, dots);
+      layer(ctx, valueProgress, () =>
+        type(ctx, "≈" + value + "m", origin + width + 14, y + 37, 44, color, 760));
+    }
+
+    row("Published", 396, 448, coral, darkRed, darkRed, 1,
+      reveal(scene, t, /how many social media/i), reveal(scene, t, /448|forty-eight/i));
+    const corrected = reveal(scene, t, /328|twenty-eight/i);
+    row("Consistent count", 461, 328, cobalt, cream, cobalt,
+      reveal(scene, t, /using one count consistently/i), corrected, corrected);
+  }
+
+  // docs/cases/67.md — the code counts filter passes. The distinct total uses
+  // the same filters and identifies a combination by its ions and proportions.
+  function drawMaterials(ctx, t, scene) {
+    const entries = 32381953858, distinct = 5656900958;
+    const width = right - left, keptWidth = width * distinct / entries;
+    const asBillions = n => (n / 1e9).toFixed(2) + " billion";
+    const claim = reveal(scene, t, /over (?:10|ten) billion/i);
+    const counted = reveal(scene, t, /same four ions/i);
+    const repeated = reveal(scene, t, /different sets of elements/i);
+    const deduplicated = reveal(scene, t, /counting each combination once/i);
+
+    type(ctx, "Four-ion combinations passing both filters", left, 194, 39, cobalt, 760);
+    M.line(ctx, left, 212, right, 212, cobalt, 2);
+    type(ctx, "Table 1 reports", left, 263, 30);
+    layer(ctx, claim, () => type(ctx, "over 10 billion combinations", 323, 263, 42, darkRed, 760));
+
+    layer(ctx, counted, () => {
+      type(ctx, "Entries counted by the code", left, 322, 29);
+      type(ctx, asBillions(entries), right, 322, 48, darkRed, 760, "right");
+    });
+    const y = 343, height = 56, split = left + keptWidth;
+    M.printBar(ctx, left, y, width * counted, height, coral, darkRed);
+
+    // Identify the repeated visits within the total, retaining a common scale.
+    layer(ctx, repeated, () => {
+      M.line(ctx, split, y - 3, split, y + height + 9, darkRed, 3);
+      M.line(ctx, split + (right - split) / 2, y + height, split + (right - split) / 2, 420, darkRed, 2);
+      type(ctx, asBillions(entries - distinct), split + (right - split) / 2, 465, 52, darkRed, 760, "center");
+      type(ctx, "repeat visits across element sets", split + (right - split) / 2, 502, 28, darkRed, 620, "center");
+    });
+    M.printBar(ctx, left, y, keptWidth * deduplicated, height, cobalt, cream);
+    layer(ctx, deduplicated, () => {
+      M.line(ctx, left + keptWidth / 2, y + height, left + keptWidth / 2, 420, cobalt, 2);
+      type(ctx, asBillions(distinct), left, 465, 52, cobalt, 760);
+      type(ctx, "distinct combinations", left, 502, 28);
+    });
+  }
+
+  // docs/cases/154.md — exponential detrending, M versus T. The logarithmic
+  // scale maps evidence ratios to position with equal horizontal steps per decade.
+  function drawAstronomy(ctx, t, scene) {
+    const origin = 424, end = 1173, axis = 467;
+    const position = ratio => origin + (end - origin) * Math.log10(ratio) / 4;
+    const earlier = reveal(scene, t, /matches an earlier model fit/i);
+    const reported = reveal(scene, t, /evidence for a moon/i);
+    const corrected = reveal(scene, t, /final fit gives/i);
+
+    type(ctx, "Evidence for the moon model", left, 194, 39, cobalt, 760);
+    M.line(ctx, left, 212, right, 212, cobalt, 2);
+    type(ctx, "Compared with the planet-only model allowing transit times to vary", left, 251, 28);
+
+    function result(label, y, ratio, color, paperInk, screen, labelProgress, progress) {
+      layer(ctx, labelProgress, () => type(ctx, label, left, y + 24, 28, color, 670));
+      const x = position(ratio);
+      M.printBar(ctx, origin, y, (x - origin) * progress, 29, paperInk, screen);
+      layer(ctx, progress, () =>
+        type(ctx, "≈" + ratio.toLocaleString("en-US") + ":1", x, y - 8, 46, color, 760, "right"));
+    }
+
+    result("Table 1 · earlier fit", 320, 7369, darkRed, coral, darkRed, earlier, reported);
+    result("Final fit", 413, 27, cobalt, cobalt, cream, corrected, corrected);
+
+    type(ctx, "Evidence ratio (log scale)", left, 501, 24);
+    M.line(ctx, origin, axis, end, axis, cobalt, 2);
+    for (const ratio of [1, 10, 100, 1000, 10000]) {
+      const x = position(ratio);
+      M.line(ctx, x, axis - 5, x, axis + 7, cobalt, 2);
+      type(ctx, ratio.toLocaleString("en-US") + ":1", x, 501, 23, cobalt, 600, "center");
+    }
+  }
+
+  return {drawSocial, drawMaterials, drawAstronomy};
+})();

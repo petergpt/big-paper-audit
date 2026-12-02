@@ -1,104 +1,127 @@
 WEBVTT
 
-00:00:00.260 --> 00:00:02.013
+00:00:00.245 --> 00:00:02.021
 We audited 1,000 papers
 
-00:00:02.013 --> 00:00:04.439
-with GPT-6.2 Astra and Sol
+00:00:02.021 --> 00:00:04.678
+with GPT-6.2 Astra and Sol.
 
-00:00:04.439 --> 00:00:07.888
-for about $7,000 at API prices,
+00:00:04.951 --> 00:00:07.676
+The estimated cost was $7,000.
 
-00:00:07.888 --> 00:00:09.292
-or $7 per paper.
-
-00:00:09.542 --> 00:00:12.735
+00:00:07.961 --> 00:00:11.119
 We found errors in about 85% of the papers.
 
-00:00:12.985 --> 00:00:14.825
+00:00:11.420 --> 00:00:13.209
 Nearly half had a serious error.
 
-00:00:15.075 --> 00:00:18.695
+00:00:13.523 --> 00:00:17.080
 In 97 papers, an error undermined
 a main conclusion.
 
-00:00:18.945 --> 00:00:20.698
+00:00:17.376 --> 00:00:19.083
 Here are 5 examples.
 
-00:00:22.528 --> 00:00:23.993
+00:00:21.270 --> 00:00:22.489
 First, ecology.
 
-00:00:24.173 --> 00:00:27.691
-Do sheep outweigh all wild mammals,
-as one paper claims?
+00:00:22.727 --> 00:00:25.443
+The paper says sheep outweigh
+all wild mammals.
 
-00:00:27.871 --> 00:00:30.917
-Add land and marine mammals in the authors’ own data.
+00:00:25.658 --> 00:00:27.556
+That works for land mammals alone.
 
-00:00:31.097 --> 00:00:33.679
-Wild mammals weigh 61 million tonnes.
+00:00:27.787 --> 00:00:30.422
+Add marine mammals
+and the paper’s own estimates
 
-00:00:33.859 --> 00:00:35.937
-Sheep weigh 39 million.
+00:00:30.422 --> 00:00:33.406
+put wild mammals at just over
+60 million tonnes,
 
-00:00:37.778 --> 00:00:40.410
-In economics, the Penn World Table paper said
+00:00:33.406 --> 00:00:34.857
+versus 39 for sheep.
 
-00:00:40.410 --> 00:00:43.573
-a new price survey would leave
+00:00:36.753 --> 00:00:39.458
+In economics, the Penn World Table paper says
+
+00:00:39.458 --> 00:00:42.396
+a new price survey leaves
 earlier growth rates unchanged.
 
-00:00:43.753 --> 00:00:46.214
-In a three-country test, a price update abroad
+00:00:42.623 --> 00:00:46.099
+But its formula uses new surveys
+to revise earlier prices.
 
-00:00:46.214 --> 00:00:50.108
-moved one country’s measured growth
+00:00:46.322 --> 00:00:48.470
+In our test, a survey in one country
+
+00:00:48.470 --> 00:00:50.153
+moved another country’s measured growth
+
+00:00:50.153 --> 00:00:52.161
 from 0 to nearly 20%.
 
-00:00:51.945 --> 00:00:55.592
-In social science, researchers estimated
-that the Chinese government
+00:00:54.039 --> 00:00:56.733
+In political science, researchers estimated
 
-00:00:55.592 --> 00:00:59.723
-fabricated 448 million social media posts in one year.
+00:00:56.733 --> 00:00:59.432
+how many social media posts
+the Chinese government wrote.
 
-00:00:59.903 --> 00:01:03.607
-Use the same provincial internet-user count
-throughout their calculation,
+00:00:59.647 --> 00:01:01.841
+They used two different counts of internet users
 
-00:01:03.607 --> 00:01:06.733
-and the estimate falls to 328 million.
+00:01:01.841 --> 00:01:02.948
+for the same province.
 
-00:01:08.570 --> 00:01:11.252
-In materials science, a computer search counted
+00:01:03.163 --> 00:01:05.856
+Using one count consistently
+cuts the national estimate
 
-00:01:11.252 --> 00:01:13.916
-32 billion possible four-ion combinations.
+00:01:05.856 --> 00:01:08.968
+from 448 million posts a year
 
-00:01:14.096 --> 00:01:15.788
-Some appeared several times.
+00:01:08.968 --> 00:01:11.051
+to 328 million.
 
-00:01:15.968 --> 00:01:19.811
-Counting each combination and ratio once
+00:01:12.961 --> 00:01:15.341
+In materials science, the paper reports
+
+00:01:15.341 --> 00:01:17.837
+over 10 billion four-ion combinations.
+
+00:01:18.087 --> 00:01:21.175
+Its code counted the same four ions
+in the same proportions
+
+00:01:21.175 --> 00:01:23.151
+again under different sets of elements.
+
+00:01:23.401 --> 00:01:26.988
+Counting each combination once
 leaves fewer than 6 billion.
 
-00:01:21.653 --> 00:01:24.284
-In astronomy, one comparison favoured a model
+00:01:28.866 --> 00:01:30.295
+Finally, astronomy.
 
-00:01:24.284 --> 00:01:26.869
-with a distant moon by more than 7,000 to 1.
+00:01:30.515 --> 00:01:33.746
+One entry in the paper’s table
+matches an earlier model fit.
 
-00:01:27.049 --> 00:01:30.288
-The authors’ final calculations
-still favoured the moon model,
+00:01:34.031 --> 00:01:37.212
+It puts the evidence for a moon
+at over 7,000 to 1.
 
-00:01:30.288 --> 00:01:32.110
-but by just 27 to 1.
+00:01:37.426 --> 00:01:40.675
+The final fit gives 27 to 1
+for the same comparison.
 
-00:01:33.475 --> 00:01:35.602
+00:01:42.058 --> 00:01:44.185
 Explore all 1,000 papers
 
-00:01:35.602 --> 00:01:39.374
+00:01:44.185 --> 00:01:47.957
 and the evidence behind each finding
 in Big Paper Audit on GitHub.
 

@@ -4,32 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Big Paper Audit · The launch film</title>
+<title>Big Paper Audit</title>
 <style>
 @font-face {font-family: Newsreader; src: url("__DISPLAY_FONT__") format("truetype"); font-weight: 200 800}
 @font-face {font-family: Geist; src: url("__GEIST_FONT__") format("truetype"); font-weight: 100 900}
 @font-face {font-family: SourceSans; src: url("__CAPTION_FONT__") format("truetype"); font-weight: 200 900}
 * {box-sizing: border-box}
-html {color: #1f2a29; background: #f8f6f0; font-family: Geist, sans-serif}
+html {color: #253fa2; background: #fff1dd; font-family: Geist, sans-serif}
 body {margin: 0; min-height: 100vh; min-height: 100svh; display: grid; align-content: center}
-main {margin: 0 auto; width: min(100%, 1440px, max(660px, calc((100svh - 100px) * 16 / 9)))}
+main {margin: 0 auto; width: min(100%, 1440px, max(480px, calc((100svh - 120px) * 16 / 9)))}
 canvas {display: block; width: 100%; height: auto; aspect-ratio: 16 / 9}
-nav {display: flex; align-items: center; gap: 16px; padding: 10px max(5%, 16px) 16px}
+nav {display: flex; align-items: center; gap: 16px; padding: .6rem 0}
 audio {min-width: 0; flex: 1}
-a {color: #005b4d; font-size: .95rem; text-underline-offset: .17em}
-p {padding: 0 1rem}
+a {color: #253fa2; font-size: .95rem; text-underline-offset: .17em}
+.controls {padding: 0 5% 1rem}
+.sr-only {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+:focus-visible {outline: 3px solid #b53a30; outline-offset: 3px}
+summary {width: fit-content; padding: .4rem 0; cursor: pointer}
+summary, a {font-weight: 640}
+#chapters {max-width: 72ch; padding: 0}
+#chapters li {list-style: none; border-top: 1px solid currentColor; padding: 1.25rem 0}
+h2, p {margin: 0 0 .4rem}
+h2 {font-size: 1.2rem}
+p {line-height: 1.5}
+button {font: inherit; color: inherit; text-decoration: underline; text-underline-offset: .17em; border: 0; padding: .15rem 0; background: none; cursor: pointer; text-align: left}
+.byline {font-size: .92rem}
 @media (max-width: 440px) {nav {flex-wrap: wrap} audio {flex-basis: 100%}}
 </style>
 </head>
 <body>
-<main aria-label="Big Paper Audit film">
-<canvas id="film" width="1280" height="720" role="img" aria-label="Big Paper Audit animated data film"></canvas>
+<main>
+<h1 class="sr-only">Big Paper Audit</h1>
+<canvas id="film" width="1280" height="720" role="img" aria-label="Big Paper Audit. An animated chart of the audit results and five examples."></canvas>
+<div class="controls">
 <nav aria-label="Film controls">
 <audio id="narration" controls preload="auto" src="__AUDIO_URL__" aria-label="Play or seek through the narrated film"></audio>
 <a href="https://github.com/petergpt/big-paper-audit">Explore the audit</a>
 </nav>
-<p class="sr" role="status" id="error" hidden></p>
-<noscript><p>This animated film uses JavaScript. <a href="https://github.com/petergpt/big-paper-audit/blob/main/media/launch.mp4">Watch the MP4</a>.</p></noscript>
+<details>
+<summary>Transcript and chapters</summary>
+<ol id="chapters"></ol>
+</details>
+<p role="status" id="error" hidden></p>
+<noscript><p>The animation and chapter list require JavaScript. Use the audio controls above to hear the complete film offline.</p></noscript>
+</div>
 </main>
 <script>
 "use strict";
@@ -39,6 +57,50 @@ const canvas = document.getElementById("film");
 const ctx = canvas.getContext("2d", {alpha: false});
 const audio = document.getElementById("narration");
 const sequence = makeSequence(filmData);
+function appendText(parent, tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  parent.append(node);
+  return node;
+}
+
+function buildChapters() {
+  const list = document.getElementById("chapters");
+  const dates = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC", day: "numeric", month: "long", year: "numeric"
+  });
+  filmData.scenes.forEach((scene, i) => {
+    const start = scene.startFrame / filmData.fps;
+    const stamp = Math.floor(start / 60) + ":" + String(Math.floor(start % 60)).padStart(2, "0");
+    const chapter = document.createElement("li");
+    const heading = document.createElement("h2");
+    const jump = appendText(heading, "button", stamp + "  " + scene.name);
+    jump.type = "button";
+    jump.setAttribute("aria-label", "Seek to " + scene.name + " at " + stamp);
+    jump.addEventListener("click", () => { audio.currentTime = start; });
+    chapter.append(heading);
+    const item = caseTitles[i - 1];
+    if (item) {
+      const paper = filmData.papers.find(p => p.id === item.id);
+      appendText(chapter, "p", item.title);
+      const count = paper.citations.toLocaleString("en-US");
+      const date = dates.format(new Date(paper.citationDate));
+      appendText(chapter, "p", item.author + " · " + item.journal + " · " + count +
+        " citations in " + paper.citationSource + " on " + date).className = "byline";
+    }
+    const words = scene.captions.map(c => c.text.replace(/\s+/g, " ")).join(" ");
+    appendText(chapter, "p", words);
+    if (i === 0) {
+      const total = filmData.papers.length.toLocaleString("en-US");
+      const count = key => filmData.papers.filter(p => p[key]).length;
+      appendText(chapter, "p", "Of the " + total + " papers, " + count("any") +
+        " had a publication error, " + count("serious") + " had a serious publication error, and " +
+        count("main") + " had an error that undermined a main conclusion.");
+    }
+    list.append(chapter);
+  });
+}
+
 window.renderFrame = function(frame) {
   const index = Math.max(0, Math.min(filmData.frames - 1, Math.floor(frame)));
   const sceneIndex = filmData.scenes.findLastIndex(s => s.startFrame <= index);
@@ -49,17 +111,24 @@ window.renderFrame = function(frame) {
   ctx.restore();
   return canvas;
 };
-function syncFrame() {window.renderFrame(Math.floor(audio.currentTime * filmData.fps))}
+let lastFrame = -1;
+function syncFrame() {
+  const frame = Math.min(filmData.frames - 1, Math.floor(audio.currentTime * filmData.fps));
+  if (frame !== lastFrame) {
+    window.renderFrame(frame);
+    lastFrame = frame;
+  }
+}
 let raf = 0;
 function tick() {
   syncFrame();
   if (!audio.paused && !audio.ended) raf = requestAnimationFrame(tick);
 }
 window.filmReady = Promise.all([
-  document.fonts.load('500 40px Geist'), document.fonts.load('640 80px Geist'),
-  document.fonts.load('540 46px SourceSans'), document.fonts.load('440 128px Newsreader')
+  document.fonts.load("800 64px Geist"), document.fonts.load("600 46px SourceSans")
 ]).then(() => {
   syncFrame();
+  buildChapters();
   for (const name of ["seeked", "seeking", "pause", "loadedmetadata", "ended"]) {
     audio.addEventListener(name, syncFrame);
   }
@@ -73,7 +142,8 @@ window.filmReady.catch(e => {
   message.textContent = "The film could not load. " + e.message;
 });
 </script>
-<template id="credits"><pre>Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
+<template id="credits"><pre>Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -1,8 +1,8 @@
 # Rebuild the launch film
 
-Each dot represents one audited paper. The nine rows show the fields. The dots stay in place as the film highlights the 855 papers with an error, the 446 with a serious error and the 97 where an error undermined a main conclusion. The five comparisons that follow use the measurements in the case records. [Ecology](../../docs/cases/500.md) · [Economics](../../docs/cases/22.md) · [Social science](../../docs/cases/164.md) · [Materials science](../../docs/cases/67.md) · [Astronomy](../../docs/cases/154.md)
+The opening uses three bars on a common scale of 1,000 papers. They show the 855 papers with an error, the 446 with a serious error and the 97 where an error undermined a main conclusion. The five comparisons that follow use the measurements in the case records. [Ecology](../../docs/cases/500.md) · [Economics](../../docs/cases/22.md) · [Social science](../../docs/cases/164.md) · [Materials science](../../docs/cases/67.md) · [Astronomy](../../docs/cases/154.md)
 
-The opening estimate of about $7,000, or $7 per paper, covers the original audit, the independent re-audit and their follow-up checks at standard API prices. [Cost calculation](../../docs/review-cost.md)
+The $7,000 estimate covers the original audit, the independent re-audit and their follow-up checks at standard API prices. [Cost calculation](../../docs/review-cost.md)
 
 ## Play the film
 
@@ -18,4 +18,6 @@ python3 src/film/build_film.py data/register.json src/film/narration film-output
 
 The command writes the MP4, a standalone HTML player, a Markdown transcript and WebVTT captions. Use `--chrome` or `--ffmpeg` to specify an executable path. The builder reads the public register, checks the counts and narration, then renders the HTML canvas once per video frame at 24 fps. It decodes the complete MP4 and verifies the frame count. Encoder, browser and font-rendering versions can affect the output bytes. [Published checksums](../../media/checksums.json)
 
-[Player template](player.html) · [Paper counts by field](paper-plot.js) · [Opening and timeline](sequence.js) · [First two cases](case-pair.js) · [Last three cases](case-trio.js) · [Narration script](narration/script.json) · [Caption timing](narration/caption-cues.json) · [Credits](../../NOTICES.md)
+[Player template](player.html) · [Opening chart](paper-plot.js) · [Opening and timeline](sequence.js) · [First two cases](case-pair.js) · [Last three cases](case-trio.js) · [Narration script](narration/script.json) · [Caption timing](narration/caption-cues.json) · [Credits](../../NOTICES.md)
+
+The film prints two spot inks on a cream background and labels each case with the paper’s OpenAlex citation count on 28 November 2026. To regenerate the README chart and five case figures from the published film, run `python3 src/film/export_figures.py` from the repository root.

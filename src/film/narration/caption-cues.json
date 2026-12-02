@@ -2,159 +2,189 @@
   "scenes": [
     [
       {
-        "start": 0.08,
-        "end": 1.833,
+        "start": 0.065,
+        "end": 1.841,
         "text": "We audited 1,000 papers"
       },
       {
-        "start": 1.833,
-        "end": 4.259,
-        "text": "with GPT-6.2 Astra and Sol"
+        "start": 1.841,
+        "end": 4.498,
+        "text": "with GPT-6.2 Astra and Sol."
       },
       {
-        "start": 4.259,
-        "end": 7.708,
-        "text": "for about $7,000 at API prices,"
+        "start": 4.771,
+        "end": 7.496,
+        "text": "The estimated cost was $7,000."
       },
       {
-        "start": 7.708,
-        "end": 9.112,
-        "text": "or $7 per paper."
-      },
-      {
-        "start": 9.362,
-        "end": 12.555,
+        "start": 7.781,
+        "end": 10.939,
         "text": "We found errors in about 85% of the papers."
       },
       {
-        "start": 12.805,
-        "end": 14.645,
+        "start": 11.24,
+        "end": 13.029,
         "text": "Nearly half had a serious error."
       },
       {
-        "start": 14.895,
-        "end": 18.515,
+        "start": 13.343,
+        "end": 16.9,
         "text": "In 97 papers, an error undermined\na main conclusion."
       },
       {
-        "start": 18.765,
-        "end": 20.518,
+        "start": 17.196,
+        "end": 18.903,
         "text": "Here are 5 examples."
       }
     ],
     [
       {
-        "start": 0.045,
-        "end": 1.51,
+        "start": 0.37,
+        "end": 1.589,
         "text": "First, ecology."
       },
       {
-        "start": 1.69,
-        "end": 5.208,
-        "text": "Do sheep outweigh all wild mammals,\nas one paper claims?"
+        "start": 1.827,
+        "end": 4.543,
+        "text": "The paper says sheep outweigh\nall wild mammals."
       },
       {
-        "start": 5.388,
-        "end": 8.434,
-        "text": "Add land and marine mammals in the authors’ own data."
+        "start": 4.758,
+        "end": 6.656,
+        "text": "That works for land mammals alone."
       },
       {
-        "start": 8.614,
-        "end": 11.196,
-        "text": "Wild mammals weigh 61 million tonnes."
+        "start": 6.887,
+        "end": 9.522,
+        "text": "Add marine mammals\nand the paper’s own estimates"
       },
       {
-        "start": 11.376,
-        "end": 13.454,
-        "text": "Sheep weigh 39 million."
+        "start": 9.522,
+        "end": 12.506,
+        "text": "put wild mammals at just over\n60 million tonnes,"
+      },
+      {
+        "start": 12.506,
+        "end": 13.957,
+        "text": "versus 39 for sheep."
       }
     ],
     [
       {
-        "start": 0.045,
-        "end": 2.677,
-        "text": "In economics, the Penn World Table paper said"
+        "start": 0.103,
+        "end": 2.808,
+        "text": "In economics, the Penn World Table paper says"
       },
       {
-        "start": 2.677,
-        "end": 5.84,
-        "text": "a new price survey would leave earlier growth rates unchanged."
+        "start": 2.808,
+        "end": 5.746,
+        "text": "a new price survey leaves\nearlier growth rates unchanged."
       },
       {
-        "start": 6.02,
-        "end": 8.481,
-        "text": "In a three-country test, a price update abroad"
+        "start": 5.973,
+        "end": 9.449,
+        "text": "But its formula uses new surveys\nto revise earlier prices."
       },
       {
-        "start": 8.481,
-        "end": 12.375,
-        "text": "moved one country’s measured growth\nfrom 0 to nearly 20%."
+        "start": 9.672,
+        "end": 11.82,
+        "text": "In our test, a survey in one country"
+      },
+      {
+        "start": 11.82,
+        "end": 13.503,
+        "text": "moved another country’s measured growth"
+      },
+      {
+        "start": 13.503,
+        "end": 15.511,
+        "text": "from 0 to nearly 20%."
       }
     ],
     [
       {
-        "start": 0.045,
-        "end": 3.692,
-        "text": "In social science, researchers estimated that the Chinese government"
+        "start": 0.097,
+        "end": 2.791,
+        "text": "In political science, researchers estimated"
       },
       {
-        "start": 3.692,
-        "end": 7.823,
-        "text": "fabricated 448 million social media posts in one year."
+        "start": 2.791,
+        "end": 5.49,
+        "text": "how many social media posts\nthe Chinese government wrote."
       },
       {
-        "start": 8.003,
-        "end": 11.707,
-        "text": "Use the same provincial internet-user count\nthroughout their calculation,"
+        "start": 5.705,
+        "end": 7.899,
+        "text": "They used two different counts of internet users"
       },
       {
-        "start": 11.707,
-        "end": 14.833,
-        "text": "and the estimate falls to 328 million."
+        "start": 7.899,
+        "end": 9.006,
+        "text": "for the same province."
+      },
+      {
+        "start": 9.221,
+        "end": 11.914,
+        "text": "Using one count consistently\ncuts the national estimate"
+      },
+      {
+        "start": 11.914,
+        "end": 15.026,
+        "text": "from 448 million posts a year"
+      },
+      {
+        "start": 15.026,
+        "end": 17.109,
+        "text": "to 328 million."
       }
     ],
     [
       {
-        "start": 0.045,
-        "end": 2.727,
-        "text": "In materials science, a computer search counted"
+        "start": 0.103,
+        "end": 2.483,
+        "text": "In materials science, the paper reports"
       },
       {
-        "start": 2.727,
-        "end": 5.391,
-        "text": "32 billion possible four-ion combinations."
+        "start": 2.483,
+        "end": 4.979,
+        "text": "over 10 billion four-ion combinations."
       },
       {
-        "start": 5.571,
-        "end": 7.263,
-        "text": "Some appeared several times."
+        "start": 5.229,
+        "end": 8.317,
+        "text": "Its code counted the same four ions\nin the same proportions"
       },
       {
-        "start": 7.443,
-        "end": 11.286,
-        "text": "Counting each combination and ratio once\nleaves fewer than 6 billion."
+        "start": 8.317,
+        "end": 10.293,
+        "text": "again under different sets of elements."
+      },
+      {
+        "start": 10.543,
+        "end": 14.13,
+        "text": "Counting each combination once\nleaves fewer than 6 billion."
       }
     ],
     [
       {
-        "start": 0.045,
-        "end": 2.676,
-        "text": "In astronomy, one comparison favoured a model"
+        "start": 0.091,
+        "end": 1.52,
+        "text": "Finally, astronomy."
       },
       {
-        "start": 2.676,
-        "end": 5.261,
-        "text": "with a distant moon by more than 7,000 to 1."
+        "start": 1.74,
+        "end": 4.971,
+        "text": "One entry in the paper’s table\nmatches an earlier model fit."
       },
       {
-        "start": 5.441,
-        "end": 8.68,
-        "text": "The authors’ final calculations still favoured the moon model,"
+        "start": 5.256,
+        "end": 8.437,
+        "text": "It puts the evidence for a moon\nat over 7,000 to 1."
       },
       {
-        "start": 8.68,
-        "end": 10.502,
-        "text": "but by just 27 to 1."
+        "start": 8.651,
+        "end": 11.9,
+        "text": "The final fit gives 27 to 1\nfor the same comparison."
       }
     ],
     [

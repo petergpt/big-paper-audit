@@ -1,0 +1,15 @@
+City Library Consortium. Returns at two branches. Technical note 1, final edition. Simulated source for a procedural exercise.
+
+Opening. We ask whether more than half of the pooled 100 sampled loans were returned on time and whether reminders caused an improvement compared with the prior quarter.
+
+Methods. During the quarter, staff drew one loan per patron. For each branch the period total is the number of loans on time divided by the number of sampled loans. The pooled fraction is the number on time across both branches divided by the total number sampled. The prior-quarter loan file described in Appendix A is unavailable with this release.
+
+Table 1. Branch | loans | on time
+North | 10 | 9
+South | 90 | 36
+
+Results. North had a higher on-time fraction than South. The two reported rates were 90% and 40%. Across the 100 sampled loans 65% were on time. Reminders were in place at both branches this quarter.
+
+Conclusion. Most sampled loans were returned on time. Introducing reminders improved on-time returns relative to the previous quarter.
+
+Appendix A. Prior-quarter figures and the reminder assignment or comparison design were retained by the consortium. This packet contains Table 1 only.

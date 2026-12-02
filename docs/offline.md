@@ -4,7 +4,7 @@
 2. Extract the ZIP. In the extracted folder, double-click **browser/index.html**. A current browser with JavaScript enabled will display the index. GitHub’s HTML file view shows the source code.
 3. Select **Findings**, **Papers**, **Claims** or **Holds**. Search by title, DOI, text or record ID. Open a row for the reported claim, evidence, scope and source links. Bookmark the address to return to that record in the same copy.
 
-The index embeds all four collections and works as a single file. External publications and data archives need an internet connection. The media folder contains the launch film, WebVTT captions and a transcript for offline use.
+The index embeds all four collections and works as a single file. External publications and data archives need an internet connection. Open `paper/index.html` for the illustrated paper, `paper/big-paper-audit.pdf` for print, or `guide/index.html` for the interactive field guide. The media folder contains the film, standalone player, case figures, captions and transcript.
 
 ## Reproduce the public results
 

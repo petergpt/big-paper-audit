@@ -1,5 +1,8 @@
 "use strict";
 const byId = id => document.getElementById(id);
+// Load the bundled variable font directly from memory, including when opened offline.
+const fontBytes = Uint8Array.from(atob(byId("geist-font").textContent), char => char.charCodeAt(0));
+document.fonts.add(new FontFace("Geist", fontBytes, {weight: "100 900"}));
 const register = JSON.parse(byId("audit-data").textContent);
 const collections = {
   findings: {name: "Finding", status: "Severity", facets: ["issueType", "field", "severity", "impact", "scopeType", "novelty", "links"]},
@@ -413,6 +416,44 @@ function total(type) {
   const n = register[type].length;
   return format(n) + " " + (n === 1 ? collections[type].name.toLowerCase() : type);
 }
+function renderPaperChart() {
+  // Match the edition's paper-counts query. Several findings can refer to one paper.
+  const affected = new Set();
+  const serious = new Set();
+  const central = new Set();
+  for (const finding of register.findings) {
+    if (finding.scopeType !== "publication") continue;
+    affected.add(finding.paperId);
+    if (finding.grade < 5) continue;
+    serious.add(finding.paperId);
+    if (finding.impact !== "weakened" && finding.impact !== "overturned") continue;
+    const paperClaims = claims.get(finding.paperId);
+    if (linkedIds(finding).some(id => paperClaims?.get(id)?.role === "central")) central.add(finding.paperId);
+  }
+
+  const chart = byId("paper-chart");
+  const caption = node("figcaption", "Publication errors across " + total("papers"));
+  caption.id = "paper-chart-title";
+  chart.append(caption);
+  const measures = [
+    [affected.size, "with a publication error", "print-bar"],
+    [serious.size, "with a serious publication error", "print-bar coral"],
+    [central.size, "with an error that undermined a main conclusion", "print-bar red"],
+  ];
+  for (const [count, description, ink] of measures) {
+    const row = node("div", undefined, "paper-measure");
+    const label = node("div", undefined, "measure-label");
+    label.append(node("strong", format(count)), document.createTextNode(" "), node("span", description));
+    const track = node("div", undefined, "measure-track");
+    track.setAttribute("aria-hidden", "true");
+    const mark = node("i", undefined, ink);
+    mark.style.width = (papers.size ? 100 * count / papers.size : 0) + "%";
+    track.append(mark);
+    row.append(label, track);
+    chart.append(row);
+  }
+}
+renderPaperChart();
 byId("overview").textContent = ["papers", "claims", "findings", "holds"].map(total).join(" · ");
 const checked = register.claims.filter(row => row.coverage === "direct" || row.coverage === "partial");
 const differences = checked.filter(row => row.outcome === "discrepancy");
