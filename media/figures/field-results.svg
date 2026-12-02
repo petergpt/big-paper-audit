@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="537" viewBox="0 0 900 537" role="img" aria-labelledby="title desc">
+<title id="title">Papers with a serious publication error</title><desc id="desc">Papers with at least one grade 5–10 publication finding, counted once per paper. Computing, 42 of 112 (37.5%). Earth science, 41 of 114 (36.0%). Ecology, 50 of 113 (44.2%). Economics, 64 of 114 (56.1%). Materials and engineering, 61 of 108 (56.5%). Medicine and health, 21 of 110 (19.1%). Physics and astronomy, 41 of 114 (36.0%). Social science, 61 of 112 (54.5%). Statistics and mathematical methods, 65 of 103 (63.1%). All percentages describe the selected audit roster.</desc>
+<defs><pattern id="ink" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f07962"/><path d="M1 1h.01m3.5 3.5h.01" stroke="#b53a30" stroke-width="1.7" stroke-linecap="round"/></pattern></defs>
+<rect width="900" height="537" fill="#fff1dd"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#253fa2">
+<text x="26" y="46" font-size="36" text-anchor="start" font-weight="700">Papers with a serious publication error</text>
+<text x="26" y="79" font-size="21" text-anchor="start">At least one grade 5–10 finding. Each paper counts once within its field.</text>
+<text x="26" y="123" font-size="18" text-anchor="start" font-weight="700">Field</text>
+<text x="356" y="123" font-size="16" text-anchor="start">0%</text>
+<text x="628" y="123" font-size="16" text-anchor="end">100%</text>
+<text x="708" y="123" font-size="18" text-anchor="end" font-weight="700">Share</text>
+<text x="874" y="123" font-size="18" text-anchor="end" font-weight="700">Affected / audited</text>
+<text x="26" y="162" font-size="18" text-anchor="start">Computing</text>
+<rect x="356" y="148" width="272" height="16" fill="#efdfce"/>
+<rect x="356" y="148" width="102.00" height="16" fill="url(#ink)"/>
+<text x="708" y="162" font-size="20" text-anchor="end" font-weight="700">37.5%</text>
+<text x="874" y="162" font-size="20" text-anchor="end">42 / 112</text>
+<text x="26" y="205" font-size="18" text-anchor="start">Earth science</text>
+<rect x="356" y="191" width="272" height="16" fill="#efdfce"/>
+<rect x="356" y="191" width="97.82" height="16" fill="url(#ink)"/>
+<text x="708" y="205" font-size="20" text-anchor="end" font-weight="700">36.0%</text>
+<text x="874" y="205" font-size="20" text-anchor="end">41 / 114</text>
+<text x="26" y="248" font-size="18" text-anchor="start">Ecology</text>
+<rect x="356" y="234" width="272" height="16" fill="#efdfce"/>
+<rect x="356" y="234" width="120.35" height="16" fill="url(#ink)"/>
+<text x="708" y="248" font-size="20" text-anchor="end" font-weight="700">44.2%</text>
+<text x="874" y="248" font-size="20" text-anchor="end">50 / 113</text>
+<text x="26" y="291" font-size="18" text-anchor="start">Economics</text>
+<rect x="356" y="277" width="272" height="16" fill="#efdfce"/>
+<rect x="356" y="277" width="152.70" height="16" fill="url(#ink)"/>
+<text x="708" y="291" font-size="20" text-anchor="end" font-weight="700">56.1%</text>
+<text x="874" y="291" font-size="20" text-anchor="end">64 / 114</text>
+<text x="26" y="334" font-size="18" text-anchor="start">Materials and engineering</text>
+<rect x="356" y="320" width="272" height="16" fill="#efdfce"/>
+<rect x="356" y="320" width="153.63" height="16" fill="url(#ink)"/>
+<text x="708" y="334" font-size="20" text-anchor="end" font-weight="700">56.5%</text>
+<text x="874" y="334" font-size="20" text-anchor="end">61 / 108</text>
+<text x="26" y="377" font-size="18" text-anchor="start">Medicine and health</text>
+<rect x="356" y="363" width="272" height="16" fill="#efdfce"/>
+<rect x="356" y="363" width="51.93" height="16" fill="url(#ink)"/>
+<text x="708" y="377" font-size="20" text-anchor="end" font-weight="700">19.1%</text>
+<text x="874" y="377" font-size="20" text-anchor="end">21 / 110</text>
+<text x="26" y="420" font-size="18" text-anchor="start">Physics and astronomy</text>
+<rect x="356" y="406" width="272" height="16" fill="#efdfce"/>
+<rect x="356" y="406" width="97.82" height="16" fill="url(#ink)"/>
+<text x="708" y="420" font-size="20" text-anchor="end" font-weight="700">36.0%</text>
+<text x="874" y="420" font-size="20" text-anchor="end">41 / 114</text>
+<text x="26" y="463" font-size="18" text-anchor="start">Social science</text>
+<rect x="356" y="449" width="272" height="16" fill="#efdfce"/>
+<rect x="356" y="449" width="148.14" height="16" fill="url(#ink)"/>
+<text x="708" y="463" font-size="20" text-anchor="end" font-weight="700">54.5%</text>
+<text x="874" y="463" font-size="20" text-anchor="end">61 / 112</text>
+<text x="26" y="506" font-size="18" text-anchor="start">Statistics and mathematical methods</text>
+<rect x="356" y="492" width="272" height="16" fill="#efdfce"/>
+<rect x="356" y="492" width="171.65" height="16" fill="url(#ink)"/>
+<text x="708" y="506" font-size="20" text-anchor="end" font-weight="700">63.1%</text>
+<text x="874" y="506" font-size="20" text-anchor="end">65 / 103</text>
+</g></svg>

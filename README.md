@@ -2,7 +2,7 @@
 
 **We audited 1,000 papers with GPT-6.2 Astra and Sol for an estimated $7,000.** 855 had errors. Of those, 446 had a material or critical error. In 97, an error undermined a main conclusion.
 
-[Read Big Paper Audit (PDF)](paper/big-paper-audit.pdf) · [Download the illustrated paper (HTML)](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/paper/index.html) · [Watch the film](media/launch.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/launch.html) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt)
+[Read Big Paper Audit (PDF)](paper/big-paper-audit.pdf) · [Download the illustrated paper (HTML)](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/paper/index.html) · [Watch the film](media/launch.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/launch.html) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt) · [Explore the charts](#the-audit-in-charts)
 
 <picture>
   <source media="(max-width: 600px)" srcset="media/figures/audit-overview-mobile.svg">
@@ -16,6 +16,67 @@ Give your agent the illustrated paper and a DOI or file, then ask them to follow
 > Use the Big Paper Audit procedure on this paper. Map its central claims. Pick one that matters and save what would change your mind before testing. Show the source, calculation and what remains open. Mark proposed findings pending independent review.
 
 [Audit a paper or model claim](docs/run-an-audit.md) · [Find papers in a field](docs/find-papers.md) · [Compare two auditing agents](docs/compare-auditing-agents.md)
+
+## The audit in charts
+
+The charts use the same public register as the explorer. Start with the papers by decade and field, then follow their claims and findings. [Open the interactive field guide offline](docs/offline.md)
+
+### Publication decade
+
+<picture>
+  <source media="(max-width: 760px)" srcset="media/figures/publication-years-mobile.svg">
+  <img src="media/figures/publication-years.svg" alt="Audited papers by publication decade and highest finding severity. The largest cohorts are the 2010s with 305 papers and the 2000s with 207.">
+</picture>
+
+The papers span 1805–2025. The 2000s and 2010s contribute 512 of the 1,000 papers. Each paper appears once, grouped by its highest accepted finding across the publication, associated releases and downstream uses. Five early decades have only one paper each.
+
+<details>
+<summary>See every publication year, 1805–2025</summary>
+
+<picture>
+  <source media="(max-width: 760px)" srcset="media/figures/publication-by-year-mobile.svg">
+  <img src="media/figures/publication-by-year.svg" alt="Annual counts for all 221 calendar years. The roster includes papers from 103 distinct years, with a peak of 44 papers published in 2020.">
+</picture>
+
+The roster contains papers from 103 distinct years. Counts measure the papers selected for this audit.
+
+</details>
+
+### Research field
+
+<picture>
+  <source media="(max-width: 760px)" srcset="media/figures/field-results-mobile.svg">
+  <img src="media/figures/field-results.svg" alt="Papers with a serious publication finding out of all audited papers in each field. Counts range from 21 of 110 in medicine and health to 65 of 103 in statistics and mathematical methods.">
+</picture>
+
+How many papers in each field had a material or critical finding **in the publication itself**? The chart shows the count and denominator for each field. Selection and access to evidence varied across fields, so the percentages describe this roster.
+
+### Claim coverage
+
+<picture>
+  <source media="(max-width: 760px)" srcset="media/figures/claim-coverage-mobile.svg">
+  <img src="media/figures/claim-coverage.svg" alt="Direct, partial and blocked checks by claim role. Direct checks covered 40.3% of central claims, 51.9% of key supporting claims and 54.5% of supplementary claims.">
+</picture>
+
+Of 7,733 central claims, 3,113 received a direct check, 4,607 received a partial check, and 13 were blocked. A direct check decides the claim at its stated scope. A partial check reaches one component and leaves a specific question open.
+
+### Types of findings
+
+<picture>
+  <source media="(max-width: 760px)" srcset="media/figures/finding-types-mobile.svg">
+  <img src="media/figures/finding-types.svg" alt="Counts and shares for all seven types of findings. Reporting errors and overstated claims account for 72.1% of the 3,764 accepted findings.">
+</picture>
+
+The register contains 3,764 accepted findings across all three scopes. Reporting errors and overstated claims account for 2,714, followed by 438 calculation and code errors. A paper can contribute several findings.
+
+### Severity and citations
+
+<picture>
+  <source media="(max-width: 760px)" srcset="media/figures/severity-citations-mobile.svg">
+  <img src="media/figures/severity-citations.svg" alt="Finding counts by severity and the citation band of the affected paper. In the 10,000-plus citation band, there are 578 local, 171 material and 26 critical findings.">
+</picture>
+
+In the November 2026 OpenAlex snapshot, 16 papers with at least 10,000 citations accounted for 26 critical findings. Each cell counts findings. Multiple findings can belong to the same paper, and papers without a verified citation count have their own row.
 
 ## Five findings from the film
 

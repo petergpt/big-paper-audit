@@ -35,3 +35,7 @@ The published query joins each finding to its claims and counts each paper once 
 Run the second query in the [counting SQL file](paper-counts.sql) against the exported SQLite database. Each row in `claims` represents one claim on one paper. The query counts both rows and distinct paper IDs.
 
 The result is 14,408 checked claims across 1,000 papers, with 1,531 discrepancy outcomes across 681 of those papers. [Register fields](data-dictionary.md) · [Methods and scope](methods.md) · [Edition and digests](../data/edition.json)
+
+## Rebuild the README charts
+
+From the repository root, run `python3 -B src/figures/build.py`. It reads `data/register.json` and writes desktop and mobile SVGs for individual publication years and decades, research field, claim coverage, finding type and severity by citation band to `media/figures/`.

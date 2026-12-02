@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="397" viewBox="0 0 900 397" role="img" aria-labelledby="title desc">
+<title id="title">Types of audit findings</title>
+<desc id="desc">Each of 3,764 accepted findings has one issue type. Reporting errors and overstated claims: 2,714 (72.1%). Calculation and code errors: 438 (11.6%). Study design and statistical analysis errors: 242 (6.4%). Data and sample errors: 142 (3.8%). Proof gaps and model limits: 140 (3.7%). Measurement and classification errors: 70 (1.9%). Unexplained differences from reported results: 18 (0.5%).</desc>
+<defs><pattern id="ink" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#253fa2"/><circle cx="2" cy="2" r=".8" fill="#fff1dd"/><circle cx="5.5" cy="5.5" r=".8" fill="#fff1dd"/></pattern></defs>
+<rect width="900" height="397" fill="#fff1dd"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#253fa2">
+<text x="30" y="48" font-size="35" font-weight="bold">Types of audit findings</text>
+<text x="30" y="77" font-size="20">3,764 accepted findings across publications, releases and downstream uses.</text>
+<g font-size="16" font-weight="bold"><text x="30" y="110">Issue type</text><text x="447" y="110">Share of all findings</text><text x="775" y="110" text-anchor="end">Findings</text><text x="870" y="110" text-anchor="end">Share</text></g>
+<path d="M30 120h840" stroke="#253fa2" stroke-opacity=".4"/>
+<text x="30" y="145" font-size="18">Reporting errors and overstated claims</text>
+<text x="775" y="145" text-anchor="end" font-size="20" font-weight="bold">2,714</text>
+<text x="870" y="145" text-anchor="end" font-size="19">72.1%</text>
+<rect x="447" y="132" width="235" height="10" fill="#ede0cc"/>
+<rect x="447" y="132" width="169.445" height="10" fill="url(#ink)"/>
+<text x="30" y="183" font-size="18">Calculation and code errors</text>
+<text x="775" y="183" text-anchor="end" font-size="20" font-weight="bold">438</text>
+<text x="870" y="183" text-anchor="end" font-size="19">11.6%</text>
+<rect x="447" y="170" width="235" height="10" fill="#ede0cc"/>
+<rect x="447" y="170" width="27.346" height="10" fill="url(#ink)"/>
+<text x="30" y="221" font-size="18">Study design and statistical analysis errors</text>
+<text x="775" y="221" text-anchor="end" font-size="20" font-weight="bold">242</text>
+<text x="870" y="221" text-anchor="end" font-size="19">6.4%</text>
+<rect x="447" y="208" width="235" height="10" fill="#ede0cc"/>
+<rect x="447" y="208" width="15.109" height="10" fill="url(#ink)"/>
+<text x="30" y="259" font-size="18">Data and sample errors</text>
+<text x="775" y="259" text-anchor="end" font-size="20" font-weight="bold">142</text>
+<text x="870" y="259" text-anchor="end" font-size="19">3.8%</text>
+<rect x="447" y="246" width="235" height="10" fill="#ede0cc"/>
+<rect x="447" y="246" width="8.866" height="10" fill="url(#ink)"/>
+<text x="30" y="297" font-size="18">Proof gaps and model limits</text>
+<text x="775" y="297" text-anchor="end" font-size="20" font-weight="bold">140</text>
+<text x="870" y="297" text-anchor="end" font-size="19">3.7%</text>
+<rect x="447" y="284" width="235" height="10" fill="#ede0cc"/>
+<rect x="447" y="284" width="8.741" height="10" fill="url(#ink)"/>
+<text x="30" y="335" font-size="18">Measurement and classification errors</text>
+<text x="775" y="335" text-anchor="end" font-size="20" font-weight="bold">70</text>
+<text x="870" y="335" text-anchor="end" font-size="19">1.9%</text>
+<rect x="447" y="322" width="235" height="10" fill="#ede0cc"/>
+<rect x="447" y="322" width="4.370" height="10" fill="url(#ink)"/>
+<text x="30" y="373" font-size="18">Unexplained differences from reported results</text>
+<text x="775" y="373" text-anchor="end" font-size="20" font-weight="bold">18</text>
+<text x="870" y="373" text-anchor="end" font-size="19">0.5%</text>
+<rect x="447" y="360" width="235" height="10" fill="#ede0cc"/>
+<rect x="447" y="360" width="1.124" height="10" fill="url(#ink)"/>
+</g></svg>

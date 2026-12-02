@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="417" viewBox="0 0 900 417" role="img" aria-labelledby="title desc">
+<title id="title">How far did checks go?</title>
+<desc id="desc">Central claims: 3,113 direct, 4,607 partial, 13 blocked. Key support: 2,392 direct, 2,158 partial, 60 blocked. Supplementary: 1,199 direct, 939 partial, 60 blocked. Each bar gives the share within that claim role.</desc>
+<defs>
+<pattern id="direct" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#253fa2"/><path d="M2 2h.01m4 4h.01" stroke="#fff1dd" stroke-width="2" stroke-linecap="round"/></pattern>
+<pattern id="partial" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f07962"/><path d="M2 2h.01m4 4h.01" stroke="#b53a30" stroke-width="2" stroke-linecap="round"/></pattern>
+<pattern id="blocked" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#b53a30"/><path d="M2 2h.01m4 4h.01" stroke="#fff1dd" stroke-width="2" stroke-linecap="round"/></pattern>
+</defs>
+<rect width="900" height="417" fill="#fff1dd"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#253fa2">
+<text x="32" y="54" font-size="40" font-weight="700">How far did checks go?</text>
+<text x="32" y="88" font-size="22">14,541 mapped claims · Share within role</text>
+<text x="32" y="136" font-size="26" font-weight="700">Central claims</text>
+<text x="868" y="136" font-size="21" text-anchor="end">7,733 claims</text>
+<rect x="32.000" y="146" width="336.541" height="20" fill="url(#direct)"/>
+<rect x="32" y="179" width="8" height="8" fill="#253fa2"/>
+<text x="44" y="189" font-size="21">3,113 direct</text>
+<rect x="368.541" y="146" width="498.054" height="20" fill="url(#partial)"/>
+<rect x="327" y="179" width="8" height="8" fill="#f07962"/>
+<text x="339" y="189" font-size="21">4,607 partial</text>
+<rect x="866.595" y="146" width="1.405" height="20" fill="url(#blocked)"/>
+<rect x="622" y="179" width="8" height="8" fill="#b53a30"/>
+<text x="634" y="189" font-size="21">13 blocked</text>
+<text x="32" y="239" font-size="26" font-weight="700">Key support</text>
+<text x="868" y="239" font-size="21" text-anchor="end">4,610 claims</text>
+<rect x="32.000" y="249" width="433.777" height="20" fill="url(#direct)"/>
+<rect x="32" y="282" width="8" height="8" fill="#253fa2"/>
+<text x="44" y="292" font-size="21">2,392 direct</text>
+<rect x="465.777" y="249" width="391.342" height="20" fill="url(#partial)"/>
+<rect x="327" y="282" width="8" height="8" fill="#f07962"/>
+<text x="339" y="292" font-size="21">2,158 partial</text>
+<rect x="857.119" y="249" width="10.881" height="20" fill="url(#blocked)"/>
+<rect x="622" y="282" width="8" height="8" fill="#b53a30"/>
+<text x="634" y="292" font-size="21">60 blocked</text>
+<text x="32" y="342" font-size="26" font-weight="700">Supplementary</text>
+<text x="868" y="342" font-size="21" text-anchor="end">2,198 claims</text>
+<rect x="32.000" y="352" width="456.035" height="20" fill="url(#direct)"/>
+<rect x="32" y="385" width="8" height="8" fill="#253fa2"/>
+<text x="44" y="395" font-size="21">1,199 direct</text>
+<rect x="488.035" y="352" width="357.145" height="20" fill="url(#partial)"/>
+<rect x="327" y="385" width="8" height="8" fill="#f07962"/>
+<text x="339" y="395" font-size="21">939 partial</text>
+<rect x="845.179" y="352" width="22.821" height="20" fill="url(#blocked)"/>
+<rect x="622" y="385" width="8" height="8" fill="#b53a30"/>
+<text x="634" y="395" font-size="21">60 blocked</text>
+</g></svg>

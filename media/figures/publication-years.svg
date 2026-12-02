@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="656" viewBox="0 0 900 656" role="img" aria-labelledby="title desc">
+<title id="title">When were the papers published?</title><desc id="desc">Each decade totals the selected papers, grouped by their highest accepted finding across publications, releases and downstream use. All bars use the same paper-count scale. 1800s, 1 papers: 0 no finding, 1 local, 0 material, 0 critical. 1850s, 1 papers: 0 no finding, 0 local, 1 material, 0 critical. 1870s, 1 papers: 0 no finding, 1 local, 0 material, 0 critical. 1880s, 1 papers: 0 no finding, 1 local, 0 material, 0 critical. 1900s, 1 papers: 0 no finding, 1 local, 0 material, 0 critical. 1910s, 4 papers: 0 no finding, 3 local, 1 material, 0 critical. 1920s, 10 papers: 0 no finding, 4 local, 3 material, 3 critical. 1930s, 9 papers: 1 no finding, 4 local, 3 material, 1 critical. 1940s, 17 papers: 3 no finding, 10 local, 4 material, 0 critical. 1950s, 41 papers: 6 no finding, 14 local, 20 material, 1 critical. 1960s, 45 papers: 12 no finding, 16 local, 14 material, 3 critical. 1970s, 61 papers: 7 no finding, 28 local, 20 material, 6 critical. 1980s, 70 papers: 12 no finding, 37 local, 18 material, 3 critical. 1990s, 123 papers: 21 no finding, 48 local, 39 material, 15 critical. 2000s, 207 papers: 25 no finding, 79 local, 88 material, 15 critical. 2010s, 305 papers: 24 no finding, 108 local, 146 material, 27 critical. 2020s, 103 papers: 7 no finding, 29 local, 62 material, 5 critical.</desc>
+<defs>
+<pattern id="band0" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#c5c8da"/><circle cx="2" cy="2" r=".9" fill="#253fa2"/></pattern>
+<pattern id="band1" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#253fa2"/><circle cx="2" cy="2" r=".9" fill="#fff1dd"/></pattern>
+<pattern id="band2" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f07962"/><circle cx="2" cy="2" r=".9" fill="#b53a30"/></pattern>
+<pattern id="band3" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#b53a30"/><circle cx="2" cy="2" r=".9" fill="#fff1dd"/></pattern>
+</defs>
+<rect width="900" height="656" fill="#fff1dd"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#253fa2">
+<text x="32" y="46" font-size="36" text-anchor="start" font-weight="700">When were the papers published?</text>
+<text x="32" y="79" font-size="21" text-anchor="start">Audited papers by decade and highest accepted finding across all scopes.</text>
+<text x="32" y="123" font-size="17" text-anchor="start" font-weight="700">Decade</text>
+<text x="143" y="123" font-size="17" text-anchor="start">Number of papers</text>
+<rect x="500" y="99" width="28" height="5" fill="url(#band0)"/>
+<text x="528" y="123" font-size="16" text-anchor="end">No finding</text>
+<rect x="575" y="99" width="28" height="5" fill="url(#band1)"/>
+<text x="603" y="123" font-size="16" text-anchor="end">Local</text>
+<rect x="657" y="99" width="28" height="5" fill="url(#band2)"/>
+<text x="685" y="123" font-size="16" text-anchor="end">Material</text>
+<rect x="741" y="99" width="28" height="5" fill="url(#band3)"/>
+<text x="769" y="123" font-size="16" text-anchor="end">Critical</text>
+<text x="868" y="123" font-size="17" text-anchor="end" font-weight="700">Papers</text>
+<path d="M32 134 H868" stroke="#253fa2" opacity=".4"/>
+<text x="32" y="154" font-size="17" text-anchor="start">1800s</text>
+<rect x="143.000" y="142" width="1.033" height="13" fill="url(#band1)"/>
+<text x="528" y="154" font-size="17" text-anchor="end">0</text>
+<text x="603" y="154" font-size="17" text-anchor="end">1</text>
+<text x="685" y="154" font-size="17" text-anchor="end">0</text>
+<text x="769" y="154" font-size="17" text-anchor="end">0</text>
+<text x="868" y="154" font-size="18" text-anchor="end" font-weight="700">1</text>
+<text x="32" y="182" font-size="17" text-anchor="start">1850s</text>
+<rect x="143.000" y="170" width="1.033" height="13" fill="url(#band2)"/>
+<text x="528" y="182" font-size="17" text-anchor="end">0</text>
+<text x="603" y="182" font-size="17" text-anchor="end">0</text>
+<text x="685" y="182" font-size="17" text-anchor="end">1</text>
+<text x="769" y="182" font-size="17" text-anchor="end">0</text>
+<text x="868" y="182" font-size="18" text-anchor="end" font-weight="700">1</text>
+<text x="32" y="210" font-size="17" text-anchor="start">1870s</text>
+<rect x="143.000" y="198" width="1.033" height="13" fill="url(#band1)"/>
+<text x="528" y="210" font-size="17" text-anchor="end">0</text>
+<text x="603" y="210" font-size="17" text-anchor="end">1</text>
+<text x="685" y="210" font-size="17" text-anchor="end">0</text>
+<text x="769" y="210" font-size="17" text-anchor="end">0</text>
+<text x="868" y="210" font-size="18" text-anchor="end" font-weight="700">1</text>
+<text x="32" y="238" font-size="17" text-anchor="start">1880s</text>
+<rect x="143.000" y="226" width="1.033" height="13" fill="url(#band1)"/>
+<text x="528" y="238" font-size="17" text-anchor="end">0</text>
+<text x="603" y="238" font-size="17" text-anchor="end">1</text>
+<text x="685" y="238" font-size="17" text-anchor="end">0</text>
+<text x="769" y="238" font-size="17" text-anchor="end">0</text>
+<text x="868" y="238" font-size="18" text-anchor="end" font-weight="700">1</text>
+<text x="32" y="266" font-size="17" text-anchor="start">1900s</text>
+<rect x="143.000" y="254" width="1.033" height="13" fill="url(#band1)"/>
+<text x="528" y="266" font-size="17" text-anchor="end">0</text>
+<text x="603" y="266" font-size="17" text-anchor="end">1</text>
+<text x="685" y="266" font-size="17" text-anchor="end">0</text>
+<text x="769" y="266" font-size="17" text-anchor="end">0</text>
+<text x="868" y="266" font-size="18" text-anchor="end" font-weight="700">1</text>
+<text x="32" y="294" font-size="17" text-anchor="start">1910s</text>
+<rect x="143.000" y="282" width="3.098" height="13" fill="url(#band1)"/>
+<rect x="146.098" y="282" width="1.033" height="13" fill="url(#band2)"/>
+<text x="528" y="294" font-size="17" text-anchor="end">0</text>
+<text x="603" y="294" font-size="17" text-anchor="end">3</text>
+<text x="685" y="294" font-size="17" text-anchor="end">1</text>
+<text x="769" y="294" font-size="17" text-anchor="end">0</text>
+<text x="868" y="294" font-size="18" text-anchor="end" font-weight="700">4</text>
+<text x="32" y="322" font-size="17" text-anchor="start">1920s</text>
+<rect x="143.000" y="310" width="4.131" height="13" fill="url(#band1)"/>
+<rect x="147.131" y="310" width="3.098" height="13" fill="url(#band2)"/>
+<rect x="150.230" y="310" width="3.098" height="13" fill="url(#band3)"/>
+<text x="528" y="322" font-size="17" text-anchor="end">0</text>
+<text x="603" y="322" font-size="17" text-anchor="end">4</text>
+<text x="685" y="322" font-size="17" text-anchor="end">3</text>
+<text x="769" y="322" font-size="17" text-anchor="end">3</text>
+<text x="868" y="322" font-size="18" text-anchor="end" font-weight="700">10</text>
+<text x="32" y="350" font-size="17" text-anchor="start">1930s</text>
+<rect x="143.000" y="338" width="1.033" height="13" fill="url(#band0)"/>
+<rect x="144.033" y="338" width="4.131" height="13" fill="url(#band1)"/>
+<rect x="148.164" y="338" width="3.098" height="13" fill="url(#band2)"/>
+<rect x="151.262" y="338" width="1.033" height="13" fill="url(#band3)"/>
+<text x="528" y="350" font-size="17" text-anchor="end">1</text>
+<text x="603" y="350" font-size="17" text-anchor="end">4</text>
+<text x="685" y="350" font-size="17" text-anchor="end">3</text>
+<text x="769" y="350" font-size="17" text-anchor="end">1</text>
+<text x="868" y="350" font-size="18" text-anchor="end" font-weight="700">9</text>
+<text x="32" y="378" font-size="17" text-anchor="start">1940s</text>
+<rect x="143.000" y="366" width="3.098" height="13" fill="url(#band0)"/>
+<rect x="146.098" y="366" width="10.328" height="13" fill="url(#band1)"/>
+<rect x="156.426" y="366" width="4.131" height="13" fill="url(#band2)"/>
+<text x="528" y="378" font-size="17" text-anchor="end">3</text>
+<text x="603" y="378" font-size="17" text-anchor="end">10</text>
+<text x="685" y="378" font-size="17" text-anchor="end">4</text>
+<text x="769" y="378" font-size="17" text-anchor="end">0</text>
+<text x="868" y="378" font-size="18" text-anchor="end" font-weight="700">17</text>
+<text x="32" y="406" font-size="17" text-anchor="start">1950s</text>
+<rect x="143.000" y="394" width="6.197" height="13" fill="url(#band0)"/>
+<rect x="149.197" y="394" width="14.459" height="13" fill="url(#band1)"/>
+<rect x="163.656" y="394" width="20.656" height="13" fill="url(#band2)"/>
+<rect x="184.311" y="394" width="1.033" height="13" fill="url(#band3)"/>
+<text x="528" y="406" font-size="17" text-anchor="end">6</text>
+<text x="603" y="406" font-size="17" text-anchor="end">14</text>
+<text x="685" y="406" font-size="17" text-anchor="end">20</text>
+<text x="769" y="406" font-size="17" text-anchor="end">1</text>
+<text x="868" y="406" font-size="18" text-anchor="end" font-weight="700">41</text>
+<text x="32" y="434" font-size="17" text-anchor="start">1960s</text>
+<rect x="143.000" y="422" width="12.393" height="13" fill="url(#band0)"/>
+<rect x="155.393" y="422" width="16.525" height="13" fill="url(#band1)"/>
+<rect x="171.918" y="422" width="14.459" height="13" fill="url(#band2)"/>
+<rect x="186.377" y="422" width="3.098" height="13" fill="url(#band3)"/>
+<text x="528" y="434" font-size="17" text-anchor="end">12</text>
+<text x="603" y="434" font-size="17" text-anchor="end">16</text>
+<text x="685" y="434" font-size="17" text-anchor="end">14</text>
+<text x="769" y="434" font-size="17" text-anchor="end">3</text>
+<text x="868" y="434" font-size="18" text-anchor="end" font-weight="700">45</text>
+<text x="32" y="462" font-size="17" text-anchor="start">1970s</text>
+<rect x="143.000" y="450" width="7.230" height="13" fill="url(#band0)"/>
+<rect x="150.230" y="450" width="28.918" height="13" fill="url(#band1)"/>
+<rect x="179.148" y="450" width="20.656" height="13" fill="url(#band2)"/>
+<rect x="199.803" y="450" width="6.197" height="13" fill="url(#band3)"/>
+<text x="528" y="462" font-size="17" text-anchor="end">7</text>
+<text x="603" y="462" font-size="17" text-anchor="end">28</text>
+<text x="685" y="462" font-size="17" text-anchor="end">20</text>
+<text x="769" y="462" font-size="17" text-anchor="end">6</text>
+<text x="868" y="462" font-size="18" text-anchor="end" font-weight="700">61</text>
+<text x="32" y="490" font-size="17" text-anchor="start">1980s</text>
+<rect x="143.000" y="478" width="12.393" height="13" fill="url(#band0)"/>
+<rect x="155.393" y="478" width="38.213" height="13" fill="url(#band1)"/>
+<rect x="193.607" y="478" width="18.590" height="13" fill="url(#band2)"/>
+<rect x="212.197" y="478" width="3.098" height="13" fill="url(#band3)"/>
+<text x="528" y="490" font-size="17" text-anchor="end">12</text>
+<text x="603" y="490" font-size="17" text-anchor="end">37</text>
+<text x="685" y="490" font-size="17" text-anchor="end">18</text>
+<text x="769" y="490" font-size="17" text-anchor="end">3</text>
+<text x="868" y="490" font-size="18" text-anchor="end" font-weight="700">70</text>
+<text x="32" y="518" font-size="17" text-anchor="start">1990s</text>
+<rect x="143.000" y="506" width="21.689" height="13" fill="url(#band0)"/>
+<rect x="164.689" y="506" width="49.574" height="13" fill="url(#band1)"/>
+<rect x="214.262" y="506" width="40.279" height="13" fill="url(#band2)"/>
+<rect x="254.541" y="506" width="15.492" height="13" fill="url(#band3)"/>
+<text x="528" y="518" font-size="17" text-anchor="end">21</text>
+<text x="603" y="518" font-size="17" text-anchor="end">48</text>
+<text x="685" y="518" font-size="17" text-anchor="end">39</text>
+<text x="769" y="518" font-size="17" text-anchor="end">15</text>
+<text x="868" y="518" font-size="18" text-anchor="end" font-weight="700">123</text>
+<text x="32" y="546" font-size="17" text-anchor="start">2000s</text>
+<rect x="143.000" y="534" width="25.820" height="13" fill="url(#band0)"/>
+<rect x="168.820" y="534" width="81.590" height="13" fill="url(#band1)"/>
+<rect x="250.410" y="534" width="90.885" height="13" fill="url(#band2)"/>
+<rect x="341.295" y="534" width="15.492" height="13" fill="url(#band3)"/>
+<text x="528" y="546" font-size="17" text-anchor="end">25</text>
+<text x="603" y="546" font-size="17" text-anchor="end">79</text>
+<text x="685" y="546" font-size="17" text-anchor="end">88</text>
+<text x="769" y="546" font-size="17" text-anchor="end">15</text>
+<text x="868" y="546" font-size="18" text-anchor="end" font-weight="700">207</text>
+<text x="32" y="574" font-size="17" text-anchor="start">2010s</text>
+<rect x="143.000" y="562" width="24.787" height="13" fill="url(#band0)"/>
+<rect x="167.787" y="562" width="111.541" height="13" fill="url(#band1)"/>
+<rect x="279.328" y="562" width="150.787" height="13" fill="url(#band2)"/>
+<rect x="430.115" y="562" width="27.885" height="13" fill="url(#band3)"/>
+<text x="528" y="574" font-size="17" text-anchor="end">24</text>
+<text x="603" y="574" font-size="17" text-anchor="end">108</text>
+<text x="685" y="574" font-size="17" text-anchor="end">146</text>
+<text x="769" y="574" font-size="17" text-anchor="end">27</text>
+<text x="868" y="574" font-size="18" text-anchor="end" font-weight="700">305</text>
+<text x="32" y="602" font-size="17" text-anchor="start">2020s</text>
+<rect x="143.000" y="590" width="7.230" height="13" fill="url(#band0)"/>
+<rect x="150.230" y="590" width="29.951" height="13" fill="url(#band1)"/>
+<rect x="180.180" y="590" width="64.033" height="13" fill="url(#band2)"/>
+<rect x="244.213" y="590" width="5.164" height="13" fill="url(#band3)"/>
+<text x="528" y="602" font-size="17" text-anchor="end">7</text>
+<text x="603" y="602" font-size="17" text-anchor="end">29</text>
+<text x="685" y="602" font-size="17" text-anchor="end">62</text>
+<text x="769" y="602" font-size="17" text-anchor="end">5</text>
+<text x="868" y="602" font-size="18" text-anchor="end" font-weight="700">103</text>
+<text x="32" y="641" font-size="17" text-anchor="start">Only decades in the roster are shown.</text>
+</g></svg>
