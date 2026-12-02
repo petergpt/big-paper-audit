@@ -87,7 +87,10 @@ function makeSequence(data) {
       ctx.fillRect(x, y - 9 * (1 - p), 8, 6.3);
     }
     ctx.globalAlpha = 1;
-    M.text(ctx, "GPT-6.2 Astra produced over 10 million output tokens", 65, 376, 40, {color: ink, weight: 510});
+    const cost = "About $7 per paper";
+    M.text(ctx, cost, 64, 383, 59, {color: ink, weight: 560});
+    const afterCost = 64 + ctx.measureText(cost).width + 17;
+    M.text(ctx, "at API prices", afterCost, 383, 41, {color: muted, weight: 500});
     M.text(ctx, "github.com/petergpt/big-paper-audit", 62, 480, 51, {weight: 560});
   }
   function draw(ctx, i, t, scene) {

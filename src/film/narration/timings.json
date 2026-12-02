@@ -1,9 +1,9 @@
 {
   "voice_id": "en_GB-alba-medium",
-  "script_sha256": "d3d28527eeace1518eaa52522a6a16d0daf449db4adf298e2a52889cdfb217e5",
+  "script_sha256": "f1238ed9f1be0d29601b36a58d28f3057ad4a91c81dd40145043ae906e32da59",
   "sample_rate_hz": 22050,
   "channels": 1,
-  "total_seconds": 91.967891,
+  "total_seconds": 91.155193,
   "scenes": [
     {
       "file": "01.wav",
@@ -163,22 +163,22 @@
     },
     {
       "file": "07.wav",
-      "text": "GPT-6.2 Astra produced more than ten million tokens of output during the independent review. Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
-      "sha256": "bc7015f48d9602100044a1c4f7df8a8f9fd460e66911467f8f631de9af6f9f52",
-      "frames": 267924,
-      "duration_seconds": 12.150748,
+      "text": "At API prices, that’s about seven thousand dollars, or seven dollars per paper. Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
+      "sha256": "be77d44fa643342afee9e84564e18401e495732530e5d97b970717d936fe14cd",
+      "frames": 250004,
+      "duration_seconds": 11.33805,
       "start_seconds": 79.817143,
-      "end_seconds": 91.967891,
+      "end_seconds": 91.155193,
       "sentence_cues": [
         {
-          "text": "GPT-6.2 Astra produced more than ten million tokens of output during the independent review.",
+          "text": "At API prices, that’s about seven thousand dollars, or seven dollars per paper.",
           "start_seconds": 0.044989,
-          "end_seconds": 5.826757
+          "end_seconds": 5.014059
         },
         {
           "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",
-          "start_seconds": 6.171746,
-          "end_seconds": 12.070748
+          "start_seconds": 5.359048,
+          "end_seconds": 11.25805
         }
       ]
     }

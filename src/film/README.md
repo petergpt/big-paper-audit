@@ -2,6 +2,8 @@
 
 The bar represents all 1,000 audited papers. It starts with the 97 where a material or critical error weakened or overturned a main claim, expands to the 446 with a material or critical publication error, then to the 855 with any publication error. The narration rounds the two broader shares. The five comparisons that follow use the measurements in the case records. [Ecology](../../docs/cases/500.md) · [Economics](../../docs/cases/22.md) · [Social science](../../docs/cases/164.md) · [Materials science](../../docs/cases/67.md) · [Astronomy](../../docs/cases/154.md)
 
+The closing estimate of about $7 per paper covers the original audit, the independent re-audit and their follow-up checks at standard API prices. [Cost calculation](../../docs/review-cost.md)
+
 ## Play the film
 
 Open the MP4 in a video player, or download the HTML file and open it in a browser. The HTML plays offline and includes the narration, fonts, graphics and subtitles. Its audio controls play, pause and seek through the animation. [MP4](../../media/launch.mp4) · [Standalone HTML](../../media/launch.html) · [Transcript](../../media/transcript.md) · [WebVTT captions](../../media/launch.vtt)

@@ -6,7 +6,7 @@ The original audit used GPT-6.2 Sol and GPT-6.2 Astra. GPT-6.2 Astra then indepe
 
 Only specific documented disagreements that could change a finding, its attribution or the reach of a test were checked during the merge. The editors did not repeat the 1,000-paper audit or independently confirm every finding. A record can describe an independent check when the evidence identifies the exact proposition tested, the source used and what the check found.
 
-The recorded scientific work across both audits and follow-up checks cost an estimated $6,986 at Standard API rates. [Audit cost and token counts](review-cost.md)
+At standard API prices, the recorded Sol and Astra reviews and follow-up checks would cost $6,986 across 1,000 papers, or $6.99 per paper. [Audit cost and token counts](review-cost.md)
 
 ## How we counted papers
 

@@ -149,19 +149,19 @@
     ],
     [
       {
-        "text": "GPT-6.2 Astra produced more than 10 million tokens\nof output during the independent review.",
+        "text": "At API prices, that’s about $7,000, or $7 per paper.",
         "start": 0.045,
-        "end": 5.827
+        "end": 5.014
       },
       {
         "text": "Explore all 1,000 papers",
-        "start": 6.172,
-        "end": 8.299
+        "start": 5.359,
+        "end": 7.486
       },
       {
         "text": "and the evidence behind each finding\nin Big Paper Audit on GitHub.",
-        "start": 8.299,
-        "end": 12.071
+        "start": 7.486,
+        "end": 11.258
       }
     ]
   ]

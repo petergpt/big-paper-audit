@@ -19,6 +19,6 @@ In materials science, a computer search counted thirty-two billion possible four
 In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one. The authors' final calculations still favoured the moon model, but by just twenty-seven to one.
 
 **00:01:29 · Explore the audit**
-GPT-6.2 Astra produced more than ten million tokens of output during the independent review. Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.
+At API prices, that’s about seven thousand dollars, or seven dollars per paper. Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.
 
 https://github.com/petergpt/big-paper-audit

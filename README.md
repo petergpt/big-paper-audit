@@ -18,7 +18,7 @@
 
 We found 3,348 publication errors in 855 papers. Of these, 873 were material or critical, affecting 446 papers. [Reproduce the counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
 
-The scientific reviews cost an estimated **$6,986 at Standard API rates**, about **$7 per paper**, including the original Sol audit and the independent Astra re-audit. [Cost breakdown](docs/review-cost.md)
+At API prices, the Sol and Astra reviews would cost **about $7,000 for 1,000 papers**, or **$7 per paper**. [Cost breakdown](docs/review-cost.md)
 
 [Open the findings browser offline](docs/offline.md) · [Find the original sources](docs/sources.md) · [Download the public register](data/register.json) · [Read the data dictionary](docs/data-dictionary.md)
 
