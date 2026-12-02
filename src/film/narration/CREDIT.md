@@ -4,6 +4,6 @@ Synthetic narration with Piper’s Scottish female voice `en_GB-alba-medium`, ba
 
 The selected Piper weights were fine-tuned from the medium US English Lessac base. Model revision `b4e358ffcb232591bf73a540e70f7de528e4174a`, ONNX SHA-256 `401369c4a81d09fdd86c32c5c864440811dbdcc66466cde2d64f7133a66ad03b`. [Pinned model card](https://huggingface.co/rhasspy/piper-voices/blob/b4e358ffcb232591bf73a540e70f7de528e4174a/en/en_GB/alba/medium/MODEL_CARD)
 
-Piper 1.4.2 render settings are length scale 0.96, noise scale 0.60, noise width 0.68 and volume 0.85. Audio format is 22,050 Hz, 16-bit mono PCM. Scene times in `timings.json` use a continuous timeline with the WAVs placed end to end. Sentence cues are relative to the start of each WAV.
+Piper 1.4.2 uses length scale 1.02 for the first sentence and 0.96 for the remaining narration, noise scale 0.60, noise width 0.68 and volume 0.85. Audio format is 22,050 Hz, 16-bit mono PCM. Scene times in `timings.json` use a continuous timeline with the WAVs placed end to end. Sentence cues are relative to the start of each WAV.
 
 The narration script gives the words for each scene. The timing file pairs each scene with its WAV file and gives its sentence timings. The [edited caption cues](caption-cues.json) give the phrase boundaries used for the on-screen subtitles and WebVTT file. [Narration script](script.json) · [Timing file](timings.json)

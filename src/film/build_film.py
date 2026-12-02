@@ -29,7 +29,7 @@ from PIL import ImageFont
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "film-assets"
 CAPTION_FONT = "SourceSans3[wght].ttf"
-SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "paper-world.js", "sequence.js")
+SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "paper-plot.js", "sequence.js")
 FPS = 24
 SCENES = ("The audit", "Ecology", "Economics", "Social science",
           "Materials science", "Astronomy", "Explore the audit")
@@ -51,7 +51,7 @@ def paper_data(register):
     material = {f["paperId"] for f in serious}
     errors = Counter(f["paperId"] for f in publication)
     papers = [
-        {"id": p["id"], "main": p["id"] in main, "serious": p["id"] in material,
+        {"id": p["id"], "field": p["field"], "main": p["id"] in main, "serious": p["id"] in material,
          "any": p["id"] in errors, "discrepancies": discrepancies[p["id"]],
          "checked": checked[p["id"]], "publicationErrors": errors[p["id"]]}
         for p in register["papers"]

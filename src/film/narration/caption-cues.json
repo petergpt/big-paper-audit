@@ -2,38 +2,43 @@
   "scenes": [
     [
       {
-        "start": 0.045,
-        "end": 2.616,
-        "text": "We audited 1,000 papers."
+        "start": 0.08,
+        "end": 1.833,
+        "text": "We audited 1,000 papers"
       },
       {
-        "start": 2.865,
-        "end": 6.801,
-        "text": "GPT-6.2 Astra reviewed every paper\na second time."
+        "start": 1.833,
+        "end": 4.259,
+        "text": "with GPT-6.2 Astra and Sol"
       },
       {
-        "start": 7.051,
-        "end": 11.462,
-        "text": "At API prices, the whole audit\nwould cost about $7,000."
+        "start": 4.259,
+        "end": 7.708,
+        "text": "for about $7,000 at API prices,"
       },
       {
-        "start": 11.712,
-        "end": 14.904,
+        "start": 7.708,
+        "end": 9.112,
+        "text": "or $7 per paper."
+      },
+      {
+        "start": 9.362,
+        "end": 12.555,
         "text": "We found errors in about 85% of the papers."
       },
       {
-        "start": 15.154,
-        "end": 16.994,
+        "start": 12.805,
+        "end": 14.645,
         "text": "Nearly half had a serious error."
       },
       {
-        "start": 17.244,
-        "end": 20.865,
+        "start": 14.895,
+        "end": 18.515,
         "text": "In 97 papers, an error undermined\na main conclusion."
       },
       {
-        "start": 21.115,
-        "end": 22.868,
+        "start": 18.765,
+        "end": 20.518,
         "text": "Here are 5 examples."
       }
     ],

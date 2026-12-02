@@ -1,53 +1,43 @@
 {
   "voice_id": "en_GB-alba-medium",
-  "script_sha256": "ab34abc6557c1fa2863899ba99eb3fe060240ba9cde81dfceaafe99966e7a563",
+  "script_sha256": "94d53b5c79987dc17ab625d192e5d2f8e12efd07c063809e60e3640d8eb4ef19",
   "sample_rate_hz": 22050,
   "channels": 1,
-  "total_seconds": 91.821769,
+  "total_seconds": 89.472018,
   "scenes": [
     {
       "file": "01.wav",
-      "text": "We audited one thousand papers. GPT-6.2 Astra reviewed every paper a second time. At API prices, the whole audit would cost about seven thousand dollars. We found errors in about eighty-five per cent of the papers. Nearly half had a serious error. In ninety-seven papers, an error undermined a main conclusion. Here are five examples.",
-      "sha256": "709bd1a8048bc8f6da7d44183409b56f6bee5f60e9aa14713666af47a5a4061c",
-      "frames": 506000,
-      "duration_seconds": 22.947846,
+      "text": "We audited one thousand papers with GPT-6.2 Astra and Sol for about seven thousand dollars at API prices, or seven dollars per paper. We found errors in about eighty-five per cent of the papers. Nearly half had a serious error. In ninety-seven papers, an error undermined a main conclusion. Here are five examples.",
+      "sha256": "6b07197a4f9d0ce8837def00d713077025b1a921e45005ffe272842179f06666",
+      "frames": 454188,
+      "duration_seconds": 20.598095,
       "start_seconds": 0.0,
-      "end_seconds": 22.947846,
+      "end_seconds": 20.598095,
       "sentence_cues": [
         {
-          "text": "We audited one thousand papers.",
+          "text": "We audited one thousand papers with GPT-6.2 Astra and Sol for about seven thousand dollars at API prices, or seven dollars per paper.",
           "start_seconds": 0.044989,
-          "end_seconds": 2.61551
-        },
-        {
-          "text": "GPT-6.2 Astra reviewed every paper a second time.",
-          "start_seconds": 2.865488,
-          "end_seconds": 6.800998
-        },
-        {
-          "text": "At API prices, the whole audit would cost about seven thousand dollars.",
-          "start_seconds": 7.050975,
-          "end_seconds": 11.461633
+          "end_seconds": 9.111882
         },
         {
           "text": "We found errors in about eighty-five per cent of the papers.",
-          "start_seconds": 11.71161,
-          "end_seconds": 14.904354
+          "start_seconds": 9.361859,
+          "end_seconds": 12.554603
         },
         {
           "text": "Nearly half had a serious error.",
-          "start_seconds": 15.154331,
-          "end_seconds": 16.994286
+          "start_seconds": 12.80458,
+          "end_seconds": 14.644535
         },
         {
           "text": "In ninety-seven papers, an error undermined a main conclusion.",
-          "start_seconds": 17.244263,
-          "end_seconds": 20.864762
+          "start_seconds": 14.894512,
+          "end_seconds": 18.515011
         },
         {
           "text": "Here are five examples.",
-          "start_seconds": 21.114739,
-          "end_seconds": 22.867846
+          "start_seconds": 18.764989,
+          "end_seconds": 20.518095
         }
       ]
     },
@@ -57,8 +47,8 @@
       "sha256": "09984b1d18b95c3055bee0be8214b9af0437acc92ab9b8e003fb3d34f443a7b3",
       "frames": 298431,
       "duration_seconds": 13.534286,
-      "start_seconds": 22.947846,
-      "end_seconds": 36.482132,
+      "start_seconds": 20.598095,
+      "end_seconds": 34.132381,
       "sentence_cues": [
         {
           "text": "First, ecology.",
@@ -93,8 +83,8 @@
       "sha256": "70936d82d9d2d4aa6ac9d5ab64f89e81e3778dde3cb0c27eaa62ad44c341f89e",
       "frames": 274623,
       "duration_seconds": 12.454558,
-      "start_seconds": 36.482132,
-      "end_seconds": 48.936689,
+      "start_seconds": 34.132381,
+      "end_seconds": 46.586939,
       "sentence_cues": [
         {
           "text": "In economics, the Penn World Table paper said a new price survey would leave earlier growth rates unchanged.",
@@ -114,8 +104,8 @@
       "sha256": "ae64f854a065b2af2bcd363227622864b8197e9ac2bd19b5dd8a855cb2184559",
       "frames": 328832,
       "duration_seconds": 14.913016,
-      "start_seconds": 48.936689,
-      "end_seconds": 63.849705,
+      "start_seconds": 46.586939,
+      "end_seconds": 61.499955,
       "sentence_cues": [
         {
           "text": "In social science, researchers estimated that the Chinese government fabricated four hundred and forty-eight million social media posts in one year.",
@@ -135,8 +125,8 @@
       "sha256": "877c3b906138c04ce6bee253ab56ac6eeb0269c5a94f0f2c68c68c08541467ef",
       "frames": 250622,
       "duration_seconds": 11.366077,
-      "start_seconds": 63.849705,
-      "end_seconds": 75.215782,
+      "start_seconds": 61.499955,
+      "end_seconds": 72.866032,
       "sentence_cues": [
         {
           "text": "In materials science, a computer search counted thirty-two billion possible four-ion combinations.",
@@ -161,8 +151,8 @@
       "sha256": "e799185855ec6949dc3ea3b30688c900386a1da97d851a9f354f950ce244b8d4",
       "frames": 233333,
       "duration_seconds": 10.581995,
-      "start_seconds": 75.215782,
-      "end_seconds": 85.797778,
+      "start_seconds": 72.866032,
+      "end_seconds": 83.448027,
       "sentence_cues": [
         {
           "text": "In astronomy, one comparison favoured a model with a distant moon by more than seven thousand to one.",
@@ -182,8 +172,8 @@
       "sha256": "692b1ac3aa67c1b22b83741266b631ee2a60cb03ae11092f6316ae56abdfaa4f",
       "frames": 132829,
       "duration_seconds": 6.023991,
-      "start_seconds": 85.797778,
-      "end_seconds": 91.821769,
+      "start_seconds": 83.448027,
+      "end_seconds": 89.472018,
       "sentence_cues": [
         {
           "text": "Explore all one thousand papers and the evidence behind each finding in Big Paper Audit on GitHub.",

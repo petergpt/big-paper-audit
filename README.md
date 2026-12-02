@@ -1,6 +1,6 @@
 # Big Paper Audit
 
-**We audited 1,000 papers.** We found errors in about 85% of them. Nearly half had a serious error. In 97 papers, an error undermined a main conclusion.
+**We audited 1,000 papers with GPT-6.2 Astra and Sol for about $7,000 at API prices, or $7 per paper.** We found errors in about 85% of the papers. Nearly half had a serious error. In 97 papers, an error undermined a main conclusion.
 
 [Watch the film](media/launch.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/launch.html) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt)
 
@@ -16,9 +16,7 @@
 
 ## Explore the audit
 
-We found 3,348 publication errors in 855 papers. Of these, 873 were material or critical, affecting 446 papers. [Reproduce the counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md)
-
-At API prices, the Sol and Astra reviews would cost **about $7,000 for 1,000 papers**, or **$7 per paper**. [Cost breakdown](docs/review-cost.md)
+We found 3,348 publication errors in 855 papers. Of these, 873 were material or critical, affecting 446 papers. [Reproduce the counts](docs/paper-counts.sql) · [Read the methods](docs/methods.md) · [Cost breakdown](docs/review-cost.md)
 
 [Open the findings browser offline](docs/offline.md) · [Find the original sources](docs/sources.md) · [Download the public register](data/register.json) · [Read the data dictionary](docs/data-dictionary.md)
 
