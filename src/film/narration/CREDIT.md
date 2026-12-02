@@ -1,0 +1,9 @@
+# Narration credit
+
+Synthetic narration with Piper’s Scottish female voice `en_GB-alba-medium`, based on the *Alba speech corpus* by Cassia Valentini-Botinhao and Junichi Yamagishi (University of Edinburgh, 2019). The corpus is licensed under Creative Commons Attribution 4.0 International. [Corpus](https://doi.org/10.7488/ds/2506) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The selected Piper weights were fine-tuned from the medium US English Lessac base. Model revision `b4e358ffcb232591bf73a540e70f7de528e4174a`, ONNX SHA-256 `401369c4a81d09fdd86c32c5c864440811dbdcc66466cde2d64f7133a66ad03b`. [Pinned model card](https://huggingface.co/rhasspy/piper-voices/blob/b4e358ffcb232591bf73a540e70f7de528e4174a/en/en_GB/alba/medium/MODEL_CARD)
+
+Piper 1.4.2 render settings are length scale 0.96, noise scale 0.60, noise width 0.68 and volume 0.85. Audio format is 22,050 Hz, 16-bit mono PCM. Scene times in `timings.json` use a continuous timeline with the WAVs placed end to end. Sentence cues are relative to the start of each WAV.
+
+The [timing file](timings.json) and [narration script](script.json) accompany the six audio files in this directory. The launch renderer adds lead-ins and pauses between scenes.

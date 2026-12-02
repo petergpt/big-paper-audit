@@ -1,0 +1,75 @@
+{
+  "changes": {
+    "inline_locators": 514,
+    "omitted_link": 261,
+    "removed_evidence": 8738,
+    "removed_path": 19444,
+    "removed_resultLine": 111,
+    "removed_resultPath": 1461
+  },
+  "counts": {
+    "claims": 14541,
+    "findings": 3764,
+    "holds": 611,
+    "papers": 1000,
+    "papersWithCentralClaimOverturned": 46,
+    "papersWithCentralClaimWeakenedOrOverturned": 97,
+    "papersWithFindings": 882,
+    "papersWithMaterialOrCriticalPublicationFindings": 446,
+    "papersWithPublicationFindings": 855,
+    "publicationFindings": 3348
+  },
+  "edition": "public-launch-2026-12-02",
+  "registerSha256": "1cf1658deaf54035393621dfa62f05afd72add17837b478dcb924b2270d7ecf1",
+  "snapshot": {
+    "authorCreditCounts": {
+      "OpenAlex capture": 137,
+      "OpenAlex prior capture": 253,
+      "Roster title credit": 139
+    },
+    "authorsCount": 529,
+    "citationBandCounts": {
+      "1,000\u20139,999": 617,
+      "10,000+": 180,
+      "No verified OpenAlex count": 8,
+      "Under 1,000": 195
+    },
+    "citationCountPresent": 992,
+    "citationPeriod": [
+      "2026-11-28T23:51:58+00:00",
+      "2026-11-29T00:10:07+00:00"
+    ],
+    "claimCount": 14541,
+    "coverageCounts": {
+      "blocked": 133,
+      "direct": 6704,
+      "partial": 7704
+    },
+    "findingCount": 3764,
+    "findingsWithClaimLinks": 3634,
+    "holdCount": 611,
+    "outcomeCounts": {
+      "consistent": 9508,
+      "discrepancy": 1531,
+      "inconclusive": 767,
+      "mixed": 2602,
+      "not_tested": 133
+    },
+    "outcomeGroupCounts": {
+      "Agreed": 9508,
+      "Difference or caveat": 4133,
+      "No clear result": 767,
+      "No completed test": 133
+    },
+    "paperCount": 1000,
+    "papersWithFindings": 882,
+    "roleCounts": {
+      "central": 7733,
+      "key_support": 4610,
+      "supplementary": 2198
+    }
+  },
+  "upstreamEdition": "unified-v1-film-v2",
+  "upstreamRegisterSha256": "86387b74f6d9fd51ffed03aa2720ed2d38f1e28d3edcf8b1625aae1bcfeb136a",
+  "upstreamSourceArchiveSha256": "19f0f9ca12a9a02e3b3b25dff726a7f234d058045d19c1b44c73826eddb4f246"
+}

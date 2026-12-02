@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.225 --> 00:00:02.932
+In ninety-seven of the thousand papers we audited,
+
+00:00:02.932 --> 00:00:06.655
+a material or critical error weakened
+or overturned a central claim.
+
+00:00:06.835 --> 00:00:09.168
+In forty-six, it overturned one.
+
+00:00:09.348 --> 00:00:12.676
+Nearly half the papers contained
+a material or critical error.
+
+00:00:12.856 --> 00:00:16.420
+Eight hundred and fifty-five
+contained at least one error.
+
+00:00:17.100 --> 00:00:20.448
+We checked more than fourteen
+thousand claims across nine fields.
+
+00:00:20.628 --> 00:00:25.087
+One thousand five hundred and thirty-one
+of those checks found a discrepancy.
+
+00:00:25.267 --> 00:00:28.502
+Here are three papers where the
+correction changes a result.
+
+00:00:30.203 --> 00:00:32.633
+Our first example comes from economics.
+
+00:00:32.813 --> 00:00:35.636
+The Penn World Table paper said that adding a
+
+00:00:35.636 --> 00:00:38.459
+new price benchmark would leave
+earlier growth rates unchanged.
+
+00:00:38.639 --> 00:00:42.795
+In a three-country example, we kept
+one country's own records fixed.
+
+00:00:42.975 --> 00:00:47.899
+A new benchmark elsewhere moved its measured
+growth from zero to nearly twenty per cent.
+
+00:00:50.787 --> 00:00:52.331
+Next, statistics.
+
+00:00:52.511 --> 00:00:56.370
+In Stability Selection, a theorem
+puts a ceiling on false discoveries.
+
+00:00:56.550 --> 00:01:00.638
+In a model covered by the theorem, the
+ceiling is five failures in a billion.
+
+00:01:00.818 --> 00:01:03.699
+Yet at the minimum permitted penalty, a single noise
+
+00:01:03.699 --> 00:01:06.899
+variable is selected more
+than seven times in a hundred.
+
+00:01:09.787 --> 00:01:12.580
+Our last example comes from statistical computing.
+
+00:01:12.760 --> 00:01:16.886
+Gelfand and Smith compared three ways
+to estimate a probability distribution.
+
+00:01:17.066 --> 00:01:19.806
+Their benchmark favoured the two iterative methods.
+
+00:01:19.986 --> 00:01:24.019
+Give all three the same budget of random
+draws and apply the stated weights.
+
+00:01:24.199 --> 00:01:26.740
+Importance sampling now has the smallest error.
+
+00:01:26.920 --> 00:01:28.387
+The ranking reverses.
+
+00:01:30.267 --> 00:01:33.188
+Explore all one thousand papers, inspect each finding,
+
+00:01:33.188 --> 00:01:36.839
+and follow the evidence in Big Paper Audit on GitHub.
+

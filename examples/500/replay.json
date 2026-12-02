@@ -1,0 +1,10 @@
+{
+  "unit": "million tonnes wet mass",
+  "wildLand": "22.44",
+  "wildMarine": "39.00",
+  "allWild": "61.44",
+  "sheep": "38.90",
+  "dogs": "21.60",
+  "allWildToSheep": "1.58",
+  "allWildToDogs": "2.84"
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Big Paper Audit contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${script_hash}'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Findings index · Big Paper Audit</title>
+<style>${css}</style>
+</head>
+<body>
+<a class="skip" href="#register">Skip to index</a>
+<header><div class="wrap"><span class="brand">Big Paper Audit</span><span class="edition">${edition}</span></div></header>
+<main class="wrap" id="register">
+<div class="mast"><h1>Findings index</h1><p id="overview"></p></div>
+<nav class="featured" aria-label="Findings from the launch film"><strong>In the film</strong>
+<a href="#finding-22">Penn World Table</a>
+<a href="#finding-18">Stability selection</a>
+<a href="#finding-37">Sampling-based marginal densities</a></nav>
+<div class="workspace">
+<aside class="explore" aria-label="Filter records">
+<h2>Explore by</h2><div id="dimensions" aria-label="Filter dimensions" role="group"></div>
+<div id="choices" aria-label="Filter values" role="group"></div>
+</aside>
+<section aria-label="Records">
+<div class="toolbar"><div id="collections" aria-label="Record collections" role="group"></div>
+<input id="query" type="search" placeholder="Search text, paper, DOI or ID" aria-label="Search this collection"></div>
+<div class="countline"><span id="count" role="status"></span><div id="chips"></div>
+<button id="reset" hidden>Clear all</button></div>
+<p id="definition"></p>
+<div class="listhead" aria-hidden="true"><span>ID</span><span id="subject-head"></span><span>Field</span><span id="status-head"></span></div>
+<div id="list"></div><div id="pager" class="pager" aria-label="Result pages"></div>
+</section></div>
+<details id="guide"><summary>Reading this index</summary>
+<p id="claim-summary"></p>
+<p>Mixed outcomes count separately from discrepancies. Part of a mixed claim held and another part differed or needed qualification. A paper can contribute several checked claims, so the discrepancy share cannot tell us what proportion of papers contain errors.</p>
+<p>Each finding describes an issue the editors accepted within the scope of the recorded evidence. Open its record to see which result, release or downstream use it affects. A finding may link to several claims or to the paper alone. The Holds collection lists ungraded cases separately and gives the reason each was held.</p>
+<p>Finding grades run from 1 to 10. Local findings have grades 1–4, material findings 5–7, and critical findings 8–10. Each finding explains its grade.</p>
+<p>Claim and hold numbers follow the order of records within each paper. Open the complete JSON for its canonical ID. Search operates within the selected collection. Filters combine across dimensions. Each record has a link you can bookmark in this copy of the index. Source links open externally.</p>
+<p>Download the repository for the register, browser source, launch film and reproduction instructions.</p>
+<p>Credit Big Paper Audit contributors, the edition and record ID, and the original scientific source. Project-authored audit text and classifications use CC BY 4.0. The software uses the MIT license.</p>
+<p>Edition <strong>${edition}</strong> · Public register SHA-256 <code>${digest}</code></p>
+</details>
+<noscript>Enable JavaScript to search and read the embedded register offline.</noscript>
+</main>
+<dialog id="record" aria-labelledby="record-title"><div class="top"><button id="close" autofocus>Close ×</button></div><div id="inside"></div></dialog>
+<script type="application/json" id="audit-data">${register}</script>
+<script>${app}</script>
+</body></html>

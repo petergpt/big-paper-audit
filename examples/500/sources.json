@@ -1,0 +1,33 @@
+{
+  "archive": {
+    "changes": "Four file members extracted byte for byte. Directory layout changed.",
+    "creators": [
+      "Lior Greenspoon",
+      "Elad Noor"
+    ],
+    "date": "2023-03-01",
+    "filename": "mammal_biomass-master.zip",
+    "files": {
+      "human_and_domesticated.csv": "eea1eefe4d0c75a817f00b228409a0cbf02c74b680fe67fdbe885637c8640a73",
+      "results_grouped_by_order.csv": "e7e240d9a46439999698b0498da9d8154137494a513ddc6b75d89fdd8199ede8",
+      "wild_land_mammal_biomass.csv": "6da7754f593440e762312109e4d01b740d04641757e3e17ebc9fc9065c8b9fe7",
+      "wild_marine_biomass.csv": "3faa63c416efde147e746347290e6c8b852e7945e5284536a10037790a55a934"
+    },
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "md5": "3b2d64e878335a1b694aa6a5d8357302",
+    "memberDirectory": "mammal_biomass-master/results/",
+    "sha256": "b076b5c6b401196401eda8703ea12f7353ca86e38a03096eaaee0202dfac7a6c",
+    "title": "Source code for \"The Global Biomass of Wild Mammals\"",
+    "url": "https://zenodo.org/records/7594807",
+    "version": "1.0"
+  },
+  "claimId": "c9",
+  "findingId": 500,
+  "paperId": "10.1073/pnas.2204892120",
+  "publication": {
+    "locator": "Discussion, p. 5, comparison of domestic species with all wild mammals",
+    "title": "The global biomass of wild mammals",
+    "url": "https://doi.org/10.1073/pnas.2204892120"
+  }
+}

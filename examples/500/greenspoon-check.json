@@ -1,0 +1,132 @@
+{
+  "direct_training_species": 392,
+  "direct_population_components_including_feral": 393,
+  "modeled_species_input": 4413,
+  "training_intersection_model": 0,
+  "modeled_species_with_range": 4403,
+  "range_available_species_plus_reports_equals_exact_export": true,
+  "publication_distinct_species": 4805,
+  "species_output": 4795,
+  "distinct_species_output": 4795,
+  "groups_distinct_species": 4795,
+  "land_mass_mt": 22.435157043914042,
+  "marine_mass_mt": 39.0,
+  "groups_mass_mt": 22.435157043914046,
+  "raw_marine_species": 121,
+  "distinct_marine_species": 121,
+  "age_adjusted_coefficient": 0.785,
+  "direct_adjusted_mass_mt": 12.05637808455901,
+  "feral_sus_scrofa_component_mass_mt": 1.3593582574499998,
+  "direct_matches_in_species_output": 392,
+  "direct_adjusted_mass_as_percent_of_release": 53.7387728597582,
+  "modeled_mass_mt_after_separating_feral": 10.378778959355033,
+  "marine_land_mass_ratio": 1.7383430801782367,
+  "land_top_ten": [
+    "Odocoileus virginianus",
+    "Sus scrofa",
+    "Loxodonta africana",
+    "Macropus giganteus",
+    "Odocoileus hemionus",
+    "Alces alces",
+    "Cervus elaphus",
+    "Capreolus capreolus",
+    "Macropus rufus",
+    "Phacochoerus africanus"
+  ],
+  "land_top_ten_mass_share": 0.40366871345245364,
+  "marine_top_ten": [
+    "Balaenoptera physalus",
+    "Physeter macrocephalus",
+    "Megaptera novaeangliae",
+    "Balaenoptera bonaerensis",
+    "Balaenoptera musculus",
+    "Lobodon carcinophaga",
+    "Balaenoptera edeni",
+    "Balaenoptera acutorostrata",
+    "Pagophilus groenlandicus",
+    "Balaena mysticetus"
+  ],
+  "marine_top_ten_mass_share": 0.8282051282051281,
+  "land_top_ten_source_order_matches": true,
+  "marine_top_ten_source_order_matches": true,
+  "missing_modeled_output_species": [
+    {
+      "binomial": "Arielulus aureocollaris",
+      "in_body_mass": true,
+      "in_common_names": true,
+      "in_range_input": false
+    },
+    {
+      "binomial": "Mormopterus norfolkensis",
+      "in_body_mass": true,
+      "in_common_names": true,
+      "in_range_input": false
+    },
+    {
+      "binomial": "Mormopterus planiceps",
+      "in_body_mass": true,
+      "in_common_names": true,
+      "in_range_input": false
+    },
+    {
+      "binomial": "Pipistrellus tenuis",
+      "in_body_mass": true,
+      "in_common_names": true,
+      "in_range_input": false
+    },
+    {
+      "binomial": "Pteropus leucopterus",
+      "in_body_mass": true,
+      "in_common_names": true,
+      "in_range_input": false
+    },
+    {
+      "binomial": "Semnopithecus dussumieri",
+      "in_body_mass": true,
+      "in_common_names": true,
+      "in_range_input": false
+    },
+    {
+      "binomial": "Sorex monticolus",
+      "in_body_mass": true,
+      "in_common_names": true,
+      "in_range_input": false
+    },
+    {
+      "binomial": "Tamiops macclellandii",
+      "in_body_mass": true,
+      "in_common_names": true,
+      "in_range_input": false
+    },
+    {
+      "binomial": "Tarsius bancanus",
+      "in_body_mass": true,
+      "in_common_names": true,
+      "in_range_input": false
+    },
+    {
+      "binomial": "Tarsius syrichta",
+      "in_body_mass": true,
+      "in_common_names": true,
+      "in_range_input": false
+    }
+  ],
+  "expected_export_count_after_name_join": 4805,
+  "expected_export_matches_actual": false,
+  "domestic_mt": {
+    "Dog": 21.6,
+    "Sheep": 38.9
+  },
+  "combined_wild_mass_mt": 61.435157043914046,
+  "combined_wild_mass_over_dogs": 2.844220233514539,
+  "combined_wild_mass_over_sheep": 1.579309949715014,
+  "positive_controls": {
+    "Cattle": true,
+    "Human": true
+  },
+  "wrong_kg_to_mt_scale_control": 22435.15704391404,
+  "wrong_land_only_contrast_control": {
+    "Dog": false,
+    "Sheep": true
+  }
+}

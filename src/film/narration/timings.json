@@ -1,0 +1,179 @@
+{
+  "voice_id": "en_GB-alba-medium",
+  "script_sha256": "c6330a543b23231f9f088193f27b772acf88a38434bf13008d4813a304ff5f8e",
+  "sample_rate_hz": 22050,
+  "channels": 1,
+  "total_seconds": 87.328707,
+  "scenes": [
+    {
+      "file": "01.wav",
+      "text": "In ninety-seven of the thousand papers we audited, a material or critical error weakened or overturned a central claim. In forty-six, it overturned one. Nearly half the papers contained a material or critical error. Eight hundred and fifty-five contained at least one error.",
+      "frames": 359864,
+      "duration_seconds": 16.320363,
+      "start_seconds": 0.0,
+      "end_seconds": 16.320363,
+      "sentence_cues": [
+        {
+          "text": "In ninety-seven of the thousand papers we audited, a material or critical error weakened or overturned a central claim.",
+          "start_seconds": 0.044989,
+          "end_seconds": 6.474603
+        },
+        {
+          "text": "In forty-six, it overturned one.",
+          "start_seconds": 6.654603,
+          "end_seconds": 8.9878
+        },
+        {
+          "text": "Nearly half the papers contained a material or critical error.",
+          "start_seconds": 9.1678,
+          "end_seconds": 12.496463
+        },
+        {
+          "text": "Eight hundred and fifty-five contained at least one error.",
+          "start_seconds": 12.676463,
+          "end_seconds": 16.240363
+        }
+      ]
+    },
+    {
+      "file": "02.wav",
+      "text": "We checked more than fourteen thousand claims across nine fields. One thousand five hundred and thirty-one of those checks found a discrepancy. Here are three papers where the correction changes a result.",
+      "frames": 254165,
+      "duration_seconds": 11.526757,
+      "start_seconds": 16.320363,
+      "end_seconds": 27.84712,
+      "sentence_cues": [
+        {
+          "text": "We checked more than fourteen thousand claims across nine fields.",
+          "start_seconds": 0.044989,
+          "end_seconds": 3.393469
+        },
+        {
+          "text": "One thousand five hundred and thirty-one of those checks found a discrepancy.",
+          "start_seconds": 3.573469,
+          "end_seconds": 8.031701
+        },
+        {
+          "text": "Here are three papers where the correction changes a result.",
+          "start_seconds": 8.211701,
+          "end_seconds": 11.446757
+        }
+      ]
+    },
+    {
+      "file": "03.wav",
+      "text": "Our first example comes from economics. The Penn World Table paper said that adding a new price benchmark would leave earlier growth rates unchanged. In a three-country example, we kept one country's own records fixed. A new benchmark elsewhere moved its measured growth from zero to nearly twenty per cent.",
+      "frames": 392945,
+      "duration_seconds": 17.820635,
+      "start_seconds": 27.84712,
+      "end_seconds": 45.667755,
+      "sentence_cues": [
+        {
+          "text": "Our first example comes from economics.",
+          "start_seconds": 0.044989,
+          "end_seconds": 2.474649
+        },
+        {
+          "text": "The Penn World Table paper said that adding a new price benchmark would leave earlier growth rates unchanged.",
+          "start_seconds": 2.654649,
+          "end_seconds": 8.300454
+        },
+        {
+          "text": "In a three-country example, we kept one country's own records fixed.",
+          "start_seconds": 8.480454,
+          "end_seconds": 12.63678
+        },
+        {
+          "text": "A new benchmark elsewhere moved its measured growth from zero to nearly twenty per cent.",
+          "start_seconds": 12.81678,
+          "end_seconds": 17.740635
+        }
+      ]
+    },
+    {
+      "file": "04.wav",
+      "text": "Next, statistics. In Stability Selection, a theorem puts a ceiling on false discoveries. In a model covered by the theorem, the ceiling is five failures in a billion. Yet at the minimum permitted penalty, a single noise variable is selected more than seven times in a hundred.",
+      "frames": 358042,
+      "duration_seconds": 16.237732,
+      "start_seconds": 45.667755,
+      "end_seconds": 61.905488,
+      "sentence_cues": [
+        {
+          "text": "Next, statistics.",
+          "start_seconds": 0.044989,
+          "end_seconds": 1.589116
+        },
+        {
+          "text": "In Stability Selection, a theorem puts a ceiling on false discoveries.",
+          "start_seconds": 1.769116,
+          "end_seconds": 5.628118
+        },
+        {
+          "text": "In a model covered by the theorem, the ceiling is five failures in a billion.",
+          "start_seconds": 5.808118,
+          "end_seconds": 9.896599
+        },
+        {
+          "text": "Yet at the minimum permitted penalty, a single noise variable is selected more than seven times in a hundred.",
+          "start_seconds": 10.076599,
+          "end_seconds": 16.157732
+        }
+      ]
+    },
+    {
+      "file": "05.wav",
+      "text": "Our last example comes from statistical computing. Gelfand and Smith compared three ways to estimate a probability distribution. Their benchmark favoured the two iterative methods. Give all three the same budget of random draws and apply the stated weights. Importance sampling now has the smallest error. The ranking reverses.",
+      "frames": 412899,
+      "duration_seconds": 18.725578,
+      "start_seconds": 61.905488,
+      "end_seconds": 80.631066,
+      "sentence_cues": [
+        {
+          "text": "Our last example comes from statistical computing.",
+          "start_seconds": 0.044989,
+          "end_seconds": 2.838776
+        },
+        {
+          "text": "Gelfand and Smith compared three ways to estimate a probability distribution.",
+          "start_seconds": 3.018776,
+          "end_seconds": 7.144172
+        },
+        {
+          "text": "Their benchmark favoured the two iterative methods.",
+          "start_seconds": 7.324172,
+          "end_seconds": 10.064127
+        },
+        {
+          "text": "Give all three the same budget of random draws and apply the stated weights.",
+          "start_seconds": 10.244127,
+          "end_seconds": 14.276961
+        },
+        {
+          "text": "Importance sampling now has the smallest error.",
+          "start_seconds": 14.456961,
+          "end_seconds": 16.99873
+        },
+        {
+          "text": "The ranking reverses.",
+          "start_seconds": 17.17873,
+          "end_seconds": 18.645578
+        }
+      ]
+    },
+    {
+      "file": "06.wav",
+      "text": "Explore all one thousand papers, inspect each finding, and follow the evidence in Big Paper Audit on GitHub.",
+      "frames": 147683,
+      "duration_seconds": 6.697642,
+      "start_seconds": 80.631066,
+      "end_seconds": 87.328707,
+      "sentence_cues": [
+        {
+          "text": "Explore all one thousand papers, inspect each finding, and follow the evidence in Big Paper Audit on GitHub.",
+          "start_seconds": 0.044989,
+          "end_seconds": 6.617642
+        }
+      ]
+    }
+  ]
+}
