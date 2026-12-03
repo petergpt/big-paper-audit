@@ -1,0 +1,108 @@
+name: Community audits
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft]
+
+permissions: {}
+
+concurrency:
+  group: community-audit-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  intake:
+    name: Community audit intake
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read the proposed merge as Git data
+        run: |
+          git init -q --bare "$RUNNER_TEMP/intake.git"
+          cd "$RUNNER_TEMP/intake.git"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch -q --no-tags --depth=2 --filter=blob:none origin "$GITHUB_SHA"
+
+      - name: Prepare the base validator and the proposed records
+        id: packet
+        run: |
+          cd "$RUNNER_TEMP/intake.git"
+          python3 -I - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          merge = os.environ["GITHUB_SHA"]
+          base = git("rev-parse", merge + "^1").decode().strip()
+          prefix = "community/audits/"
+          changes = git("diff", "--no-renames", "--name-only", "-z", base, merge)
+          changed = os.fsdecode(changes).split("\0")[:-1]
+          packets = [p for p in changed if p == prefix.rstrip("/") or
+                     (p.startswith(prefix) and p != prefix + "README.md")]
+          if not packets:
+              print("This PR has no community audit record changes.")
+              raise SystemExit(0)
+          if len(changed) != 1:
+              raise SystemExit("Submit one audit JSON file per PR. Send code, docs or other audits separately.")
+
+          work = Path(os.environ["RUNNER_TEMP"])
+          records = work / "audit-records"
+          records.mkdir()
+          for item in git("ls-tree", "-rz", merge, "--", prefix.rstrip("/")).split(b"\0"):
+              if not item:
+                  continue
+              metadata, path = item.split(b"\t", 1)
+              path = os.fsdecode(path)
+              mode, kind, oid = metadata.decode("ascii").split()
+              if path == prefix + "README.md" and mode == "100644":
+                  continue
+              name = path.removeprefix(prefix)
+              if (mode != "100644" or kind != "blob" or not path.startswith(prefix)
+                      or "/" in name or not name.endswith(".json")):
+                  raise SystemExit(f"Expected a regular JSON file under {prefix}: {path!r}")
+              (records / name).write_bytes(git("cat-file", "blob", oid))
+
+          name = packets[0].removeprefix(prefix)
+          if not (records / name).is_file():
+              raise SystemExit("Keep the original audit file and record a reviewed withdrawal there.")
+          source = base + ":community/catalog.py"
+          if subprocess.run(["git", "cat-file", "-e", source]).returncode:
+              raise SystemExit("Merge the intake tooling into the base branch before submitting records.")
+          (work / "catalog.py").write_bytes(git("show", source))
+          # Pass a Git-verified filename to the next step without interpolating PR text in commands.
+          (work / "changed-name").write_text(name)
+          if subprocess.run(["git", "cat-file", "-e", base + ":" + packets[0]],
+                            stderr=subprocess.DEVNULL).returncode == 0:
+              (work / "existing-audit").touch()
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("changed=true", file=output)
+          PY
+
+      - name: Check submission format
+        if: steps.packet.outputs.changed == 'true'
+        run: python3 -I "$RUNNER_TEMP/catalog.py" --audits-dir "$RUNNER_TEMP/audit-records" --draft
+
+      - name: Check review decision before merge
+        if: steps.packet.outputs.changed == 'true'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          python3 -I "$RUNNER_TEMP/catalog.py" --audits-dir "$RUNNER_TEMP/audit-records"
+          python3 -I - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          work = Path(os.environ["RUNNER_TEMP"])
+          record = work / "audit-records" / (work / "changed-name").read_text()
+          review = json.loads(record.read_text())["review"]
+          if review["pr"] != int(os.environ["PR_NUMBER"]):
+              raise SystemExit("Record the decision on this PR, including for corrections and withdrawals.")
+          if review["status"] == "withdrawn" and not (work / "existing-audit").exists():
+              raise SystemExit("A withdrawal must use the existing audit's filename.")
+          PY

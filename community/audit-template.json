@@ -1,0 +1,33 @@
+{
+  "paper": {
+    "id": "[DOI or other stable paper ID]",
+    "title": "[Paper title]",
+    "version": "[Edition, preprint version or release date]",
+    "url": "https://example.org/replace-with-paper-link"
+  },
+  "contributor": "[Name or public handle to credit]",
+  "selection": "[Why you chose this paper and this claim]",
+  "method": "[Who did the check, what tools or model settings you used, what you could access, what you knew beforehand, and when you set the test]",
+  "prior_work": "[Corrections, earlier audits or register IDs you found. State what you searched or what you have yet to check.]",
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "[The specific claim you checked]",
+      "locator": "[Page and table, figure, equation or section]",
+      "role": "central",
+      "coverage": "direct",
+      "outcome": "consistent",
+      "scope": "publication",
+      "sources": [
+        {
+          "url": "https://example.org/replace-with-evidence-link",
+          "locator": "[Table, row, file, lines or other precise location]",
+          "version": "[Edition, date, commit or file digest]"
+        }
+      ],
+      "check": "[Inputs and repeatable steps, calculation or derivation]",
+      "result": "[What the paper reported and what you obtained]",
+      "limits": "[Which other explanations you checked, what still holds, and what evidence would settle any open question]"
+    }
+  ]
+}

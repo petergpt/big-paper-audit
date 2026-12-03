@@ -30,6 +30,8 @@ Give your agent the illustrated paper and a DOI or file, then ask them to follow
 
 For an independent check, give a fresh reviewer the [answer-free reviewer brief](docs/independent-reviewer.md) and the source material. Ask them to record their result before sharing yours.
 
+Already audited a paper? [Submit your audit for review](CONTRIBUTING.md). We welcome checks that reproduce a result, uncover a discrepancy, or document where the evidence runs out. Reviewed submissions go into the [community audit catalog](community/audits/README.md). The figures below describe the original 1,000 papers.
+
 ## The audit in charts
 
 <picture>

@@ -1,0 +1,71 @@
+{
+  "paper": {
+    "id": "practice:city-library-returns",
+    "title": "Returns at two branches",
+    "version": "Technical note 1, final edition",
+    "url": "https://github.com/petergpt/big-paper-audit/blob/5e0c5e784006a003fdacff740d05e40b337661dc/docs/practice/library-returns.txt"
+  },
+  "contributor": "Big Paper Audit contribution guide",
+  "selection": "Worked example using the simulated library note. The opening asks about pooled returns and the effect of reminders. The branch comparison helps explain the pooled result.",
+  "method": "Assisted replay after reading the practice key. The check used the two rows in Table 1. No independent pretest plan was recorded.",
+  "prior_work": "The published practice key already identifies these results and the missing evidence. https://github.com/petergpt/big-paper-audit/blob/5e0c5e784006a003fdacff740d05e40b337661dc/docs/practice/review-key.md",
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "Most of the 100 sampled loans were returned on time.",
+      "locator": "Results and Conclusion",
+      "role": "central",
+      "coverage": "direct",
+      "outcome": "discrepancy",
+      "scope": "publication",
+      "sources": [
+        {
+          "url": "https://github.com/petergpt/big-paper-audit/blob/5e0c5e784006a003fdacff740d05e40b337661dc/docs/practice/library-returns.txt",
+          "locator": "Methods and Table 1, both branch rows",
+          "version": "Technical note 1, final edition"
+        }
+      ],
+      "check": "Calculate (9 + 36) / (10 + 90) by summing on-time returns across branches and dividing by all sampled loans. Compare the result with one half.",
+      "result": "45 of 100 loans were on time. The reported 65% equals (90% + 40%) / 2, which gives each branch equal weight. Under the pooled definition in Methods, fewer than half of the sampled loans were on time.",
+      "limits": "The calculation takes Table 1 as given and applies only to the sampled loans."
+    },
+    {
+      "id": "c2",
+      "statement": "North had a higher on-time fraction than South.",
+      "locator": "Results, opening sentence",
+      "role": "key_support",
+      "coverage": "direct",
+      "outcome": "consistent",
+      "scope": "publication",
+      "sources": [
+        {
+          "url": "https://github.com/petergpt/big-paper-audit/blob/5e0c5e784006a003fdacff740d05e40b337661dc/docs/practice/library-returns.txt",
+          "locator": "Table 1, North and South rows",
+          "version": "Technical note 1, final edition"
+        }
+      ],
+      "check": "Divide 9 by 10 for North and 36 by 90 for South.",
+      "result": "North had 90% on-time returns and South had 40%, as reported.",
+      "limits": "The comparison describes these sampled loans in the observed quarter."
+    },
+    {
+      "id": "c3",
+      "statement": "Introducing reminders improved on-time returns relative to the previous quarter.",
+      "locator": "Conclusion, final sentence",
+      "role": "central",
+      "coverage": "blocked",
+      "outcome": "not_tested",
+      "scope": "publication",
+      "sources": [
+        {
+          "url": "https://github.com/petergpt/big-paper-audit/blob/5e0c5e784006a003fdacff740d05e40b337661dc/docs/practice/library-returns.txt",
+          "locator": "Appendix A, availability of prior-quarter and reminder records",
+          "version": "Technical note 1, final edition"
+        }
+      ],
+      "check": "Looked for the previous quarter's returns and a comparison that could identify the effect of reminders.",
+      "result": "Appendix A says the consortium retained the earlier outcomes and the reminder assignment or comparison design. The packet supplies only current-quarter totals.",
+      "limits": "Prior-quarter outcomes could establish a change over time. Attributing that change to reminders also requires a credible causal comparison."
+    }
+  ]
+}

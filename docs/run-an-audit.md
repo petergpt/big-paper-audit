@@ -8,6 +8,7 @@ Start with one paper and one claim that matters. Return its source, a check anot
 | Find papers in a field | [Select papers and freeze the roster](find-papers.md). |
 | Compare the agents doing the auditing | [Set up two matched exercises](compare-auditing-agents.md). |
 | Assign a blind reviewer | Send the [independent reviewer brief](independent-reviewer.md) and the neutral primary sources. Keep worked examples and prior findings with the coordinator. |
+| Contribute a completed audit | [Submit it for review](https://github.com/petergpt/big-paper-audit/blob/main/CONTRIBUTING.md). Include the version you checked, the evidence and what remains open. |
 
 ## Give this to an agent
 
