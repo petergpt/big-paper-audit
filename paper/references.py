@@ -26,6 +26,7 @@ HISTORICAL = {
 DOCUMENTS = {
     "docs/methods.md": ("methods-reference", "Methods and scope"),
     "docs/run-an-audit.md": ("audit-guide", "Run your own audit"),
+    "docs/independent-reviewer.md": ("independent-reviewer", "Answer-free reviewer brief"),
     "docs/find-papers.md": ("find-papers", "Selecting papers"),
     "docs/compare-auditing-agents.md": ("compare-auditors", "Comparing auditing agents"),
     "docs/practice/library-returns.txt": ("practice", "Practice audit"),
@@ -299,9 +300,14 @@ def render_references(register, mark, prior_html, selected_ids=(), *, film_credi
         section["id"] = "figure-" + anchor
         plots.append(fold("plot-" + anchor, title, str(section)))
     archive += fold("plots", "Plots and field tables", ''.join(plots))
+    reviewer_filename = "independent-reviewer.md"
+    reviewer_data = b64encode((ROOT / "docs" / reviewer_filename).read_bytes()).decode("ascii")
+    reviewer_download = (
+        f'<p><a download="{reviewer_filename}" href="data:text/markdown;charset=utf-8;base64,{reviewer_data}">'
+        'Download the answer-free reviewer brief (.md)</a></p>')
     guide_kit = download_kit(
         ROOT / "docs",
-        ["run-an-audit.md", "find-papers.md", "compare-auditing-agents.md",
+        ["run-an-audit.md", reviewer_filename, "find-papers.md", "compare-auditing-agents.md",
          "practice/library-returns.txt", "practice/review-key.md"],
         "big-paper-audit-guide.zip", "Download the guide and practice files (.zip)")
     example = ROOT / "examples/500"
@@ -310,7 +316,7 @@ def render_references(register, mark, prior_html, selected_ids=(), *, film_credi
     replay_kit = download_kit(example, replay_files, "big-paper-audit-mammal-replay.zip",
                               "Download the replay and four input tables (.zip)")
     inserts = {"methods-reference": str(old.select_one("#methods .two")),
-               "audit-guide": guide_kit, "replay-500": replay_kit}
+               "audit-guide": guide_kit, "independent-reviewer": reviewer_download, "replay-500": replay_kit}
     sources = {anchor: fold(anchor, label, inserts.get(anchor, "") + source_document(path, anchor))
                for path, (anchor, label) in DOCUMENTS.items()
                if path != "NOTICES.md"}

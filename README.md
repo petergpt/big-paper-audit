@@ -28,6 +28,8 @@ Give your agent the illustrated paper and a DOI or file, then ask them to follow
 
 [Audit a paper or model claim](docs/run-an-audit.md) · [Find papers in a field](docs/find-papers.md) · [Compare two auditing agents](docs/compare-auditing-agents.md)
 
+For an independent check, give a fresh reviewer the [answer-free reviewer brief](docs/independent-reviewer.md) and the source material. Ask them to record their result before sharing yours.
+
 ## The audit in charts
 
 <picture>
