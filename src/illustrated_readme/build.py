@@ -128,10 +128,10 @@ def build(args):
     src=readme.read_text()
     src=re.sub(r"<!--\s*film-preview:start\s*-->.*?<!--\s*film-preview:end\s*-->","",src,flags=re.S)
     doc=fragment(src)
+    h1=doc.find("h1").extract()
+    # The GitHub edition uses a linked cover image for its title.
+    title=h1.get_text(strip=True) or h1.a["title"]
     rewrite_resources(doc,root,output)
-    h1=doc.find("h1")
-    title=h1.get_text()
-    h1.extract()
     sections=section_groups([t for t in doc.children if isinstance(t,Tag)],"h2")
     opening=sections.pop("")
     chart_nodes=sections["The audit in charts"]
