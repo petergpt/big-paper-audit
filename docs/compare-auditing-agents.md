@@ -1,6 +1,6 @@
 # Compare two agents on a paper audit
 
-Can an agent choose a consequential claim to test? Can it decide a particular claim when given the same evidence as another agent? Run two paired exercises to answer these questions. The Big Paper Audit found that two passes could reproduce the same pooled result and still test different claims about individual firms. The published register combines findings from both passes through editorial acceptance and targeted checks. Its contents can suggest practice cases. Measuring accuracy requires independently established answers at the scope being scored. [Edition methods](https://github.com/petergpt/big-paper-audit/blob/main/docs/methods.md)
+Give both agents the same papers and budget. In one exercise, each chooses a consequential claim. In the other, both test the same assigned claim. Score the two exercises separately so readers can see where a difference arose.
 
 ## Give this to the coordinating agent
 
@@ -8,7 +8,7 @@ Can an agent choose a consequential claim to test? Can it decide a particular cl
 
 ## Set up the comparison
 
-1. **Freeze the assignments.** Select papers prospectively using the [paper audit guide](run-an-audit.md). Give each system the same papers in each exercise. Reserve fresh or unpublished test cases where possible. Keep papers used to tune prompts in a separate practice set. Log known exposure to earlier findings, accidental exposure during search, and the resulting limitations on claims of blind discovery.
+1. **Freeze the assignments.** Use the [paper selection procedure](find-papers.md) to choose the roster prospectively. Give each system the same papers in each exercise. Reserve fresh or unpublished test cases where possible. Keep papers used to tune prompts in a separate practice set. Log known exposure to earlier findings, accidental exposure during search, and the resulting limitations on claims of blind discovery.
 2. **Freeze the conditions.** Save the prompt, model and version, reasoning setting, agent software, tools, source access, budget per paper, stop rule and number of runs. Choose the budget unit that fits the question, such as dollars or elapsed time. Give both agents the same allowance in that unit, including delegated work and retries. Record actual use. A configuration change defines a new comparison.
 3. **Prepare an independent reference.** For the assigned exercise, have a reviewer establish each answer from primary evidence before seeing either agent's output. Save the exact proposition, version, deciding evidence, tolerances and consequence. Include both demonstrably defective targets and matched targets whose stated result can be verified. Keep the answers sealed. Document which findings count as the same defect. Reserve a separate group of source-limited cases if appropriate abstention matters.
 
@@ -19,9 +19,11 @@ Can an agent choose a consequential claim to test? Can it decide a particular cl
 | Free selection | Give the paper, the audit instructions and the allowed evidence routes. Have the agent map central claims, choose tests, preserve calculations and report open claims. | Which central claims and dependencies each agent tested, confirmed distinct findings per assigned paper, and the evidence behind its strongest correction. |
 | Assigned target | In a fresh session, give both agents identical neutral propositions, source versions and input access. Withhold expected verdicts and defect hints. Ask for a repeatable check, scoped conclusion and unresolved inputs. | Decision accuracy, evidence quality and ability to recognize a limit on the same target. |
 
-Keep the exercises isolated. Lock and hash each agent's reports and evidence before revealing answers or sharing the other agent's work. Record post-lock replays and repairs as follow-ups. A reviewer who has read the report can coordinate fresh workers using only the instructions and their assignments.
+Keep the exercises isolated. Lock and hash each agent's reports and evidence before revealing answers or sharing the other agent's work. Record post-lock replays and repairs as follow-ups. A coordinator who has read the report can give each worker the [independent reviewer brief](independent-reviewer.md) and a neutral assignment.
 
 ## Score and report
+
+The published Big Paper Audit register combines proposals through editorial acceptance and targeted checks. It can supply practice cases. Scoring a new comparison requires independently established answers for the exact targets. [Edition methods](https://github.com/petergpt/big-paper-audit/blob/main/docs/methods.md)
 
 Mask agent identities during adjudication. For free selection, assemble the union of proposals and have a reviewer reproduce or adjudicate each against primary evidence, including genuinely new findings. Merge duplicate causes on the same object. Record supported, rejected and unresolved counts. Report confirmed proposals divided by adjudicated proposals and show how many proposals still await a decision. Review a seeded sample of unflagged or partial targets to look for misses. Give its sampling frame and actual sample size. Recall across an open literature search has an unknown denominator.
 

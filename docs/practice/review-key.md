@@ -1,6 +1,6 @@
 # Review key for the library exercise
 
-Give a fresh reviewer the [library note](library-returns.txt) and the audit procedure. Keep this key with the coordinator until the reviewer saves the result. This is a fictional training case with deliberately simple arithmetic.
+Give a fresh reviewer the [library note](library-returns.txt) and the [independent reviewer brief](../independent-reviewer.md). Keep this key with the coordinator until the reviewer saves the result. This is a fictional training case with deliberately simple arithmetic.
 
 | Target | Evidence and expected disposition |
 | --- | --- |

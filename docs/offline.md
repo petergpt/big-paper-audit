@@ -1,18 +1,18 @@
 # Open the findings browser offline
 
-1. On the repository page choose **Code → Download ZIP**, or clone the repository with Git.
-2. Extract the ZIP. In the extracted folder, double-click **browser/index.html**. A current browser with JavaScript enabled will display the index. GitHub’s HTML file view shows the source code.
+1. On the repository page choose **Code → Download ZIP** and extract the folder, or clone the repository with Git.
+2. In your copy, double-click **browser/index.html**. A current browser with JavaScript enabled will display the index. GitHub’s HTML file view shows the source code.
 3. Select **Findings**, **Papers**, **Claims** or **Holds**. Search by title, DOI, text or record ID. Open a row for the reported claim, evidence, scope and source links. Bookmark the address to return to that record in the same copy.
 
 The index embeds all four collections and works as a single file. External publications and data archives need an internet connection.
 
 Open the [interactive field guide](../guide/index.html) to watch the film in six chapters. The opening chapters count errors across the full roster and then among its 180 papers with at least 10,000 citations. Three illustrated checks follow. How much of the income gap between countries did delays in adopting technology explain? How many distinct combinations of four ions passed a materials search? How strongly did telescope measurements favour a moon orbiting a distant planet? The guide also includes two additional case records and interactive charts. For deeper reading, the [print paper](../paper/big-paper-audit.pdf) illustrates all five examples. The [illustrated paper](../paper/index.html) is also available in HTML. The media folder contains the film, standalone player, case figures, captions and transcript.
 
-Open [the illustrated README](../readme/index.html) in a browser after extraction. The file includes the complete film, English captions, transcript, typeface and charts. The film plays when you press **Play**.
+Open [the illustrated README](../readme/index.html) in a browser from your local copy. The file includes the complete film, English captions, transcript, typeface and charts. The film plays when you press **Play**.
 
 ## Reproduce the public results
 
-From the extracted repository root, use Python 3.11 or later with its standard SQLite module. No packages or downloads are required.
+From the repository root, use Python 3.11 or later with its standard SQLite module. No packages or downloads are required.
 
 ```sh
 python3 -B reproduce.py

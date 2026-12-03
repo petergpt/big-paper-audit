@@ -1,10 +1,19 @@
 # Run a Big Paper Audit on a new paper
 
-Give an agent a paper, a field to search, or the names of auditing models you want to compare. The smallest useful audit is one claim with a primary-source locator, a check another reader can repeat, and a statement of what remains open.
+Start with one paper and one claim that matters. Return its source, a check another reader can repeat and a clear account of what the evidence leaves open.
 
-> Use the Big Paper Audit procedure on **[paper DOI, URL or file]**. Read the paper, list its central claims, then test the most consequential feasible claim. Save the claim and what would change your mind before running the test. Return your source locator, repeatable calculation, result, strongest alternative explanation, and the exact limits of your evidence. List the central claims you left open. If the deciding evidence is missing, say what you tried and what would settle it.
+| What you want to do | Where to start |
+| --- | --- |
+| Audit a paper or a scientific model | Use the prompt below. Identify the paper or model release and the claim you want tested. |
+| Find papers in a field | [Select papers and freeze the roster](find-papers.md). |
+| Compare the agents doing the auditing | [Set up two matched exercises](compare-auditing-agents.md). |
+| Assign a blind reviewer | Send the [independent reviewer brief](independent-reviewer.md) and the neutral primary sources. Keep worked examples and prior findings with the coordinator. |
 
-For a full paper audit, ask for a disposition on **every mapped claim**. For a scientific model, specify the paper or model release and the claim you want evaluated, such as a prediction error, a guarantee, or a reported advantage over a baseline. For a field with no named paper, start with [Find papers to audit](find-papers.md). For a comparison of the agents doing the auditing, start with [Compare auditing agents](compare-auditing-agents.md).
+## Give this to an agent
+
+> Use the Big Paper Audit procedure on **[paper DOI, URL or file]**. List its central claims, then test the most consequential feasible one. Save what would change your mind before running the check. Show the source and location, repeatable calculation or derivation, result, strongest alternative explanation and limits. List the central claims still open and what would settle them. Mark proposed findings pending independent review.
+
+For a full paper audit, request a disposition for **every mapped claim**. For a model claim, name the result you want checked, such as a prediction error, a guarantee or an advantage over a baseline.
 
 ## From a paper to a check
 
@@ -60,12 +69,14 @@ Lead the reader from the source to the original result, corrected or bounded res
 
 ## Try it before assigning a research paper
 
-For a short training run, give a fresh agent the procedure above and the [one-page library note](practice/library-returns.txt). After it saves a result, check it against the [coordinator’s answer key](practice/review-key.md). This tests whether the agent can find one discrepancy, preserve a valid comparison and recognize missing evidence. For a blind attempt, send the source file directly and withhold the key.
+For a short training run, give a fresh agent the [independent reviewer brief](independent-reviewer.md) and the [one-page library note](practice/library-returns.txt). After it saves a result, check it against the [coordinator’s answer key](practice/review-key.md). This tests whether the agent can find one discrepancy, preserve a valid comparison and recognize missing evidence. For a blind attempt, send the source file directly and withhold the key.
 
 ## Replay a published example
 
 From the public repository root run `python3 -B examples/500/check.py`. The script verifies four input hashes. The tables give 22.44 million tonnes for wild land mammals and 39.00 for marine mammals. Their sum, 61.44, exceeds the 38.90 reported for sheep. Sheep still outweigh wild **land** mammals. This directly checks the comparison conditional on the released estimates. Independently checking how those biomass estimates were obtained would need other evidence. Label this exercise a **replay of a disclosed finding**. [Inputs, calculation and paper](https://github.com/petergpt/big-paper-audit/tree/main/examples/500)
 
-One excluded candidate illustrates the value of this step. Our import of King, Pan and Roberts’s post records turned both an empty string and the literal site key `N/A` into a missing value. That created 341 apparent duplicates. Reading the keys as the authors did recovered two distinct groups of 10 and 331 records. The proposed duplicate finding was withdrawn. [Original lookup data](https://dataverse.harvard.edu/api/access/datafile/3009305)
+## When the audit caused the discrepancy
 
-The published audit accepted scoped proposals by editorial decision and rechecked selected disagreements after the blind records were locked. The review steps above describe how to conduct a new audit. In a blind exercise, a coordinator who reads the report should pass reviewers only the procedure and neutral assignments. For the general audit procedure, copy the sections from “From a paper to a check” through “Review before communicating a finding.” Keep the examples, register and expected answers out of their packets and record any prior exposure. [Methods used for the published edition](https://github.com/petergpt/big-paper-audit/blob/main/docs/methods.md)
+Our import of King, Pan and Roberts’s post records turned both an empty string and the literal site key `N/A` into a missing value. That created 341 apparent duplicates. Reading the keys as the authors did recovered two distinct groups of 10 and 331 records. The proposed duplicate finding was withdrawn. [Original lookup data](https://dataverse.harvard.edu/api/access/datafile/3009305)
+
+The historical register counts findings accepted by editorial decision. After the blind records were locked, editors rechecked selected disagreements. [Methods used for the published edition](https://github.com/petergpt/big-paper-audit/blob/main/docs/methods.md)

@@ -2,7 +2,7 @@
 
 **About $7 per paper.** At OpenAI’s Standard API prices on 2 December 2026, the recorded scientific work would have cost **$6,986.00**. GPT-6.2 Sol accounted for **$4,577.00** and GPT-6.2 Astra for **$2,409.00**, including web searches. The project ran on subscriptions. These figures estimate the price of the same usage through the API. [Usage and rates](../data/review-usage.json)
 
-| Scientific work | Model tokens | Web searches | Estimated cost |
+| Scientific work | Token cost | Search cost | Estimated total |
 | --- | ---: | ---: | ---: |
 | Original audit, including the separate November replication | $4,383.92 | $228.26 | **$4,612.18** |
 | Independent Astra re-audit of all 1,000 papers | $2,104.97 | $29.69 | **$2,134.66** |
