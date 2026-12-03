@@ -16,6 +16,7 @@ from markdown_it import MarkdownIt
 
 
 PUBLIC = "https://github.com/petergpt/big-paper-audit"
+README_FILM = Path("media/readme/science-reporter-one-take")
 MARKDOWN = MarkdownIt("commonmark", {"html": True, "linkify": False}).enable("table")
 MIME = {".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp",
         ".mp4": "video/mp4", ".vtt": "text/vtt", ".ttf": "font/ttf", ".gif": "image/gif"}
@@ -55,11 +56,11 @@ def public_url(path):
     name = path.name
     if path.parts[0] == "deliverables":
         if name.endswith(".mp4"):
-            return f"{PUBLIC}/raw/refs/heads/main/media/launch.mp4"
+            return f"{PUBLIC}/raw/refs/heads/main/{README_FILM.with_suffix('.mp4')}"
         if name.endswith(".vtt"):
-            return f"{PUBLIC}/raw/refs/heads/main/media/launch.vtt"
+            return f"{PUBLIC}/raw/refs/heads/main/{README_FILM.with_suffix('.vtt')}"
         if name.endswith(".md"):
-            return f"{PUBLIC}/blob/main/media/transcript.md"
+            return f"{PUBLIC}/blob/main/{README_FILM.with_suffix('.md')}"
         if name.endswith(".pdf"):
             return f"{PUBLIC}/raw/refs/heads/main/paper/big-paper-audit.pdf"
         if "kit" in name:
@@ -68,7 +69,7 @@ def public_url(path):
         if edition:
             return f"{PUBLIC}/raw/refs/heads/main/{edition[1]}/index.html"
         if re.fullmatch(r"big-paper-audit-v\d+\.html", name):
-            return f"{PUBLIC}/raw/refs/heads/main/media/launch.html"
+            return f"{PUBLIC}/raw/refs/heads/main/{README_FILM.with_suffix('.html')}"
         return f"{PUBLIC}/blob/main/docs/offline.md"
     if path.as_posix() == "docs/audit-rounds.md":
         return ""
@@ -142,11 +143,13 @@ def build(args):
     hero_links=next(t for t in opening if t.name=="p" and t.find("a"))
     links=[]
     secondary=[]
+    watch_url=public_url(README_FILM.with_suffix(".mp4"))
     for a in hero_links.find_all("a"):
         label=a.get_text(" ",strip=True)
         if "branded" in label.lower() or "illustrated readme" in label.lower():
             continue
         if label.lower().startswith("watch"):
+            watch_url=a["href"]
             a["href"]="#film"
             a.attrs.pop("data-local",None)
         if "transcript" in label.lower() or "captions" in label.lower() or "player" in label.lower() or "illustrated paper (html)" in label.lower():
@@ -163,9 +166,9 @@ def build(args):
     evidence_id=slug(evidence_title)
     chart_id=slug(chart_title)
     font_dir=args.font_dir or root/"src/film/film-assets"
-    film=args.film or root/"media/launch.mp4"
-    captions=args.captions or root/"media/launch.vtt"
-    transcript=args.transcript or root/"media/transcript.md"
+    film=args.film or root/README_FILM.with_suffix(".mp4")
+    captions=args.captions or root/README_FILM.with_suffix(".vtt")
+    transcript=args.transcript or root/README_FILM.with_suffix(".md")
     poster=args.poster or root/"media/readme/film-poster.png"
     caption_text=captions.read_text()
     if not caption_text.startswith("WEBVTT") or "-->" not in caption_text:
@@ -183,7 +186,7 @@ def build(args):
     native=f'''<video id="audit-film" controls playsinline preload="metadata" aria-label="Big Paper Audit film" poster="{data_uri(poster)}">
     <source src="{film_uri}" type="video/mp4">
     <track label="English" kind="captions" srclang="en" src="{vtt_uri}">
-    <a href="{PUBLIC}/raw/refs/heads/main/media/launch.mp4">Watch the film (MP4)</a>
+    <a href="{escape(watch_url, quote=True)}">Watch the film (MP4)</a>
     </video>'''
     player=f'''<section id="film" class="film"><div class="film-inside"><div class="film-heading"><h2>Watch the film</h2><a href="#{case_id}">Read the three cases <span aria-hidden="true">↓</span></a></div>
     {native}

@@ -2,10 +2,10 @@
 
 **We audited 1,000 papers with GPT-6.2 Astra and Sol for an estimated $7,000.** 855 had at least a minor error in the publication itself. Of those, 446 had a material or critical error. In 97, an error undermined a main conclusion. In 46 of those 97 papers, at least one central claim was overturned.
 
-[Read Big Paper Audit (PDF)](paper/big-paper-audit.pdf) · [Download the illustrated paper (HTML)](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/paper/index.html) · [Watch the film](media/launch.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/launch.html) · [Read the transcript](media/transcript.md) · [Download captions](media/launch.vtt) · [Download the illustrated README](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/readme/index.html) · [Explore the charts](#the-audit-in-charts)
+[Read Big Paper Audit (PDF)](paper/big-paper-audit.pdf) · [Download the illustrated paper (HTML)](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/paper/index.html) · [Watch the film](media/readme/science-reporter-one-take.mp4) · [Download the offline HTML player](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/media/readme/science-reporter-one-take.html) · [Read the transcript](media/readme/science-reporter-one-take.md) · [Download captions](media/readme/science-reporter-one-take.vtt) · [Download the illustrated README](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/readme/index.html) · [Explore the charts](#the-audit-in-charts)
 
 <!-- film-preview:start -->
-<a href="media/launch.mp4">
+<a href="media/readme/science-reporter-one-take.mp4">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="media/readme/film-poster.png">
     <img src="media/readme/film-preview.gif" alt="Animated excerpt from Big Paper Audit. Select to watch the full film with sound.">
@@ -110,4 +110,4 @@ We found 3,348 publication errors in 855 papers. Of these, 873 were material or 
 
 [Download the interactive field guide](https://raw.githubusercontent.com/petergpt/big-paper-audit/main/guide/index.html) · [Open the findings browser offline](docs/offline.md) · [Find the original sources](docs/sources.md) · [Download the public register](data/register.json) · [Read the data dictionary](docs/data-dictionary.md)
 
-[Edition and file digests](data/edition.json) · [Rebuild the film](src/film/README.md) · [Licenses and credits](NOTICES.md)
+[Edition and file digests](data/edition.json) · [Rebuild the README film preview](src/film/README.md) · [Licenses and credits](NOTICES.md)

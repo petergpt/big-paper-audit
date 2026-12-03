@@ -41,7 +41,7 @@ def export(movie, output, ffmpeg):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=ROOT / "media/launch.mp4")
+    parser.add_argument("--input", type=Path, default=ROOT / "media/readme/science-reporter-one-take.mp4")
     parser.add_argument("--output", type=Path, default=ROOT / "media/readme")
     parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()

@@ -1,0 +1,126 @@
+WEBVTT
+
+00:00:00.175 --> 00:00:05.030
+We audited 1,000 papers
+with GPT-6.2 Astra and Sol.
+
+00:00:05.130 --> 00:00:08.010
+855 had at least a minor error.
+
+00:00:08.130 --> 00:00:11.190
+446 had a material or critical error.
+
+00:00:11.190 --> 00:00:13.890
+In 97, an error undermined
+a main conclusion.
+
+00:00:14.070 --> 00:00:18.370
+Of those 1,000 papers, 180 had
+at least 10,000 citations each.
+
+00:00:18.540 --> 00:00:21.310
+78 of those had a material
+or critical error.
+
+00:00:21.470 --> 00:00:23.420
+Here are 3 examples
+from the full audit.
+
+00:00:23.600 --> 00:00:26.330
+The first is about why some countries
+are richer than others.
+
+00:00:26.330 --> 00:00:29.500
+Two economists looked at when countries
+began using technologies
+
+00:00:29.500 --> 00:00:31.210
+like railways and telephones.
+
+00:00:31.210 --> 00:00:33.210
+They said later adoption explained
+
+00:00:33.210 --> 00:00:35.940
+at least a quarter of the income gap
+between countries.
+
+00:00:35.940 --> 00:00:39.000
+Yet their own spreadsheet
+gives 15.5%.
+
+00:00:39.000 --> 00:00:41.380
+Later adoption still mattered
+in their model.
+
+00:00:41.380 --> 00:00:44.210
+The paper overstated how much
+of the gap it explained.
+
+00:00:44.280 --> 00:00:46.600
+In chemistry, the problem
+was double counting.
+
+00:00:46.600 --> 00:00:50.420
+Researchers reported that more than
+10 billion combinations of 4 ions
+
+00:00:50.420 --> 00:00:52.810
+passed their tests
+for possible new materials.
+
+00:00:52.810 --> 00:00:55.600
+But the same 4 ions,
+in the same proportions,
+
+00:00:55.600 --> 00:00:57.040
+could turn up on several lists.
+
+00:00:57.130 --> 00:00:59.860
+We kept their tests
+and counted each combination once.
+
+00:00:59.990 --> 00:01:03.000
+That left 5.7 billion
+distinct candidates.
+
+00:01:03.000 --> 00:01:06.220
+The third paper asked whether
+a distant planet might have a moon.
+
+00:01:06.360 --> 00:01:09.440
+Astronomers compared 2 explanations
+for dips in starlight:
+
+00:01:09.440 --> 00:01:11.710
+a planet with a moon,
+or a planet on its own
+
+00:01:11.710 --> 00:01:14.460
+crossing its star
+earlier or later than expected.
+
+00:01:14.460 --> 00:01:18.090
+The paper said the data favoured
+the moon model by over 7,000 to 1.
+
+00:01:18.090 --> 00:01:19.350
+That was an earlier result.
+
+00:01:19.350 --> 00:01:22.840
+In the final calculation, the planet alone
+fitted the data better than before.
+
+00:01:23.000 --> 00:01:25.980
+The moon model still led,
+but by 27 to 1.
+
+00:01:26.110 --> 00:01:28.420
+The paper overstated
+the evidence for a moon.
+
+00:01:28.520 --> 00:01:30.520
+You can explore all 1,000 papers
+
+00:01:30.520 --> 00:01:33.280
+and check our calculations
+in Big Paper Audit on GitHub.
