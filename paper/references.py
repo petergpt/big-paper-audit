@@ -42,12 +42,6 @@ DOCUMENTS = {
     "examples/500/replay.json": ("results-500", "Mammal replay output"),
     "examples/500/sources.json": ("inputs-500", "Mammal input versions and credits"),
     "NOTICES.md": ("credits", "Rights and credits"),
-    "src/film/narration/CREDIT.md": ("narration-credit", "Narration attribution"),
-    "src/film/narration/caption-cues.json": ("film-cues", "Caption cues"),
-    "src/film/narration/chart-cues.json": ("film-chart-cues", "Timing for chart changes"),
-    "src/film/narration/word-cues.json": ("film-word-cues", "Word timing"),
-    "src/film/narration/script.json": ("film-script", "Narration script"),
-    "src/film/narration/timings.json": ("film-timing", "Narration timing"),
     "src/film/film-assets/Geist-OFL.txt": ("geist-license", "Geist license"),
     "src/film/film-assets/Newsreader-OFL.txt": ("newsreader-license", "Newsreader license"),
     "src/film/film-assets/SourceSans3-OFL.txt": ("sourcesans-license", "Source Sans 3 license"),
@@ -78,6 +72,8 @@ def local_link(source, url):
         return url
     target = (source.parent / parts.path).resolve() if parts.path else source
     path = target.relative_to(ROOT).as_posix()
+    if path == "paper/index.html" and parts.fragment:
+        return "#" + parts.fragment
     if path == "browser/index.html" and parts.fragment.startswith("finding-"):
         return "#record-" + parts.fragment[8:]
     if path == "examples/500":
@@ -87,13 +83,38 @@ def local_link(source, url):
     return REPO + "/blob/main/" + path + ("#" + parts.fragment if parts.fragment else "")
 
 
+def paper_edition_text(path, raw):
+    """Point the repository's viewing instructions and launch credits at this paper's film."""
+    if path == "NOTICES.md":
+        paragraphs = raw.split("\n\n")
+        return "\n\n".join(
+            "[Play the Science Reporter film](paper/index.html#science-reporter) · "
+            "[Narration credits](paper/index.html#narration-credit)"
+            if "(src/film/narration/CREDIT.md)" in paragraph else paragraph
+            for paragraph in paragraphs)
+    if path == "docs/offline.md":
+        return raw.replace(
+            "Open the [interactive field guide](../guide/index.html) to watch the film in six chapters.",
+            "Watch the [Science Reporter film in this paper](../paper/index.html#science-reporter)."
+        ).replace(
+            "The media folder contains the film, standalone player, case figures, captions and transcript.",
+            "The embedded player includes downloadable English captions and the transcript."
+        ).replace(
+            " The file includes the complete film, English captions, transcript, typeface and charts."
+            " The film plays when you press **Play**.", "")
+    return raw
+
+
+def render_markdown(raw):
+    return MarkdownIt("commonmark", {"html": False}).enable("table").render(raw)
+
+
 def source_document(path, anchor):
     source = ROOT / path
     raw = source.read_text(encoding="utf-8")
     if source.suffix != ".md":
         return '<pre tabindex="0">' + escape(raw) + '</pre>'
-    markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
-    doc = BeautifulSoup(markdown.render(raw), "html.parser")
+    doc = BeautifulSoup(render_markdown(paper_edition_text(path, raw)), "html.parser")
     for title in doc.find_all(re.compile("^h[1-6]$")):
         title["id"] = anchor + "--" + slug(title.get_text())
         title.name = "h4" if title.name == "h1" else "h5"
@@ -240,7 +261,7 @@ REF_SCRIPT = """
 """
 
 
-def render_references(register, mark, prior_html, selected_ids=()):
+def render_references(register, mark, prior_html, selected_ids=(), *, film_credit, film_script, film_captions):
     """Build expandable references from checked source files and the previous paper figures."""
     old = BeautifulSoup(prior_html, "html.parser")
     findings = {row["id"]: row for row in register["findings"]}
@@ -294,8 +315,12 @@ def render_references(register, mark, prior_html, selected_ids=()):
                for path, (anchor, label) in DOCUMENTS.items()
                if path != "NOTICES.md"}
     credits = source_document("NOTICES.md", "credits")
-    for key in ("narration-credit", "film-script", "film-cues", "film-chart-cues", "film-word-cues",
-                "film-timing", "geist-license", "newsreader-license", "sourcesans-license", "mit-license"):
+    credits += "\n".join((
+        fold("narration-credit", "Narration attribution", render_markdown(film_credit).rstrip()),
+        fold("film-script", "Narration script", render_markdown(film_script).rstrip()),
+        fold("film-cues", "English caption cues", '<pre tabindex="0">' + escape(film_captions) + '</pre>'),
+    ))
+    for key in ("geist-license", "newsreader-license", "sourcesans-license", "mit-license"):
         credits += sources.pop(key)
     sources["credits"] = fold("credits", "Rights and credits", credits)
     archive += sources.pop("methods-reference") + sources.pop("audit-guide")

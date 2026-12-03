@@ -1,4 +1,4 @@
-"""Rebuild the illustrated public paper with python3 -B paper/build.py."""
+"""Rebuild the illustrated public paper with python3 paper/build.py."""
 from base64 import b64encode
 from collections import Counter
 from hashlib import sha256
@@ -20,6 +20,26 @@ from selected_cases import CASES, CASE_CSS, render_cases
 
 def read_json(name):
     return json.loads((ROOT / "data" / name).read_bytes())
+
+
+def narration_text(player, transcript):
+    """Split the downloadable transcript at the recording credit shared with the public player."""
+    with player.open(encoding="utf-8") as lines:
+        for line in lines:
+            if line.startswith("const filmData = "):
+                data, _ = json.JSONDecoder().raw_decode(line.removeprefix("const filmData = "))
+                break
+        else:
+            raise ValueError(f"Missing filmData in {player.name}")
+
+    credit = data["narration"]["credit"].strip()
+    text = transcript.decode("utf-8").strip()
+    if not credit.startswith("# ") or not text.endswith("\n\n" + credit):
+        raise ValueError("The transcript and standalone player disagree on the recording credit")
+    script = text.removesuffix(credit).strip()
+    if not script.startswith("# "):
+        raise ValueError("Missing transcript heading")
+    return script.partition("\n")[2].strip(), credit.partition("\n")[2].strip()
 
 
 def mark(value, maximum, ink):
@@ -151,12 +171,20 @@ def main():
     results = "".join(
         f'<div class="result-row"><strong>{counts[key]}</strong><span>{label}</span>'
         f'{mark(counts[key], sample_n, ink)}</div>' for key, label, ink in rows)
+    film = ROOT / "media/readme/science-reporter-one-take"
+    captions = film.with_suffix(".vtt").read_bytes()
+    transcript = film.with_suffix(".md").read_bytes()
+    script, credit = narration_text(film.with_suffix(".html"), transcript)
+    references = render_references(register, mark, prior_html, case_ids, film_credit=credit,
+                                   film_script=script, film_captions=captions.decode("utf-8"))
     page = Template((HERE / "template.html").read_text()).substitute(
+        film_mp4=b64encode(film.with_suffix(".mp4").read_bytes()).decode("ascii"),
+        film_vtt=b64encode(captions).decode("ascii"), film_md=b64encode(transcript).decode("ascii"),
         styles=styles + (HERE / "edition.css").read_text() + CASE_CSS,
         print_styles=(HERE / "print.css").read_text(),
         font_license=font_license,
         citation_group_size=len(highly_cited), citation_group_serious=len(highly_cited & serious_ids),
-        results=results, cases=cases, references=render_references(register, mark, prior_html, case_ids))
+        results=results, cases=cases, references=references)
     page = "\n".join(line.rstrip() for line in page.split("\n"))
     (HERE / "index.html").write_text(page, encoding="utf-8")
 
