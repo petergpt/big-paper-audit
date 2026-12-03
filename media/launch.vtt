@@ -1,91 +1,91 @@
 WEBVTT
 
-00:00:00.260 --> 00:00:01.839
+00:00:00.255 --> 00:00:02.180
 We audited 1,000 papers
 
-00:00:01.839 --> 00:00:04.462
+00:00:02.180 --> 00:00:05.600
 with GPT-6.2 Astra and Sol.
 
-00:00:04.769 --> 00:00:08.244
+00:00:06.310 --> 00:00:09.200
 855 had at least a minor error.
 
-00:00:08.548 --> 00:00:11.756
+00:00:09.780 --> 00:00:13.330
 In 97, an error undermined a main conclusion.
 
-00:00:13.188 --> 00:00:15.100
+00:00:14.718 --> 00:00:16.348
 Each dot is one paper.
 
-00:00:15.344 --> 00:00:18.461
+00:00:16.788 --> 00:00:19.668
 Its colour shows the most serious error we found.
 
-00:00:19.082 --> 00:00:22.635
+00:00:20.208 --> 00:00:23.308
 Watch the same papers move
 into groups by citation count.
 
-00:00:22.861 --> 00:00:26.539
+00:00:23.978 --> 00:00:27.588
 Even among the most cited
 papers, we found serious errors.
 
-00:00:26.753 --> 00:00:29.099
+00:00:28.158 --> 00:00:30.268
 Here are two examples from the audit.
 
-00:00:30.991 --> 00:00:34.228
+00:00:32.127 --> 00:00:36.397
 Why are average incomes higher
 in some countries than in others?
 
-00:00:34.466 --> 00:00:37.833
+00:00:37.147 --> 00:00:40.867
 Two economists looked at when
 countries began using technologies
 
-00:00:37.833 --> 00:00:39.533
+00:00:40.867 --> 00:00:42.807
 like railways and telephones.
 
-00:00:39.759 --> 00:00:41.477
+00:00:43.567 --> 00:00:45.387
 They said later adoption explained
 
-00:00:41.477 --> 00:00:44.043
+00:00:45.387 --> 00:00:47.897
 at least a quarter of the income gap between countries.
 
-00:00:44.249 --> 00:00:45.643
+00:00:48.717 --> 00:00:50.397
 Yet their own spreadsheet gives
 
-00:00:45.643 --> 00:00:48.232
+00:00:50.397 --> 00:00:52.297
 15.5% of that gap.
 
-00:00:48.458 --> 00:00:51.604
+00:00:53.057 --> 00:00:55.917
 We repeated the calculation and got the same answer.
 
-00:00:51.819 --> 00:00:54.873
+00:00:56.617 --> 00:00:59.627
 Their model still links later adoption to lower incomes.
 
-00:00:55.529 --> 00:00:58.582
+00:01:00.387 --> 00:01:03.267
 The paper overstated how much of the gap that explains.
 
-00:01:00.503 --> 00:01:03.731
+00:01:05.158 --> 00:01:09.078
 Chemists used a computer to look
 for possible new materials.
 
-00:01:03.945 --> 00:01:06.755
+00:01:09.888 --> 00:01:12.618
 They reported that more than 10 billion combinations
 
-00:01:06.755 --> 00:01:08.706
+00:01:12.618 --> 00:01:14.828
 of four ions passed their tests.
 
-00:01:08.909 --> 00:01:11.091
+00:01:15.588 --> 00:01:17.938
 But their code could count the same four ions
 
-00:01:11.091 --> 00:01:13.634
+00:01:17.938 --> 00:01:20.918
 in the same proportions again on a different list.
 
-00:01:13.849 --> 00:01:16.740
+00:01:21.628 --> 00:01:24.408
 We kept their tests and counted each combination once.
 
-00:01:16.955 --> 00:01:20.101
+00:01:24.958 --> 00:01:28.018
 That left 5.7 billion distinct candidates.
 
-00:01:21.498 --> 00:01:24.331
+00:01:29.397 --> 00:01:33.127
 You can explore the papers and check our calculations
 
-00:01:24.331 --> 00:01:26.244
+00:01:33.377 --> 00:01:35.707
 in Big Paper Audit on GitHub.
 

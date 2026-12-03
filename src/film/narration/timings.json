@@ -1,169 +1,171 @@
 {
-  "voice_id": "en_GB-alba-medium",
+  "voice_id": "openai/gpt-4o-mini-tts/coral",
   "channels": 1,
-  "sample_rate_hz": 22050,
-  "total_seconds": 80.174014,
+  "sample_rate_hz": 24000,
+  "total_seconds": 89.764,
   "script_sha256": "11fa68218f6d5522d9ede2549c3604c020b9865e9e68b3b772017635f5403e5f",
+  "brief_sha256": "6fbd62bd2fcca259bc6326b5e85a0df9e2d81c1b5071c8eb0ea09e25fe843031",
+  "disclosure": "All five scenes use AI-generated narration by OpenAI’s GPT-4o mini TTS with the Coral voice.",
   "scenes": [
     {
       "file": "01.wav",
       "text": "We audited a thousand papers with GPT-6.2 Astra and Sol. Eight hundred and fifty-five had at least a minor error. In ninety-seven, an error undermined a main conclusion.",
-      "sha256": "94530c174c5b8a71721af2b0823fad8846556a32d942d8c57010df86f1a5075e",
-      "frames": 257010,
-      "duration_seconds": 11.655782,
+      "sha256": "d73536114edda063de17606a00cf84540f5e1266614e571f13406cf4d2cf7d19",
+      "frames": 317280,
+      "duration_seconds": 13.22,
       "sentence_cues": [
         {
           "text": "We audited a thousand papers with GPT-6.2 Astra and Sol.",
-          "start_seconds": 0.044989,
-          "end_seconds": 4.282041
+          "start_seconds": 0.075,
+          "end_seconds": 5.42
         },
         {
           "text": "Eight hundred and fifty-five had at least a minor error.",
-          "start_seconds": 4.532018,
-          "end_seconds": 8.064263
+          "start_seconds": 6.13,
+          "end_seconds": 9.02
         },
         {
           "text": "In ninety-seven, an error undermined a main conclusion.",
-          "start_seconds": 8.31424,
-          "end_seconds": 11.575782
+          "start_seconds": 9.6,
+          "end_seconds": 13.15
         }
       ],
       "start_seconds": 0.0,
-      "end_seconds": 11.655782
+      "end_seconds": 13.22
     },
     {
       "file": "02.wav",
       "text": "Each dot is one paper. Its colour shows the most serious error we found. Watch the same papers move into groups by citation count. Even among the most cited papers, we found serious errors. Here are two examples from the audit.",
-      "sha256": "0c3d381a7820a925548d7f14f46d6a9021c6d4f53d4d3d3d9bcd32526d16d451",
-      "frames": 354599,
-      "duration_seconds": 16.081587,
+      "sha256": "346f643a2b2beeada2c3a6028e053339acee1d7c9f1eec65b3713a168df5593f",
+      "frames": 377400,
+      "duration_seconds": 15.725,
       "sentence_cues": [
         {
           "text": "Each dot is one paper.",
-          "start_seconds": 0.044989,
-          "end_seconds": 2.003265
+          "start_seconds": 0.08,
+          "end_seconds": 1.71
         },
         {
           "text": "Its colour shows the most serious error we found.",
-          "start_seconds": 2.183265,
-          "end_seconds": 5.363991
+          "start_seconds": 2.15,
+          "end_seconds": 5.03
         },
         {
           "text": "Watch the same papers move into groups by citation count.",
-          "start_seconds": 5.543991,
-          "end_seconds": 9.537596
+          "start_seconds": 5.57,
+          "end_seconds": 8.67
         },
         {
           "text": "Even among the most cited papers, we found serious errors.",
-          "start_seconds": 9.717596,
-          "end_seconds": 13.441542
+          "start_seconds": 9.34,
+          "end_seconds": 12.95
         },
         {
           "text": "Here are two examples from the audit.",
-          "start_seconds": 13.621542,
-          "end_seconds": 16.001587
+          "start_seconds": 13.52,
+          "end_seconds": 15.63
         }
       ],
-      "start_seconds": 11.655782,
-      "end_seconds": 27.73737
+      "start_seconds": 13.22,
+      "end_seconds": 28.945
     },
     {
       "file": "03.wav",
       "text": "Why are average incomes higher in some countries than in others? Two economists looked at when countries began using technologies like railways and telephones. They said later adoption explained at least a quarter of the income gap between countries. Yet their own spreadsheet gives fifteen and a half per cent of that gap. We repeated the calculation and got the same answer. Their model still links later adoption to lower incomes. The paper overstated how much of the gap that explains.",
-      "sha256": "fc278c3b4576f70be076853d2c2ab0caaa5e5a12c11ff64671d9e88a5f90e2cc",
-      "frames": 612152,
-      "duration_seconds": 27.761995,
+      "sha256": "28e683378659faec184ca41b878690854f735ad4bddbbc7a1c9917d8d17bee37",
+      "frames": 751560,
+      "duration_seconds": 31.315,
       "sentence_cues": [
         {
           "text": "Why are average incomes higher in some countries than in others?",
-          "start_seconds": 0.044989,
-          "end_seconds": 3.32839
+          "start_seconds": 0.06,
+          "end_seconds": 4.33
         },
         {
           "text": "Two economists looked at when countries began using technologies like railways and telephones.",
-          "start_seconds": 3.50839,
-          "end_seconds": 8.632698
+          "start_seconds": 5.08,
+          "end_seconds": 10.74
         },
         {
           "text": "They said later adoption explained at least a quarter of the income gap between countries.",
-          "start_seconds": 8.812698,
-          "end_seconds": 13.14322
+          "start_seconds": 11.5,
+          "end_seconds": 15.83
         },
         {
           "text": "Yet their own spreadsheet gives fifteen and a half per cent of that gap.",
-          "start_seconds": 13.32322,
-          "end_seconds": 17.331565
+          "start_seconds": 16.65,
+          "end_seconds": 20.23
         },
         {
           "text": "We repeated the calculation and got the same answer.",
-          "start_seconds": 17.511565,
-          "end_seconds": 20.704308
+          "start_seconds": 20.99,
+          "end_seconds": 23.85
         },
         {
           "text": "Their model still links later adoption to lower incomes.",
-          "start_seconds": 20.884308,
-          "end_seconds": 23.972562
+          "start_seconds": 24.55,
+          "end_seconds": 27.56
         },
         {
           "text": "The paper overstated how much of the gap that explains.",
-          "start_seconds": 24.152562,
-          "end_seconds": 27.681995
+          "start_seconds": 28.32,
+          "end_seconds": 31.2
         }
       ],
-      "start_seconds": 27.73737,
-      "end_seconds": 55.499365
+      "start_seconds": 28.945,
+      "end_seconds": 60.26
     },
     {
       "file": "04.wav",
       "text": "Chemists used a computer to look for possible new materials. They reported that more than ten billion combinations of four ions passed their tests. But their code could count the same four ions in the same proportions again on a different list. We kept their tests and counted each combination once. That left five point seven billion distinct candidates.",
-      "sha256": "faef375e1aaf9a6990772aa25c47ae1529d8386fee2a0182d270697c0eb16e70",
-      "frames": 436168,
-      "duration_seconds": 19.780862,
+      "sha256": "d40047a0aad40ff1b57fe297b1b0d71c753625f4c6de40f1c0af93de903bc32e",
+      "frames": 552000,
+      "duration_seconds": 23.0,
       "sentence_cues": [
         {
           "text": "Chemists used a computer to look for possible new materials.",
-          "start_seconds": 0.044989,
-          "end_seconds": 3.330612
+          "start_seconds": 0.05,
+          "end_seconds": 3.97
         },
         {
           "text": "They reported that more than ten billion combinations of four ions passed their tests.",
-          "start_seconds": 3.510612,
-          "end_seconds": 8.305533
+          "start_seconds": 4.78,
+          "end_seconds": 9.72
         },
         {
           "text": "But their code could count the same four ions in the same proportions again on a different list.",
-          "start_seconds": 8.485533,
-          "end_seconds": 13.234014
+          "start_seconds": 10.48,
+          "end_seconds": 15.81
         },
         {
           "text": "We kept their tests and counted each combination once.",
-          "start_seconds": 13.414014,
-          "end_seconds": 16.339728
+          "start_seconds": 16.52,
+          "end_seconds": 19.3
         },
         {
           "text": "That left five point seven billion distinct candidates.",
-          "start_seconds": 16.519728,
-          "end_seconds": 19.700862
+          "start_seconds": 19.85,
+          "end_seconds": 22.91
         }
       ],
-      "start_seconds": 55.499365,
-      "end_seconds": 75.280227
+      "start_seconds": 60.26,
+      "end_seconds": 83.26
     },
     {
       "file": "05.wav",
       "text": "You can explore the papers and check our calculations in Big Paper Audit on GitHub.",
-      "sha256": "921c5a00e62edb7cfaf680aff2749f6425e77fecd2fd28f0f44e2fa2874c03c0",
-      "frames": 107908,
-      "duration_seconds": 4.893787,
+      "sha256": "78d913ab6942f257ec38e65e1153aa2f6083837fe2ad563ca27cdce410341e86",
+      "frames": 156096,
+      "duration_seconds": 6.504,
       "sentence_cues": [
         {
           "text": "You can explore the papers and check our calculations in Big Paper Audit on GitHub.",
-          "start_seconds": 0.044989,
-          "end_seconds": 4.813787
+          "start_seconds": 0.05,
+          "end_seconds": 6.36
         }
       ],
-      "start_seconds": 75.280227,
-      "end_seconds": 80.174014
+      "start_seconds": 83.26,
+      "end_seconds": 89.764
     }
   ]
 }

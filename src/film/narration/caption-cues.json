@@ -2,151 +2,151 @@
   "scenes": [
     [
       {
-        "start": 0.08,
-        "end": 1.659,
+        "start": 0.075,
+        "end": 2.0,
         "text": "We audited 1,000 papers"
       },
       {
-        "start": 1.659,
-        "end": 4.282,
+        "start": 2.0,
+        "end": 5.42,
         "text": "with GPT-6.2 Astra and Sol."
       },
       {
-        "start": 4.589,
-        "end": 8.064,
+        "start": 6.13,
+        "end": 9.02,
         "text": "855 had at least a minor error."
       },
       {
-        "start": 8.368,
-        "end": 11.576,
+        "start": 9.6,
+        "end": 13.15,
         "text": "In 97, an error undermined a main conclusion."
       }
     ],
     [
       {
-        "start": 0.091,
-        "end": 2.003,
+        "start": 0.08,
+        "end": 1.71,
         "text": "Each dot is one paper."
       },
       {
-        "start": 2.247,
-        "end": 5.364,
+        "start": 2.15,
+        "end": 5.03,
         "text": "Its colour shows the most serious error we found."
       },
       {
-        "start": 5.985,
-        "end": 9.538,
+        "start": 5.57,
+        "end": 8.67,
         "text": "Watch the same papers move into groups by citation count."
       },
       {
-        "start": 9.764,
-        "end": 13.442,
+        "start": 9.34,
+        "end": 12.95,
         "text": "Even among the most cited papers, we found serious errors."
       },
       {
-        "start": 13.656,
-        "end": 16.002,
+        "start": 13.52,
+        "end": 15.63,
         "text": "Here are two examples from the audit."
       }
     ],
     [
       {
-        "start": 0.091,
-        "end": 3.328,
+        "start": 0.06,
+        "end": 4.33,
         "text": "Why are average incomes higher in some countries than in others?"
       },
       {
-        "start": 3.566,
-        "end": 6.933,
+        "start": 5.08,
+        "end": 8.8,
         "text": "Two economists looked at when countries began using technologies"
       },
       {
-        "start": 6.933,
-        "end": 8.633,
+        "start": 8.8,
+        "end": 10.74,
         "text": "like railways and telephones."
       },
       {
-        "start": 8.859,
-        "end": 10.577,
+        "start": 11.5,
+        "end": 13.32,
         "text": "They said later adoption explained"
       },
       {
-        "start": 10.577,
-        "end": 13.143,
+        "start": 13.32,
+        "end": 15.83,
         "text": "at least a quarter of the income gap between countries."
       },
       {
-        "start": 13.349,
-        "end": 14.743,
+        "start": 16.65,
+        "end": 18.33,
         "text": "Yet their own spreadsheet gives"
       },
       {
-        "start": 14.743,
-        "end": 17.332,
+        "start": 18.33,
+        "end": 20.23,
         "text": "15.5% of that gap."
       },
       {
-        "start": 17.558,
-        "end": 20.704,
+        "start": 20.99,
+        "end": 23.85,
         "text": "We repeated the calculation and got the same answer."
       },
       {
-        "start": 20.919,
-        "end": 23.973,
+        "start": 24.55,
+        "end": 27.56,
         "text": "Their model still links later adoption to lower incomes."
       },
       {
-        "start": 24.629,
-        "end": 27.682,
+        "start": 28.32,
+        "end": 31.2,
         "text": "The paper overstated how much of the gap that explains."
       }
     ],
     [
       {
-        "start": 0.103,
-        "end": 3.331,
+        "start": 0.05,
+        "end": 3.97,
         "text": "Chemists used a computer to look for possible new materials."
       },
       {
-        "start": 3.545,
-        "end": 6.355,
+        "start": 4.78,
+        "end": 7.51,
         "text": "They reported that more than 10 billion combinations"
       },
       {
-        "start": 6.355,
-        "end": 8.306,
+        "start": 7.51,
+        "end": 9.72,
         "text": "of four ions passed their tests."
       },
       {
-        "start": 8.509,
-        "end": 10.691,
+        "start": 10.48,
+        "end": 12.83,
         "text": "But their code could count the same four ions"
       },
       {
-        "start": 10.691,
-        "end": 13.234,
+        "start": 12.83,
+        "end": 15.81,
         "text": "in the same proportions again on a different list."
       },
       {
-        "start": 13.449,
-        "end": 16.34,
+        "start": 16.52,
+        "end": 19.3,
         "text": "We kept their tests and counted each combination once."
       },
       {
-        "start": 16.555,
-        "end": 19.701,
+        "start": 19.85,
+        "end": 22.91,
         "text": "That left 5.7 billion distinct candidates."
       }
     ],
     [
       {
-        "start": 0.068,
-        "end": 2.901,
+        "start": 0.05,
+        "end": 3.78,
         "text": "You can explore the papers and check our calculations"
       },
       {
-        "start": 2.901,
-        "end": 4.814,
+        "start": 4.03,
+        "end": 6.36,
         "text": "in Big Paper Audit on GitHub."
       }
     ]
