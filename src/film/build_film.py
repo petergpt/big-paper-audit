@@ -32,8 +32,9 @@ ASSETS = HERE / "film-assets"
 CAPTION_FONT = "SourceSans3[wght].ttf"
 SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "case-astronomy.js", "paper-plot.js", "paper-dots.js", "sequence.js")
 FPS = 24
-SCENES = ("The audit", "The papers by citation count", "Economics", "Materials science", "Astronomy", "Explore the audit")
-CASE_IDS = (56, 67, 154)
+CASE_CHAPTERS = json.loads((HERE / "case-chapters.json").read_text(encoding="utf-8"))
+SCENES = ("The audit", "The papers by citation count", *(case["name"] for case in CASE_CHAPTERS), "Explore the audit")
+CASE_IDS = tuple(case["findingId"] for case in CASE_CHAPTERS)
 REPO = "https://github.com/petergpt/big-paper-audit"
 
 

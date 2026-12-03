@@ -43,8 +43,9 @@ a:hover { text-decoration-thickness: 2px; }
 header .wrap {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: .5rem 1rem;
+  gap: .25rem 1rem;
   padding-block: .9rem;
   color: var(--blue);
 }
