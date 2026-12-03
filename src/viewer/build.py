@@ -20,9 +20,14 @@ def render(register: dict, edition: str, digest: str) -> str:
     script_hash = base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()
     data = json.dumps(register, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
     edition_label = re.sub(r"^public-launch-(\d{4}-\d{2}-\d{2})$", r"Public edition · \1", edition)
+    chapters = json.loads((HERE.parent / "film" / "case-chapters.json").read_text(encoding="utf-8"))
+    film_links = "\n".join(
+        f'<a href="#finding-{chapter["findingId"]}">{html.escape(chapter["topic"])}</a>'
+        for chapter in chapters
+    )
     # HTML tokenization precedes JSON parsing, even in application/json scripts.
     return Template((HERE / "page.html").read_text(encoding="utf-8")).substitute(
         register=data.replace("<", r"\u003c"), edition=html.escape(edition),
-        edition_label=html.escape(edition_label), digest=digest, script_hash=script_hash, app=js,
+        edition_label=html.escape(edition_label), digest=digest, script_hash=script_hash, app=js, film_links=film_links,
         css=(HERE / "style.css").read_text(encoding="utf-8"),
     )
