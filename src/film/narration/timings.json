@@ -1,217 +1,187 @@
 {
-  "voice_id": "openai/gpt-4o-mini-tts/coral",
+  "voice_id": "kyutai/pocket-tts/english_2026-10/anna",
   "channels": 1,
   "sample_rate_hz": 24000,
-  "total_seconds": 123.407,
-  "script_sha256": "9774c9429bbd3b96109e9bb92ece59e516088f0dcdbca26da5c6a31ee193384f",
-  "brief_sha256": "16101e89a18a0d46f5a0547d8f77182539565aebcace8e79e7e76ce3eacc8cb1",
-  "disclosure": "All six scenes use AI-generated narration by OpenAI’s GPT-4o mini TTS with the Coral voice.",
+  "total_seconds": 71.080875,
+  "script_sha256": "e9fe3cd06bb1143a7e579db08a6d368653c19d9a6bcf0d0f4cdbd65df5caf422",
+  "brief_sha256": "89b00c509a09a596235e7a1639cae93d8734c5912b8f2574b9df9a53253b3937",
+  "disclosure": "All six scenes use AI-generated narration by Kyutai Pocket TTS with Anna, its built-in Southern English voice.",
+  "model_sha256": "4c56cbd171c63e8a26ea61f5d48b8a0cd8f3c51f4652c0ab9a19bfcced8c931d",
+  "voice_sha256": "626a19a37e3cbf5cac1e6893748c3f0dd2081b26b1ce787ae0deb42cb1ddb7f6",
   "scenes": [
     {
       "file": "01.wav",
-      "text": "We audited a thousand papers with GPT-6.2 Astra and Sol. Eight hundred and fifty-five had at least a minor error. In ninety-seven, an error undermined a main conclusion.",
-      "sha256": "d73536114edda063de17606a00cf84540f5e1266614e571f13406cf4d2cf7d19",
-      "frames": 317280,
-      "duration_seconds": 13.22,
+      "text": "We audited a thousand papers with GPT-6.2 Astra and Sol. Eight hundred and fifty-five had at least a minor error. Four hundred and forty-six had a material or critical error. In ninety-seven, an error undermined a main conclusion.",
+      "sha256": "9b69e64d2a854690aa02502200e3a7a0d960c6fc9dc6d63d3934e157cc7f9139",
+      "source_wav_sha256": "95c5e0611e2eb529d9537607e3cd4f9c472725fdaa570c992da55db8b7c07e5d",
+      "frames": 360353,
+      "duration_seconds": 15.014708333333333,
+      "start_seconds": 0.0,
+      "end_seconds": 15.014708333333333,
+      "integrated_lufs": -17.52,
+      "true_peak_dbtp": -2.17,
       "sentence_cues": [
         {
           "text": "We audited a thousand papers with GPT-6.2 Astra and Sol.",
-          "start_seconds": 0.075,
-          "end_seconds": 5.42
+          "start_seconds": 0.065,
+          "end_seconds": 4.59
         },
         {
           "text": "Eight hundred and fifty-five had at least a minor error.",
-          "start_seconds": 6.13,
-          "end_seconds": 9.02
+          "start_seconds": 4.967208,
+          "end_seconds": 7.692208
+        },
+        {
+          "text": "Four hundred and forty-six had a material or critical error.",
+          "start_seconds": 8.144792,
+          "end_seconds": 11.319792
         },
         {
           "text": "In ninety-seven, an error undermined a main conclusion.",
-          "start_seconds": 9.6,
-          "end_seconds": 13.15
+          "start_seconds": 11.723083,
+          "end_seconds": 14.888083
         }
-      ],
-      "start_seconds": 0.0,
-      "end_seconds": 13.22
+      ]
     },
     {
-      "text": "Each dot is one paper. Its colour shows the most serious error we found. Even among papers cited ten thousand times or more, we found material or critical errors. Here are three examples from the full audit.",
-      "sha256": "21c6ba8b208455318fc40c6498ac733761e7ece0b252593438b4209442433ff5",
-      "frames": 349632,
-      "duration_seconds": 14.568,
+      "file": "02.wav",
+      "text": "Of those thousand papers, a hundred and eighty had at least ten thousand citations each. Seventy-eight of those had a material or critical error.",
+      "sha256": "f5dc4cde61447865be10f2cce3499ecb2f19983e8655efe09c4d67ec344ec495",
+      "source_wav_sha256": "afbebdbeb1ea8d2b3493b91b40af590eaf0e06eb481a9b91cd73be09f298345c",
+      "frames": 201221,
+      "duration_seconds": 8.384208333333333,
+      "start_seconds": 15.014708333333333,
+      "end_seconds": 23.39891666666667,
+      "integrated_lufs": -17.55,
+      "true_peak_dbtp": -2.2,
       "sentence_cues": [
         {
-          "text": "Each dot is one paper.",
-          "start_seconds": 0.055,
-          "end_seconds": 2.02
+          "text": "Of those thousand papers, a hundred and eighty had at least ten thousand citations each.",
+          "start_seconds": 0.065,
+          "end_seconds": 4.79
         },
         {
-          "text": "Its colour shows the most serious error we found.",
-          "start_seconds": 2.33,
-          "end_seconds": 5.11
-        },
-        {
-          "text": "Even among papers cited ten thousand times or more, we found material or critical errors.",
-          "start_seconds": 5.75,
-          "end_seconds": 11.57
-        },
-        {
-          "text": "Here are three examples from the full audit.",
-          "start_seconds": 12.12,
-          "end_seconds": 14.42
+          "text": "Seventy-eight of those had a material or critical error.",
+          "start_seconds": 5.152042,
+          "end_seconds": 8.267042
         }
-      ],
-      "file": "02.wav",
-      "start_seconds": 13.22,
-      "end_seconds": 27.788
+      ]
     },
     {
       "file": "03.wav",
-      "text": "Why are average incomes higher in some countries than in others? Two economists looked at when countries began using technologies like railways and telephones. They said later adoption explained at least a quarter of the income gap between countries. Yet their own spreadsheet gives fifteen and a half per cent of that gap. We repeated the calculation and got the same answer. Their model still links later adoption to lower incomes. The paper overstated how much of the gap that explains.",
-      "sha256": "28e683378659faec184ca41b878690854f735ad4bddbbc7a1c9917d8d17bee37",
-      "frames": 751560,
-      "duration_seconds": 31.315,
+      "text": "Two economists asked how much of the income gap between countries comes from adopting technologies like railways later. They reported at least a quarter. Their own spreadsheet gives fifteen and a half per cent.",
+      "sha256": "4346268b1a6a2f6a7c0e16b2f3a4312118bdb9faa02e2e1fa693ca63224c58cc",
+      "source_wav_sha256": "f4bfd97bc3dc3c3440d0cfaa079ce9b84c9a9161ee02755fd880f2a3cb75b340",
+      "frames": 286867,
+      "duration_seconds": 11.952791666666666,
+      "start_seconds": 23.39891666666667,
+      "end_seconds": 35.351708333333335,
+      "integrated_lufs": -17.55,
+      "true_peak_dbtp": -2.19,
       "sentence_cues": [
         {
-          "text": "Why are average incomes higher in some countries than in others?",
-          "start_seconds": 0.06,
-          "end_seconds": 4.33
+          "text": "Two economists asked how much of the income gap between countries comes from adopting technologies like railways later.",
+          "start_seconds": 0.065,
+          "end_seconds": 6.25
         },
         {
-          "text": "Two economists looked at when countries began using technologies like railways and telephones.",
-          "start_seconds": 5.08,
-          "end_seconds": 10.74
+          "text": "They reported at least a quarter.",
+          "start_seconds": 6.617292,
+          "end_seconds": 8.152292
         },
         {
-          "text": "They said later adoption explained at least a quarter of the income gap between countries.",
-          "start_seconds": 11.5,
-          "end_seconds": 15.83
-        },
-        {
-          "text": "Yet their own spreadsheet gives fifteen and a half per cent of that gap.",
-          "start_seconds": 16.65,
-          "end_seconds": 20.23
-        },
-        {
-          "text": "We repeated the calculation and got the same answer.",
-          "start_seconds": 20.99,
-          "end_seconds": 23.85
-        },
-        {
-          "text": "Their model still links later adoption to lower incomes.",
-          "start_seconds": 24.55,
-          "end_seconds": 27.56
-        },
-        {
-          "text": "The paper overstated how much of the gap that explains.",
-          "start_seconds": 28.32,
-          "end_seconds": 31.2
+          "text": "Their own spreadsheet gives fifteen and a half per cent.",
+          "start_seconds": 8.858042,
+          "end_seconds": 11.838042
         }
-      ],
-      "start_seconds": 27.788,
-      "end_seconds": 59.103
+      ]
     },
     {
       "file": "04.wav",
-      "text": "Chemists used a computer to look for possible new materials. They reported that more than ten billion combinations of four ions passed their tests. But their code could count the same four ions in the same proportions again on a different list. We kept their tests and counted each combination once. That left five point seven billion distinct candidates.",
-      "sha256": "d40047a0aad40ff1b57fe297b1b0d71c753625f4c6de40f1c0af93de903bc32e",
-      "frames": 552000,
-      "duration_seconds": 23.0,
+      "text": "Chemists reported over ten billion possible new materials. Their code counted the same combination of four ions on different lists. Counting each combination once left five point seven billion distinct candidates.",
+      "sha256": "79d2fe4e1b22865fd177031594a5b9947f45c72a481d7d686a445bfbc91e9f91",
+      "source_wav_sha256": "70c1f4994c37a5f10315feb0b3f811927b023e004e347e008322b00c79917fb7",
+      "frames": 330071,
+      "duration_seconds": 13.752958333333334,
+      "start_seconds": 35.351708333333335,
+      "end_seconds": 49.10466666666667,
+      "integrated_lufs": -17.53,
+      "true_peak_dbtp": -2.2,
       "sentence_cues": [
         {
-          "text": "Chemists used a computer to look for possible new materials.",
-          "start_seconds": 0.05,
-          "end_seconds": 3.97
+          "text": "Chemists reported over ten billion possible new materials.",
+          "start_seconds": 0.065,
+          "end_seconds": 3.6
         },
         {
-          "text": "They reported that more than ten billion combinations of four ions passed their tests.",
-          "start_seconds": 4.78,
-          "end_seconds": 9.72
+          "text": "Their code counted the same combination of four ions on different lists.",
+          "start_seconds": 4.319667,
+          "end_seconds": 8.339667
         },
         {
-          "text": "But their code could count the same four ions in the same proportions again on a different list.",
-          "start_seconds": 10.48,
-          "end_seconds": 15.81
-        },
-        {
-          "text": "We kept their tests and counted each combination once.",
-          "start_seconds": 16.52,
-          "end_seconds": 19.3
-        },
-        {
-          "text": "That left five point seven billion distinct candidates.",
-          "start_seconds": 19.85,
-          "end_seconds": 22.91
+          "text": "Counting each combination once left five point seven billion distinct candidates.",
+          "start_seconds": 8.702375,
+          "end_seconds": 13.647375
         }
-      ],
-      "start_seconds": 59.103,
-      "end_seconds": 82.103
+      ]
     },
     {
-      "text": "Could a distant planet have a moon? Astronomers measured dips in starlight as the planet passed in front of its star. In one test, they compared a planet with a moon to a planet crossing alone, earlier or later than expected. The paper said the measurements favoured the moon model by over seven thousand to one. That number matches an earlier calculation. In the final calculation, the planet without a moon got more support. The moon model still led, but by twenty-seven to one. The paper overstated the strength of the evidence.",
-      "sha256": "3d380f0af2f392dfb9958f4a5ee9f21244053912587e9bb1d0a7b466aa12c7a0",
-      "frames": 835200,
-      "duration_seconds": 34.8,
+      "file": "05.wav",
+      "text": "Could a distant planet have a moon? In one test, astronomers reported that the starlight data favoured the moon model by over seven thousand to one. That was an earlier result. In the final calculation, the planet alone fitted the data better than before. The moon model still led, by twenty-seven to one.",
+      "sha256": "53d355ea82fea5614522529666066e98e4f07ca5f339370d7d14e922a08f9b58",
+      "source_wav_sha256": "9d14ec1184746ee3e192366652604d62811af325596ff6a23dbf04e362f12bc7",
+      "frames": 439384,
+      "duration_seconds": 18.307666666666666,
+      "start_seconds": 49.10466666666667,
+      "end_seconds": 67.41233333333334,
+      "integrated_lufs": -17.5,
+      "true_peak_dbtp": -2.2,
       "sentence_cues": [
         {
           "text": "Could a distant planet have a moon?",
-          "start_seconds": 0.53,
-          "end_seconds": 2.29
+          "start_seconds": 0.07,
+          "end_seconds": 1.81
         },
         {
-          "text": "Astronomers measured dips in starlight as the planet passed in front of its star.",
-          "start_seconds": 2.92,
-          "end_seconds": 7.3
+          "text": "In one test, astronomers reported that the starlight data favoured the moon model by over seven thousand to one.",
+          "start_seconds": 2.191083,
+          "end_seconds": 8.046083
         },
         {
-          "text": "In one test, they compared a planet with a moon to a planet crossing alone, earlier or later than expected.",
-          "start_seconds": 7.94,
-          "end_seconds": 14.51
+          "text": "That was an earlier result.",
+          "start_seconds": 8.404333,
+          "end_seconds": 9.804333
         },
         {
-          "text": "The paper said the measurements favoured the moon model by over seven thousand to one.",
-          "start_seconds": 15.03,
-          "end_seconds": 19.67
+          "text": "In the final calculation, the planet alone fitted the data better than before.",
+          "start_seconds": 10.560708,
+          "end_seconds": 14.770708
         },
         {
-          "text": "That number matches an earlier calculation.",
-          "start_seconds": 20.26,
-          "end_seconds": 22.61
-        },
-        {
-          "text": "In the final calculation, the planet without a moon got more support.",
-          "start_seconds": 23.25,
-          "end_seconds": 27.12
-        },
-        {
-          "text": "The moon model still led, but by twenty-seven to one.",
-          "start_seconds": 27.65,
-          "end_seconds": 31.01
-        },
-        {
-          "text": "The paper overstated the strength of the evidence.",
-          "start_seconds": 31.7,
-          "end_seconds": 34.17
+          "text": "The moon model still led, by twenty-seven to one.",
+          "start_seconds": 15.507917,
+          "end_seconds": 18.192917
         }
-      ],
-      "file": "05.wav",
-      "start_seconds": 82.103,
-      "end_seconds": 116.903
+      ]
     },
     {
       "file": "06.wav",
-      "text": "You can explore the papers and check our calculations in Big Paper Audit on GitHub.",
-      "sha256": "78d913ab6942f257ec38e65e1153aa2f6083837fe2ad563ca27cdce410341e86",
-      "frames": 156096,
-      "duration_seconds": 6.504,
+      "text": "Explore all one thousand papers in Big Paper Audit on GitHub.",
+      "sha256": "492eb2dd4397099efa7cceb8274f426ae3f247d838bcc72827e7fb7fe4db2b29",
+      "source_wav_sha256": "8e9dbd69d65043e3163dec7a412c09a9b12f7a11e72b205f644b1d45280def15",
+      "frames": 88045,
+      "duration_seconds": 3.6685416666666666,
+      "start_seconds": 67.41233333333334,
+      "end_seconds": 71.080875,
+      "integrated_lufs": -17.52,
+      "true_peak_dbtp": -2.2,
       "sentence_cues": [
         {
-          "text": "You can explore the papers and check our calculations in Big Paper Audit on GitHub.",
-          "start_seconds": 0.05,
-          "end_seconds": 6.36
+          "text": "Explore all one thousand papers in Big Paper Audit on GitHub.",
+          "start_seconds": 0.065,
+          "end_seconds": 3.53
         }
-      ],
-      "start_seconds": 116.903,
-      "end_seconds": 123.407
+      ]
     }
   ]
 }

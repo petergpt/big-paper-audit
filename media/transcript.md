@@ -1,33 +1,33 @@
 # Big Paper Audit
 
 **00:00:00 · The audit**
-We audited a thousand papers with GPT-6.2 Astra and Sol. Eight hundred and fifty-five had at least a minor error. In ninety-seven, an error undermined a main conclusion.
+We audited a thousand papers with GPT-6.2 Astra and Sol. Eight hundred and fifty-five had at least a minor error. Four hundred and forty-six had a material or critical error. In ninety-seven, an error undermined a main conclusion.
 
-**00:00:14 · The papers by citation count**
-Each dot is one paper. Its colour shows the most serious error we found. Even among papers cited ten thousand times or more, we found material or critical errors. Here are three examples from the full audit.
+**00:00:16 · The papers by citation count**
+Of those thousand papers, a hundred and eighty had at least ten thousand citations each. Seventy-eight of those had a material or critical error.
 
-**00:00:30 · Economics**
-Why are average incomes higher in some countries than in others? Two economists looked at when countries began using technologies like railways and telephones. They said later adoption explained at least a quarter of the income gap between countries. Yet their own spreadsheet gives fifteen and a half per cent of that gap. We repeated the calculation and got the same answer. Their model still links later adoption to lower incomes. The paper overstated how much of the gap that explains.
+**00:00:25 · Economics**
+Two economists asked how much of the income gap between countries comes from adopting technologies like railways later. They reported at least a quarter. Their own spreadsheet gives fifteen and a half per cent.
 
-**00:01:03 · Materials science**
-Chemists used a computer to look for possible new materials. They reported that more than ten billion combinations of four ions passed their tests. But their code could count the same four ions in the same proportions again on a different list. We kept their tests and counted each combination once. That left five point seven billion distinct candidates.
+**00:00:39 · Materials science**
+Chemists reported over ten billion possible new materials. Their code counted the same combination of four ions on different lists. Counting each combination once left five point seven billion distinct candidates.
 
-**00:01:28 · Astronomy**
-Could a distant planet have a moon? Astronomers measured dips in starlight as the planet passed in front of its star. In one test, they compared a planet with a moon to a planet crossing alone, earlier or later than expected. The paper said the measurements favoured the moon model by over seven thousand to one. That number matches an earlier calculation. In the final calculation, the planet without a moon got more support. The moon model still led, but by twenty-seven to one. The paper overstated the strength of the evidence.
+**00:00:55 · Astronomy**
+Could a distant planet have a moon? In one test, astronomers reported that the starlight data favoured the moon model by over seven thousand to one. That was an earlier result. In the final calculation, the planet alone fitted the data better than before. The moon model still led, by twenty-seven to one.
 
-**00:02:04 · Explore the audit**
-You can explore the papers and check our calculations in Big Paper Audit on GitHub.
+**00:01:15 · Explore the audit**
+Explore all one thousand papers in Big Paper Audit on GitHub.
 
 https://github.com/petergpt/big-paper-audit
 
 ## Narration
 
-Voice: openai/gpt-4o-mini-tts/coral
+Voice: kyutai/pocket-tts/english_2026-10/anna
+
+All six scenes use AI-generated narration by Kyutai Pocket TTS with Anna, its built-in Southern English voice.
 
 # Narration credit
 
-All six scenes use AI-generated narration by OpenAI’s GPT-4o mini TTS with the Coral voice.
+AI narration was generated with Kyutai Pocket TTS (October 2026 English), using the built-in Anna preset. This preset derives from a cleaned recording of speaker p228 in the CSTR VCTK Corpus v0.92 by Junichi Yamagishi, Christophe Veaux and Kirsten MacDonald, University of Edinburgh (2019). The model weights and source recording are licensed under Creative Commons Attribution 4.0 International. [Model](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/blob/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/README.md) · [Voice source](https://huggingface.co/kyutai/tts-voices/blob/323332d33f997de8394f24a193e1a76df720e01a/README.md#vctk) · [Corpus](https://doi.org/10.7488/ds/2645) · [License](https://creativecommons.org/licenses/by/4.0/).
 
-The recordings were downloaded from OpenAI.fm with directions for a British woman to narrate a short research documentary in natural contemporary British English. [OpenAI.fm](https://www.openai.fm/)
-
-Each scene uses 24,000 Hz, 16-bit mono PCM audio. The recordings received 10.75 dB of gain with smooth attenuation at peaks. Caption and sentence times follow phonetic alignment to the speech.
+The six 24 kHz mono PCM recordings received scene-specific gain and smooth peak limiting. Word, chart and caption times follow phonetic alignment to the mastered recordings.

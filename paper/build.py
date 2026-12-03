@@ -137,6 +137,8 @@ def main():
         headline_plot=headline_plot, field_rows=field_rows, analysis=render_analysis(register, mark),
         outcome_plot=outcome_plot, price=f'{float(usage["total"]["estimated_usd"]):,.2f}',
         **comparisons)
+    highly_cited = {p["id"] for p in register["papers"] if p["citationBand"] == "10,000+"}
+    serious_ids = {f["paperId"] for f in serious}
     cases = render_cases(register)
     case_ids = [case.finding for case in CASES]
     if not case_ids:
@@ -153,6 +155,7 @@ def main():
         styles=styles + (HERE / "edition.css").read_text() + CASE_CSS,
         print_styles=(HERE / "print.css").read_text(),
         font_license=font_license,
+        citation_group_size=len(highly_cited), citation_group_serious=len(highly_cited & serious_ids),
         results=results, cases=cases, references=render_references(register, mark, prior_html, case_ids))
     page = "\n".join(line.rstrip() for line in page.split("\n"))
     (HERE / "index.html").write_text(page, encoding="utf-8")

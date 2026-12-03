@@ -72,6 +72,10 @@ function appendText(parent, tag, value) {
   return node;
 }
 
+function chapterWords(scene) {
+  return scene.captions.map(c => c.text.replace(/\s+/g, " ")).join(" ");
+}
+
 function buildChapters() {
   const list = document.getElementById("chapters");
   const dates = new Intl.DateTimeFormat("en-GB", {
@@ -102,8 +106,8 @@ function buildChapters() {
     if (i === 1) {
       const views = document.createElement("div");
       views.className = "chart-views";
-      const stops = [[filmCue(scene, "Each dot"), "View by error severity"],
-                     [paperDotTimes(scene).focusAt, "View by citation count"]];
+      const {severityAt, citationAt} = paperDotTimes(scene);
+      const stops = [[severityAt, "View by error severity"], [citationAt, "View by citation count"]];
       for (const [onset, label] of stops) {
         const view = appendText(views, "button", label);
         view.type = "button";
@@ -112,29 +116,19 @@ function buildChapters() {
       }
       chapter.append(views);
     }
-    const words = scene.captions.map(c => c.text.replace(/\s+/g, " ")).join(" ");
-    appendText(chapter, "p", words);
-    if (i === 0) {
-      const total = filmData.papers.length.toLocaleString("en-US");
-      const count = key => filmData.papers.filter(p => p[key]).length;
-      appendText(chapter, "p", "Of the " + total + " papers, " + count("any") +
-        " had a publication error, " + count("serious") + " had a serious publication error, and " +
-        count("main") + " had an error that undermined a main conclusion.");
-    }
+    appendText(chapter, "p", chapterWords(scene));
     list.append(chapter);
   });
 }
 
-const filmLabel = canvas.getAttribute("aria-label");
 let labelledScene = -1;
 window.renderFrame = function(frame) {
   const index = Math.max(0, Math.min(filmData.frames - 1, Math.floor(frame)));
   const sceneIndex = filmData.scenes.findLastIndex(s => s.startFrame <= index);
   const scene = filmData.scenes[sceneIndex];
   if (sceneIndex !== labelledScene) {
-    canvas.setAttribute("aria-label", scene.findingId === 154
-      ? "Astronomy. The published comparison favoured a planet with a moon by over 7,000 to 1. In the final calculation the moon model’s evidence barely changed, while the planet-alone model gained support. The moon model still led by about 27 to 1."
-      : filmLabel);
+    const detail = scene.findingId === 154 ? " The moon model’s score barely changes between fits." : "";
+    canvas.setAttribute("aria-label", scene.name + ". " + chapterWords(scene) + detail);
     labelledScene = sceneIndex;
   }
   const t = (index - scene.startFrame) / filmData.fps - scene.lead;

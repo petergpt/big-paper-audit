@@ -1,78 +1,93 @@
-// Finding 56, Figure 6. Both coordinates are differences in natural logs,
-// relative to the US. The 127 complete J/P pairs come from the authors' workbook.
+// Finding 56, Figure 6. Both gaps are natural-log differences from US income.
 function drawEconomics(ctx, t, scene) {
   const {cobalt, cream, red} = M.c;
   const points = filmData.economicsPoints;
-  const quarterAt = filmCue(scene, 'at least a quarter');
-  const sheetAt = filmCue(scene, '15.5%', 'fifteen and a half');
-  const checkAt = filmCue(scene, 'We repeated');
-  const progress = (at, duration = .5) => M.ease(t, at, at + duration);
-  const quarter = progress(quarterAt), sheet = progress(sheetAt), check = progress(checkAt);
+  const claimAt = filmCue(scene, 'at least a quarter', 'at least 25%', 'at least one quarter');
+  const sheetAt = filmCue(scene, 'their own spreadsheet', 'spreadsheet gives');
+  const valueAt = filmCue(scene, 'fifteen and a half per cent', '15.5%', '15.5 percent');
+  const compare = M.ease(t, claimAt - .48, claimAt + .36);
+  const claim = M.ease(t, claimAt, claimAt + .45);
+  const trace = M.ease(t, sheetAt, sheetAt + 1.15);
+  const revealAt = Math.max(valueAt, sheetAt + .68);
+  const value = M.ease(t, revealAt, revealAt + .6);
 
-  M.text(ctx, 'How much did later technology adoption explain?', 64, 79, 46, {weight: 750});
+  M.text(ctx, 'How much of the income gap reflects technology delays?', 64, 79, 42, {weight: 730});
   M.line(ctx, 64, 108, 1216, 108, cobalt, 2);
-  M.text(ctx, 'Share of the income gap', 64, 168, 34, {weight: 650});
-  M.text(ctx, 'between countries', 64, 206, 34, {weight: 650});
+  M.text(ctx, 'Figure 6  ·  ' + points.length + ' countries  ·  Income per person relative to the US in 2000 (log points)',
+    64, 151, 25, {weight: 530});
 
-  function estimate(label, value, y, ink, emphasis) {
-    M.text(ctx, label, 65, y, 27, {weight: 550});
-    M.text(ctx, value, 62, y + 69, 66, {weight: 760, color: ink});
-    const width = ctx.measureText(value).width;
-    if (emphasis > 0) M.line(ctx, 65, y + 80, 65 + emphasis * width, y + 80, ink, 4);
+  // Make room for the two estimates only after the countries have appeared.
+  const left = 134, right = M.lerp(1192, 702, compare);
+  const top = 181, bottom = 420;
+  const x = gap => left + (gap + 5) / 5.5 * (right - left);
+  const y = gap => bottom - (gap + 2) / 2.25 * (bottom - top);
+  const label = n => String(n).replace('-', '−');
+
+  ctx.save();
+  ctx.globalAlpha *= .18;
+  M.line(ctx, left, y(0), right, y(0), cobalt);
+  M.line(ctx, x(0), top, x(0), bottom, cobalt);
+  ctx.restore();
+  M.line(ctx, left, bottom, right, bottom, cobalt);
+  M.line(ctx, left, top, left, bottom, cobalt);
+  for (const tick of [-4, -2, 0]) {
+    M.line(ctx, x(tick), bottom, x(tick), bottom + 5, cobalt);
+    M.text(ctx, label(tick), x(tick), bottom + 30, 23, {align: 'center'});
   }
-  estimate('Reported in the paper', 'At least 25%', 262, red, quarter * (1 - sheet));
-  estimate('In the authors’ spreadsheet', '15.5%', 380, cobalt, sheet);
-  if (check > 0) {
-    ctx.save();
-    ctx.globalAlpha *= check;
-    M.text(ctx, 'Our recalculation agrees.', 65, 494, 25, {weight: 550});
-    ctx.restore();
-  }
-
-  const left = 697, right = 1206, top = 231, bottom = 431;
-  const x = value => left + (value + 5) / 6 * (right - left);
-  const y = value => bottom - (value + 2) / 2.4 * (bottom - top);
-  const tickLabel = n => String(n).replace('-', '−');
-
-  M.text(ctx, 'Income per person in ' + points.length + ' countries', 596, 167, 31, {weight: 670});
-  M.text(ctx, 'Relative to the US in 2000, in log points', 597, 202, 25);
   for (const tick of [-2, -1, 0]) {
-    ctx.save();
-    ctx.globalAlpha *= tick === 0 ? .27 : .13;
-    M.line(ctx, left, y(tick), right, y(tick), cobalt, 1.5);
-    ctx.restore();
-    M.text(ctx, tickLabel(tick), left - 11, y(tick) + 7, 21, {align: 'right'});
+    M.line(ctx, left - 5, y(tick), left, y(tick), cobalt);
+    M.text(ctx, label(tick), left - 13, y(tick) + 8, 23, {align: 'right'});
   }
-  for (let tick = -5; tick <= 1; tick++) {
-    M.line(ctx, x(tick), bottom, x(tick), bottom + 6, cobalt, 1.5);
-    M.text(ctx, tickLabel(tick), x(tick), bottom + 30, 21, {align: 'center'});
-  }
-  M.line(ctx, left, top, left, bottom, cobalt, 2);
-  M.line(ctx, left, bottom, right, bottom, cobalt, 2);
-  M.text(ctx, 'Observed income gap', (left + right) / 2, 499, 25, {align: 'center', weight: 600});
+  M.text(ctx, 'Observed income gap', (left + right) / 2, 489, 26, {align: 'center', weight: 620});
   ctx.save();
-  ctx.translate(630, (top + bottom) / 2);
+  ctx.translate(76, (top + bottom) / 2);
   ctx.rotate(-Math.PI / 2);
-  M.text(ctx, 'Gap from delays', 0, 0, 22, {align: 'center', weight: 600});
+  M.text(ctx, 'Gap from adoption delays', 0, 0, 23, {align: 'center', weight: 620});
   ctx.restore();
 
-  ctx.save();
-  ctx.globalAlpha *= .66;
-  ctx.fillStyle = cobalt;
-  for (const [, observed, predicted] of points) {
+  // Reveal in order of distance from the US benchmark. Each mark grows in
+  // place, so even a partly drawn frame preserves the workbook coordinates.
+  const span = Math.max(.15, claimAt - .78);
+  for (const [code, observed, modelled] of points) {
+    const onset = -observed / 4.3 * span;
+    const mark = code === 'USA' ? 1 : M.ease(t, onset, onset + .48);
+    if (!mark) continue;
+    ctx.save();
+    ctx.globalAlpha *= mark * (.79 - trace * .29);
+    ctx.fillStyle = cobalt;
     ctx.beginPath();
-    ctx.arc(x(observed), y(predicted), 3.7, 0, 2 * Math.PI);
+    ctx.arc(x(observed), y(modelled), 4.4 * mark, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
   }
-  ctx.restore();
+  M.text(ctx, 'US', x(0) + 10, y(0) - 11, 22, {weight: 620});
 
-  // TFP!L183:M183 and the full range of the workbook's fitted J/S series.
-  // Trace the stored fit when the spreadsheet result is spoken.
-  if (sheet > 0) {
-    const fit = value => -0.37023331872860177 + 0.15453471981239655 * value;
-    const a = -4.5610470806479535;
-    const b = M.lerp(a, 0.3386932167157273, progress(sheetAt, 1.25));
-    M.line(ctx, x(a), y(fit(a)), x(b), y(fit(b)), cream, 7);
-    M.line(ctx, x(a), y(fit(a)), x(b), y(fit(b)), cobalt, 3.5);
+  // TFP!L183:M183 is the stored fit to the 127 complete J/P pairs. The J/S
+  // fitted series extends a little beyond the observed country coordinates.
+  if (trace > 0) {
+    const fit = gap => -0.37023331872860177 + 0.15453471981239655 * gap;
+    const start = -4.5610470806479535;
+    const end = M.lerp(start, 0.3386932167157273, trace);
+    M.line(ctx, x(start), y(fit(start)), x(end), y(fit(end)), cream, 8);
+    M.line(ctx, x(start), y(fit(start)), x(end), y(fit(end)), cobalt, 4);
+  }
+
+  // The two values appear at their speech cues; both are final measurements.
+  if (claim > 0) {
+    ctx.save();
+    ctx.globalAlpha *= claim;
+    const x = 767 + (1 - claim) * 20;
+    M.text(ctx, 'Paper’s reported share', x, 229, 29, {weight: 620});
+    M.text(ctx, 'At least 25%', x - 2, 300, 64, {color: red, weight: 740});
+    ctx.restore();
+  }
+  if (trace > 0) {
+    ctx.save();
+    ctx.globalAlpha *= M.ease(t, sheetAt, sheetAt + .45);
+    M.line(ctx, 767, 327, 1216, 327, cobalt, 1);
+    M.text(ctx, 'Share from spreadsheet fit', 767, 376, 29, {weight: 620});
+    ctx.globalAlpha *= value;
+    M.text(ctx, '15.5%', 765, 453, 74, {weight: 740});
+    ctx.restore();
   }
 }

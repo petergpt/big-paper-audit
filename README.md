@@ -85,7 +85,7 @@ The register contains 3,764 accepted findings across all three scopes. Reporting
   <img src="media/figures/severity-citations.svg" alt="Finding counts by severity and the citation band of the affected paper. In the 10,000-plus citation band, there are 578 local, 171 material and 26 critical findings.">
 </picture>
 
-In the November 2026 OpenAlex snapshot, 16 papers with at least 10,000 citations accounted for 26 critical findings. Each cell counts findings. Multiple findings can belong to the same paper, and papers without a verified citation count have their own row.
+Of the 180 audited papers with at least 10,000 citations in the November 2026 OpenAlex snapshot, **78 had a material or critical error in the publication itself**. The chart counts individual findings across the publication, associated releases and downstream uses. Its 26 critical findings in this citation band belong to 16 papers. Multiple findings can belong to the same paper, and papers without a verified citation count have their own row.
 
 ## Three findings from the film
 

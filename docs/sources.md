@@ -6,9 +6,9 @@ Each film case links the published claim to the figure, table, equation or datas
 
 | Finding and paper | Where to look |
 | --- | --- |
-| [#56 · An Exploration of Technology Diffusion](cases/56.md) | Section III.C, equation (32), and Figure 6. Compare the reported slope with the line in the figure and the slope saved in cell `TFP!L183` of the authors’ workbook. |
-| [#67 · Computational Screening of All Stoichiometric Inorganic Materials](cases/67.md) | Table 1, four-ion row (claim c4), and the authors’ counting code. Trace repeated visits to the same four-ion combination and ratio. |
-| [#154 · Evidence for a large exomoon orbiting Kepler-1625b](cases/154.md) | Table 1, exponential column, models M and T. Compare the reported evidence ratio with the final results for the same two models in the authors’ archive. |
+| [#56 · An Exploration of Technology Diffusion](cases/56.md) | Section III.C, equation (32), and Figure 6. The paper reports at least 25%. The slope in cell `TFP!L183` of the authors’ workbook gives 15.5%, consistent with the line in Figure 6. |
+| [#67 · Computational Screening of All Stoichiometric Inorganic Materials](cases/67.md) | Table 1, four-ion row (claim c4), and the authors’ counting code. The code can visit the same four-ion combination in the same proportions on several lists. Counting each once gives 5.66 billion candidates (5.7 billion in the film). |
+| [#154 · Evidence for a large exomoon orbiting Kepler-1625b](cases/154.md) | Table 1, exponential column, models M and T. The reported moon-to-planet evidence ratio of 7,369 to 1 matches an earlier fit. The final outputs for the same two models give about 27 to 1. |
 
 ## Other documented cases
 

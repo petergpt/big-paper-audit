@@ -1,132 +1,80 @@
 WEBVTT
 
-00:00:00.255 --> 00:00:02.180
-We audited 1,000 papers
+00:00:00.245 --> 00:00:04.770
+We audited 1,000 papers with GPT-6.2 Astra and Sol.
 
-00:00:02.180 --> 00:00:05.600
-with GPT-6.2 Astra and Sol.
-
-00:00:06.310 --> 00:00:09.200
+00:00:05.147 --> 00:00:07.872
 855 had at least a minor error.
 
-00:00:09.780 --> 00:00:13.330
+00:00:08.325 --> 00:00:11.500
+446 had a material or critical error.
+
+00:00:11.903 --> 00:00:15.068
 In 97, an error undermined a main conclusion.
 
-00:00:14.693 --> 00:00:16.658
-Each dot is one paper.
+00:00:16.495 --> 00:00:18.020
+Of those 1,000 papers,
 
-00:00:16.968 --> 00:00:19.748
-Its colour shows the most serious error we found.
+00:00:18.020 --> 00:00:21.220
+180 had at least 10,000 citations each.
 
-00:00:20.388 --> 00:00:23.168
-Even among papers cited 10,000 times or more,
+00:00:21.582 --> 00:00:24.697
+78 of those had a material or critical error.
 
-00:00:23.728 --> 00:00:26.208
-we found material or critical errors.
+00:00:26.590 --> 00:00:29.185
+Two economists asked how much of the income gap
 
-00:00:26.758 --> 00:00:29.058
-Here are three examples from the full audit.
+00:00:29.185 --> 00:00:30.965
+between countries comes from adopting
 
-00:00:31.002 --> 00:00:35.272
-Why are average incomes higher
-in some countries than in others?
+00:00:30.965 --> 00:00:32.775
+technologies like railways later.
 
-00:00:36.022 --> 00:00:39.742
-Two economists looked at when
-countries began using technologies
+00:00:33.142 --> 00:00:34.677
+They reported at least a quarter.
 
-00:00:39.742 --> 00:00:41.682
-like railways and telephones.
+00:00:35.383 --> 00:00:38.363
+Their own spreadsheet gives 15.5%.
 
-00:00:42.442 --> 00:00:44.262
-They said later adoption explained
+00:00:40.257 --> 00:00:43.792
+Chemists reported over 10 billion possible new materials.
 
-00:00:44.262 --> 00:00:46.772
-at least a quarter of the income gap between countries.
+00:00:44.511 --> 00:00:46.551
+Their code counted the same combination
 
-00:00:47.592 --> 00:00:49.272
-Yet their own spreadsheet gives
+00:00:46.551 --> 00:00:48.531
+of four ions on different lists.
 
-00:00:49.272 --> 00:00:51.172
-15.5% of that gap.
+00:00:48.894 --> 00:00:50.709
+Counting each combination once
 
-00:00:51.932 --> 00:00:54.792
-We repeated the calculation and got the same answer.
+00:00:50.709 --> 00:00:53.839
+left 5.7 billion distinct candidates.
 
-00:00:55.492 --> 00:00:58.502
-Their model still links later adoption to lower incomes.
-
-00:00:59.262 --> 00:01:02.142
-The paper overstated how much of the gap that explains.
-
-00:01:04.033 --> 00:01:07.953
-Chemists used a computer to look
-for possible new materials.
-
-00:01:08.763 --> 00:01:11.493
-They reported that more than 10 billion combinations
-
-00:01:11.493 --> 00:01:13.703
-of four ions passed their tests.
-
-00:01:14.463 --> 00:01:16.813
-But their code could count the same four ions
-
-00:01:16.813 --> 00:01:19.793
-in the same proportions again on a different list.
-
-00:01:20.503 --> 00:01:23.283
-We kept their tests and counted each combination once.
-
-00:01:23.833 --> 00:01:26.893
-That left 5.7 billion distinct candidates.
-
-00:01:29.222 --> 00:01:30.982
+00:00:55.720 --> 00:00:57.460
 Could a distant planet have a moon?
 
-00:01:31.612 --> 00:01:33.962
-Astronomers measured dips in starlight
+00:00:57.841 --> 00:00:59.821
+In one test, astronomers reported
 
-00:01:33.962 --> 00:01:35.992
-as the planet passed in front of its star.
+00:00:59.821 --> 00:01:01.341
+that the starlight data favoured
 
-00:01:36.632 --> 00:01:39.332
-In one test, they compared a planet with a moon
+00:01:01.341 --> 00:01:03.696
+the moon model by over 7,000 to 1.
 
-00:01:39.622 --> 00:01:41.102
-to a planet crossing alone,
+00:01:04.054 --> 00:01:05.454
+That was an earlier result.
 
-00:01:41.422 --> 00:01:43.202
-earlier or later than expected.
+00:01:06.211 --> 00:01:08.631
+In the final calculation, the planet alone
 
-00:01:43.722 --> 00:01:46.282
-The paper said the measurements
-favoured the moon model
+00:01:08.631 --> 00:01:10.421
+fitted the data better than before.
 
-00:01:46.502 --> 00:01:48.362
-by over 7,000 to 1.
+00:01:11.158 --> 00:01:13.843
+The moon model still led, by 27 to 1.
 
-00:01:48.952 --> 00:01:51.302
-That number matches an earlier calculation.
-
-00:01:51.942 --> 00:01:53.312
-In the final calculation,
-
-00:01:53.612 --> 00:01:55.812
-the planet without a moon got more support.
-
-00:01:56.342 --> 00:01:57.812
-The moon model still led,
-
-00:01:58.132 --> 00:01:59.702
-but by 27 to 1.
-
-00:02:00.392 --> 00:02:02.862
-The paper overstated the strength of the evidence.
-
-00:02:04.772 --> 00:02:08.502
-You can explore the papers and check our calculations
-
-00:02:08.752 --> 00:02:11.082
-in Big Paper Audit on GitHub.
+00:01:15.287 --> 00:01:18.752
+Explore all 1,000 papers in Big Paper Audit on GitHub.
 

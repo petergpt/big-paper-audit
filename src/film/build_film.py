@@ -124,12 +124,33 @@ def caption_lines(text, font):
     return first + "\n" + second
 
 
+def validate_cues(cues, label, duration):
+    if not isinstance(cues, list) or not cues:
+        raise ValueError(f"Missing {label}")
+    previous_end = 0
+    for cue in cues:
+        if not isinstance(cue, dict) or not isinstance(cue.get("text"), str) or not cue["text"].strip():
+            raise ValueError(f"Missing text in {label}")
+        start, end = cue.get("start"), cue.get("end")
+        if (type(start) not in (float, int) or type(end) not in (float, int)
+                or not previous_end <= start < end <= duration + 0.001):
+            raise ValueError(f"Invalid interval {start}..{end} in {label}")
+        previous_end = end
+
+
 def narration(directory, audio):
     timing = json.loads((directory / "timings.json").read_bytes())
     script = (directory / "script.json").read_bytes()
     rows = timing["scenes"]
     rate = timing["sample_rate_hz"]
     captions = json.loads((directory / "caption-cues.json").read_bytes())["scenes"]
+    chart_cues = None
+    chart_path = directory / "chart-cues.json"
+    if chart_path.exists():
+        package = json.loads(chart_path.read_bytes())
+        chart_cues = package.get("scenes") if isinstance(package, dict) else None
+        if not isinstance(chart_cues, list) or len(chart_cues) != len(rows):
+            raise ValueError("Chart cues must describe every narration scene")
     voice = timing["voice_id"]
     if not isinstance(voice, str) or not voice.strip():
         raise ValueError("Missing narration voice_id")
@@ -171,14 +192,9 @@ def narration(directory, audio):
             tail = 2.6 if i == len(rows) - 1 else 1.05
             frames = math.ceil((lead + duration + tail) * FPS)
             scene_captions = []
-            previous_end = 0
-            if not cues:
-                raise ValueError(f"Missing captions in {name}")
+            validate_cues(cues, f"captions in {name}", duration)
             for cue in cues:
                 start, end = cue["start"], cue["end"]
-                if not previous_end <= start < end <= duration + 0.001:
-                    raise ValueError(f"Invalid caption interval {start}..{end} in {name}")
-                previous_end = end
                 text = caption_lines(cue["text"], font)
                 scene_captions.append({"start": start, "end": end, "text": text})
                 offset = clock / FPS + lead
@@ -186,6 +202,9 @@ def narration(directory, audio):
             transcript.extend([f"**{stamp(clock / FPS)[:8]} · {name}**", row["text"], ""])
             scenes.append(dict(name=name, frames=frames, startFrame=clock, lead=lead,
                                duration=duration, captions=scene_captions))
+            if chart_cues is not None:
+                validate_cues(chart_cues[i], f"chart cues in {name}", duration)
+                scenes[-1]["chartCues"] = chart_cues[i]
             if is_case:
                 scenes[-1]["findingId"] = CASE_IDS[case_index]
             clock += frames

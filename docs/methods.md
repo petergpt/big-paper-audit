@@ -23,6 +23,8 @@ The paper counts below are nested. Each row selects a subset of the papers in th
 | At least one such material or critical finding weakened or overturned a main claim | 97 |
 | At least one such material or critical finding overturned a main claim | 46 |
 
+Of the 1,000 audited papers, 180 had at least 10,000 citations in the November 2026 OpenAlex snapshot. Of those 180 papers, 78 had at least one material or critical error in the publication itself. Those 78 are included in the 446 above. [Reproduce the citation count](paper-counts.sql)
+
 Including findings on a release or downstream use gives 3,764 findings across 882 papers. Another 611 cases remain ungraded holds. Prior disclosure is recorded separately.
 
 ## How we counted discrepancies

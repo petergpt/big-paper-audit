@@ -6,7 +6,7 @@
 
 The index embeds all four collections and works as a single file. External publications and data archives need an internet connection.
 
-Open the [interactive field guide](../guide/index.html) to watch the film in six chapters. It follows three checks. How much of the income gap between countries did delays in adopting technology explain? How many distinct combinations of four ions passed a materials search? How strongly did telescope measurements favour a moon orbiting a distant planet? The guide also includes two additional case records and interactive charts. For deeper reading, the [print paper](../paper/big-paper-audit.pdf) illustrates all five examples. The [illustrated paper](../paper/index.html) is also available in HTML. The media folder contains the film, standalone player, case figures, captions and transcript.
+Open the [interactive field guide](../guide/index.html) to watch the film in six chapters. The opening chapters count errors across the full roster and then among its 180 papers with at least 10,000 citations. Three illustrated checks follow. How much of the income gap between countries did delays in adopting technology explain? How many distinct combinations of four ions passed a materials search? How strongly did telescope measurements favour a moon orbiting a distant planet? The guide also includes two additional case records and interactive charts. For deeper reading, the [print paper](../paper/big-paper-audit.pdf) illustrates all five examples. The [illustrated paper](../paper/index.html) is also available in HTML. The media folder contains the film, standalone player, case figures, captions and transcript.
 
 Open [the illustrated README](../readme/index.html) in a browser after extraction. The file includes the complete film, English captions, transcript, typeface and charts. The film plays when you press **Play**.
 
@@ -39,6 +39,10 @@ The published query joins each finding to its claims and counts each paper once 
 Run the second query in the [counting SQL file](paper-counts.sql) against the exported SQLite database. Each row in `claims` represents one claim on one paper. The query counts both rows and distinct paper IDs.
 
 The result is 14,408 checked claims across 1,000 papers, with 1,531 discrepancy outcomes across 681 of those papers. [Register fields](data-dictionary.md) · [Methods and scope](methods.md) · [Edition and digests](../data/edition.json)
+
+## Count highly cited papers
+
+Run the third query in the [counting SQL file](paper-counts.sql) against the same database. The citation threshold selects 180 papers from the November 2026 OpenAlex snapshot. Of those, 78 had at least one material or critical publication error. A paper with several qualifying findings counts once.
 
 ## Rebuild the README charts
 

@@ -27,3 +27,14 @@ SELECT
     COUNT(DISTINCT paperId) FILTER (WHERE outcome = 'discrepancy') AS papers_with_discrepancies
 FROM claims
 WHERE coverage IN ('direct', 'partial');
+
+-- Among papers with at least 10,000 citations in the register's snapshot,
+-- count those with a material or critical error in the publication itself.
+SELECT
+    COUNT(*) AS papers_with_at_least_10000_citations,
+    COUNT(*) FILTER (WHERE EXISTS (
+        SELECT 1 FROM findings AS f
+        WHERE f.paperId = p.id AND f.scopeType = 'publication' AND f.grade >= 5
+    )) AS papers_with_material_or_critical_publication_error
+FROM papers AS p
+WHERE p.citations >= 10000;

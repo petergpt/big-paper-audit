@@ -1,0 +1,1052 @@
+{
+  "timebase": "Seconds from the start of each scene WAV",
+  "method": "PocketSphinx 5.1.1 English forced alignment in 10 ms frames within recorded sentence bounds",
+  "scenes": [
+    {
+      "file": "01.wav",
+      "sha256": "9b69e64d2a854690aa02502200e3a7a0d960c6fc9dc6d63d3934e157cc7f9139",
+      "words": [
+        {
+          "word": "we",
+          "start": 0.065,
+          "end": 0.19
+        },
+        {
+          "word": "audited",
+          "start": 0.19,
+          "end": 0.73
+        },
+        {
+          "word": "a",
+          "start": 0.73,
+          "end": 0.79
+        },
+        {
+          "word": "thousand",
+          "start": 0.79,
+          "end": 1.28
+        },
+        {
+          "word": "papers",
+          "start": 1.28,
+          "end": 1.79
+        },
+        {
+          "word": "with",
+          "start": 1.79,
+          "end": 1.96
+        },
+        {
+          "word": "gee",
+          "start": 1.96,
+          "end": 2.17
+        },
+        {
+          "word": "pee",
+          "start": 2.17,
+          "end": 2.41
+        },
+        {
+          "word": "tee",
+          "start": 2.41,
+          "end": 2.7
+        },
+        {
+          "word": "six",
+          "start": 2.7,
+          "end": 3.02
+        },
+        {
+          "word": "point",
+          "start": 3.02,
+          "end": 3.33
+        },
+        {
+          "word": "two",
+          "start": 3.33,
+          "end": 3.57
+        },
+        {
+          "word": "astra",
+          "start": 3.57,
+          "end": 4.02
+        },
+        {
+          "word": "and",
+          "start": 4.02,
+          "end": 4.18
+        },
+        {
+          "word": "sol",
+          "start": 4.18,
+          "end": 4.59
+        },
+        {
+          "word": "eight",
+          "start": 4.967208,
+          "end": 5.192208
+        },
+        {
+          "word": "hundred",
+          "start": 5.192208,
+          "end": 5.562208
+        },
+        {
+          "word": "and",
+          "start": 5.562208,
+          "end": 5.672208
+        },
+        {
+          "word": "fifty",
+          "start": 5.672208,
+          "end": 5.972208
+        },
+        {
+          "word": "five",
+          "start": 5.972208,
+          "end": 6.342208
+        },
+        {
+          "word": "had",
+          "start": 6.342208,
+          "end": 6.522208
+        },
+        {
+          "word": "at",
+          "start": 6.522208,
+          "end": 6.622208
+        },
+        {
+          "word": "least",
+          "start": 6.622208,
+          "end": 6.942208
+        },
+        {
+          "word": "a",
+          "start": 6.942208,
+          "end": 6.992208
+        },
+        {
+          "word": "minor",
+          "start": 6.992208,
+          "end": 7.352208
+        },
+        {
+          "word": "error",
+          "start": 7.352208,
+          "end": 7.692208
+        },
+        {
+          "word": "four",
+          "start": 8.144792,
+          "end": 8.419792
+        },
+        {
+          "word": "hundred",
+          "start": 8.419792,
+          "end": 8.779792
+        },
+        {
+          "word": "and",
+          "start": 8.779792,
+          "end": 8.909792
+        },
+        {
+          "word": "forty",
+          "start": 8.909792,
+          "end": 9.229792
+        },
+        {
+          "word": "six",
+          "start": 9.229792,
+          "end": 9.549792
+        },
+        {
+          "word": "had",
+          "start": 9.549792,
+          "end": 9.679792
+        },
+        {
+          "word": "a",
+          "start": 9.679792,
+          "end": 9.719792
+        },
+        {
+          "word": "material",
+          "start": 9.719792,
+          "end": 10.439792
+        },
+        {
+          "word": "or",
+          "start": 10.439792,
+          "end": 10.469792
+        },
+        {
+          "word": "critical",
+          "start": 10.469792,
+          "end": 10.949792
+        },
+        {
+          "word": "error",
+          "start": 10.949792,
+          "end": 11.319792
+        },
+        {
+          "word": "in",
+          "start": 11.723083,
+          "end": 11.848083
+        },
+        {
+          "word": "ninety",
+          "start": 11.848083,
+          "end": 12.218083
+        },
+        {
+          "word": "seven",
+          "start": 12.218083,
+          "end": 12.718083
+        },
+        {
+          "word": "an",
+          "start": 12.718083,
+          "end": 12.928083
+        },
+        {
+          "word": "error",
+          "start": 12.928083,
+          "end": 13.218083
+        },
+        {
+          "word": "undermined",
+          "start": 13.218083,
+          "end": 13.888083
+        },
+        {
+          "word": "a",
+          "start": 13.888083,
+          "end": 13.918083
+        },
+        {
+          "word": "main",
+          "start": 13.918083,
+          "end": 14.178083
+        },
+        {
+          "word": "conclusion",
+          "start": 14.178083,
+          "end": 14.888083
+        }
+      ]
+    },
+    {
+      "file": "02.wav",
+      "sha256": "f5dc4cde61447865be10f2cce3499ecb2f19983e8655efe09c4d67ec344ec495",
+      "words": [
+        {
+          "word": "of",
+          "start": 0.065,
+          "end": 0.22
+        },
+        {
+          "word": "those",
+          "start": 0.22,
+          "end": 0.52
+        },
+        {
+          "word": "thousand",
+          "start": 0.52,
+          "end": 0.9
+        },
+        {
+          "word": "papers",
+          "start": 0.9,
+          "end": 1.59
+        },
+        {
+          "word": "a",
+          "start": 1.59,
+          "end": 1.64
+        },
+        {
+          "word": "hundred",
+          "start": 1.64,
+          "end": 2.03
+        },
+        {
+          "word": "and",
+          "start": 2.03,
+          "end": 2.17
+        },
+        {
+          "word": "eighty",
+          "start": 2.17,
+          "end": 2.54
+        },
+        {
+          "word": "had",
+          "start": 2.54,
+          "end": 2.73
+        },
+        {
+          "word": "at",
+          "start": 2.73,
+          "end": 2.83
+        },
+        {
+          "word": "least",
+          "start": 2.83,
+          "end": 3.09
+        },
+        {
+          "word": "ten",
+          "start": 3.09,
+          "end": 3.33
+        },
+        {
+          "word": "thousand",
+          "start": 3.33,
+          "end": 3.7
+        },
+        {
+          "word": "citations",
+          "start": 3.7,
+          "end": 4.33
+        },
+        {
+          "word": "each",
+          "start": 4.33,
+          "end": 4.79
+        },
+        {
+          "word": "seventy",
+          "start": 5.152042,
+          "end": 5.657042
+        },
+        {
+          "word": "eight",
+          "start": 5.657042,
+          "end": 5.917042
+        },
+        {
+          "word": "of",
+          "start": 5.917042,
+          "end": 6.037042
+        },
+        {
+          "word": "those",
+          "start": 6.037042,
+          "end": 6.377042
+        },
+        {
+          "word": "had",
+          "start": 6.377042,
+          "end": 6.527042
+        },
+        {
+          "word": "a",
+          "start": 6.527042,
+          "end": 6.557042
+        },
+        {
+          "word": "material",
+          "start": 6.557042,
+          "end": 7.347042
+        },
+        {
+          "word": "or",
+          "start": 7.347042,
+          "end": 7.407042
+        },
+        {
+          "word": "critical",
+          "start": 7.407042,
+          "end": 7.877042
+        },
+        {
+          "word": "error",
+          "start": 7.877042,
+          "end": 8.267042
+        }
+      ]
+    },
+    {
+      "file": "03.wav",
+      "sha256": "4346268b1a6a2f6a7c0e16b2f3a4312118bdb9faa02e2e1fa693ca63224c58cc",
+      "words": [
+        {
+          "word": "two",
+          "start": 0.065,
+          "end": 0.27
+        },
+        {
+          "word": "economists",
+          "start": 0.27,
+          "end": 0.89
+        },
+        {
+          "word": "asked",
+          "start": 0.89,
+          "end": 1.35
+        },
+        {
+          "word": "how",
+          "start": 1.35,
+          "end": 1.5
+        },
+        {
+          "word": "much",
+          "start": 1.5,
+          "end": 1.83
+        },
+        {
+          "word": "of",
+          "start": 1.83,
+          "end": 1.93
+        },
+        {
+          "word": "the",
+          "start": 1.93,
+          "end": 2.03
+        },
+        {
+          "word": "income",
+          "start": 2.03,
+          "end": 2.42
+        },
+        {
+          "word": "gap",
+          "start": 2.42,
+          "end": 2.66
+        },
+        {
+          "word": "between",
+          "start": 2.66,
+          "end": 3.0
+        },
+        {
+          "word": "countries",
+          "start": 3.0,
+          "end": 3.56
+        },
+        {
+          "word": "comes",
+          "start": 3.56,
+          "end": 3.86
+        },
+        {
+          "word": "from",
+          "start": 3.86,
+          "end": 3.99
+        },
+        {
+          "word": "adopting",
+          "start": 3.99,
+          "end": 4.44
+        },
+        {
+          "word": "technologies",
+          "start": 4.44,
+          "end": 5.14
+        },
+        {
+          "word": "like",
+          "start": 5.14,
+          "end": 5.32
+        },
+        {
+          "word": "railways",
+          "start": 5.32,
+          "end": 5.82
+        },
+        {
+          "word": "later",
+          "start": 5.82,
+          "end": 6.25
+        },
+        {
+          "word": "they",
+          "start": 6.617292,
+          "end": 6.742292
+        },
+        {
+          "word": "reported",
+          "start": 6.742292,
+          "end": 7.232292
+        },
+        {
+          "word": "at",
+          "start": 7.232292,
+          "end": 7.332292
+        },
+        {
+          "word": "least",
+          "start": 7.332292,
+          "end": 7.602292
+        },
+        {
+          "word": "a",
+          "start": 7.602292,
+          "end": 7.642292
+        },
+        {
+          "word": "quarter",
+          "start": 7.642292,
+          "end": 8.152292
+        },
+        {
+          "word": "their",
+          "start": 8.858042,
+          "end": 9.048042
+        },
+        {
+          "word": "own",
+          "start": 9.048042,
+          "end": 9.308042
+        },
+        {
+          "word": "spreadsheet",
+          "start": 9.308042,
+          "end": 9.938042
+        },
+        {
+          "word": "gives",
+          "start": 9.938042,
+          "end": 10.228042
+        },
+        {
+          "word": "fifteen",
+          "start": 10.228042,
+          "end": 10.788042
+        },
+        {
+          "word": "and",
+          "start": 10.788042,
+          "end": 10.938042
+        },
+        {
+          "word": "a",
+          "start": 10.938042,
+          "end": 10.968042
+        },
+        {
+          "word": "half",
+          "start": 10.968042,
+          "end": 11.258042
+        },
+        {
+          "word": "per",
+          "start": 11.258042,
+          "end": 11.378042
+        },
+        {
+          "word": "cent",
+          "start": 11.378042,
+          "end": 11.838042
+        }
+      ]
+    },
+    {
+      "file": "04.wav",
+      "sha256": "79d2fe4e1b22865fd177031594a5b9947f45c72a481d7d686a445bfbc91e9f91",
+      "words": [
+        {
+          "word": "chemists",
+          "start": 0.065,
+          "end": 0.47
+        },
+        {
+          "word": "reported",
+          "start": 0.47,
+          "end": 0.99
+        },
+        {
+          "word": "over",
+          "start": 0.99,
+          "end": 1.22
+        },
+        {
+          "word": "ten",
+          "start": 1.22,
+          "end": 1.65
+        },
+        {
+          "word": "billion",
+          "start": 1.65,
+          "end": 2.07
+        },
+        {
+          "word": "possible",
+          "start": 2.07,
+          "end": 2.52
+        },
+        {
+          "word": "new",
+          "start": 2.52,
+          "end": 2.78
+        },
+        {
+          "word": "materials",
+          "start": 2.78,
+          "end": 3.6
+        },
+        {
+          "word": "their",
+          "start": 4.319667,
+          "end": 4.479667
+        },
+        {
+          "word": "code",
+          "start": 4.479667,
+          "end": 4.799667
+        },
+        {
+          "word": "counted",
+          "start": 4.799667,
+          "end": 5.259667
+        },
+        {
+          "word": "the",
+          "start": 5.259667,
+          "end": 5.339667
+        },
+        {
+          "word": "same",
+          "start": 5.339667,
+          "end": 5.699667
+        },
+        {
+          "word": "combination",
+          "start": 5.699667,
+          "end": 6.359667
+        },
+        {
+          "word": "of",
+          "start": 6.359667,
+          "end": 6.439667
+        },
+        {
+          "word": "four",
+          "start": 6.439667,
+          "end": 6.759667
+        },
+        {
+          "word": "ions",
+          "start": 6.759667,
+          "end": 7.289667
+        },
+        {
+          "word": "on",
+          "start": 7.289667,
+          "end": 7.409667
+        },
+        {
+          "word": "different",
+          "start": 7.409667,
+          "end": 7.769667
+        },
+        {
+          "word": "lists",
+          "start": 7.769667,
+          "end": 8.339667
+        },
+        {
+          "word": "counting",
+          "start": 8.702375,
+          "end": 9.137375
+        },
+        {
+          "word": "each",
+          "start": 9.137375,
+          "end": 9.417375
+        },
+        {
+          "word": "combination",
+          "start": 9.417375,
+          "end": 10.197375
+        },
+        {
+          "word": "once",
+          "start": 10.197375,
+          "end": 10.517375
+        },
+        {
+          "word": "left",
+          "start": 10.517375,
+          "end": 10.887375
+        },
+        {
+          "word": "five",
+          "start": 10.887375,
+          "end": 11.217375
+        },
+        {
+          "word": "point",
+          "start": 11.217375,
+          "end": 11.587375
+        },
+        {
+          "word": "seven",
+          "start": 11.587375,
+          "end": 12.037375
+        },
+        {
+          "word": "billion",
+          "start": 12.037375,
+          "end": 12.457375
+        },
+        {
+          "word": "distinct",
+          "start": 12.457375,
+          "end": 12.897375
+        },
+        {
+          "word": "candidates",
+          "start": 12.897375,
+          "end": 13.647375
+        }
+      ]
+    },
+    {
+      "file": "05.wav",
+      "sha256": "53d355ea82fea5614522529666066e98e4f07ca5f339370d7d14e922a08f9b58",
+      "words": [
+        {
+          "word": "could",
+          "start": 0.07,
+          "end": 0.21
+        },
+        {
+          "word": "a",
+          "start": 0.21,
+          "end": 0.28
+        },
+        {
+          "word": "distant",
+          "start": 0.28,
+          "end": 0.7
+        },
+        {
+          "word": "planet",
+          "start": 0.7,
+          "end": 1.08
+        },
+        {
+          "word": "have",
+          "start": 1.08,
+          "end": 1.27
+        },
+        {
+          "word": "a",
+          "start": 1.27,
+          "end": 1.32
+        },
+        {
+          "word": "moon",
+          "start": 1.32,
+          "end": 1.81
+        },
+        {
+          "word": "in",
+          "start": 2.191083,
+          "end": 2.321083
+        },
+        {
+          "word": "one",
+          "start": 2.321083,
+          "end": 2.561083
+        },
+        {
+          "word": "test",
+          "start": 2.561083,
+          "end": 3.041083
+        },
+        {
+          "word": "astronomers",
+          "start": 3.041083,
+          "end": 3.591083
+        },
+        {
+          "word": "reported",
+          "start": 3.591083,
+          "end": 4.171083
+        },
+        {
+          "word": "that",
+          "start": 4.171083,
+          "end": 4.361083
+        },
+        {
+          "word": "the",
+          "start": 4.361083,
+          "end": 4.431083
+        },
+        {
+          "word": "starlight",
+          "start": 4.431083,
+          "end": 4.941083
+        },
+        {
+          "word": "data",
+          "start": 4.941083,
+          "end": 5.261083
+        },
+        {
+          "word": "favoured",
+          "start": 5.261083,
+          "end": 5.691083
+        },
+        {
+          "word": "the",
+          "start": 5.691083,
+          "end": 5.771083
+        },
+        {
+          "word": "moon",
+          "start": 5.771083,
+          "end": 6.001083
+        },
+        {
+          "word": "model",
+          "start": 6.001083,
+          "end": 6.361083
+        },
+        {
+          "word": "by",
+          "start": 6.361083,
+          "end": 6.591083
+        },
+        {
+          "word": "over",
+          "start": 6.591083,
+          "end": 6.761083
+        },
+        {
+          "word": "seven",
+          "start": 6.761083,
+          "end": 7.141083
+        },
+        {
+          "word": "thousand",
+          "start": 7.141083,
+          "end": 7.571083
+        },
+        {
+          "word": "to",
+          "start": 7.571083,
+          "end": 7.681083
+        },
+        {
+          "word": "one",
+          "start": 7.681083,
+          "end": 8.046083
+        },
+        {
+          "word": "that",
+          "start": 8.404333,
+          "end": 8.574333
+        },
+        {
+          "word": "was",
+          "start": 8.574333,
+          "end": 8.854333
+        },
+        {
+          "word": "an",
+          "start": 8.854333,
+          "end": 9.094333
+        },
+        {
+          "word": "earlier",
+          "start": 9.094333,
+          "end": 9.254333
+        },
+        {
+          "word": "result",
+          "start": 9.254333,
+          "end": 9.804333
+        },
+        {
+          "word": "in",
+          "start": 10.560708,
+          "end": 10.680708
+        },
+        {
+          "word": "the",
+          "start": 10.680708,
+          "end": 10.750708
+        },
+        {
+          "word": "final",
+          "start": 10.750708,
+          "end": 11.120708
+        },
+        {
+          "word": "calculation",
+          "start": 11.120708,
+          "end": 12.030708
+        },
+        {
+          "word": "the",
+          "start": 12.030708,
+          "end": 12.100708
+        },
+        {
+          "word": "planet",
+          "start": 12.100708,
+          "end": 12.520708
+        },
+        {
+          "word": "alone",
+          "start": 12.520708,
+          "end": 12.980708
+        },
+        {
+          "word": "fitted",
+          "start": 12.980708,
+          "end": 13.360708
+        },
+        {
+          "word": "the",
+          "start": 13.360708,
+          "end": 13.450708
+        },
+        {
+          "word": "data",
+          "start": 13.450708,
+          "end": 13.820708
+        },
+        {
+          "word": "better",
+          "start": 13.820708,
+          "end": 14.140708
+        },
+        {
+          "word": "than",
+          "start": 14.140708,
+          "end": 14.300708
+        },
+        {
+          "word": "before",
+          "start": 14.300708,
+          "end": 14.770708
+        },
+        {
+          "word": "the",
+          "start": 15.507917,
+          "end": 15.597917
+        },
+        {
+          "word": "moon",
+          "start": 15.597917,
+          "end": 15.847917
+        },
+        {
+          "word": "model",
+          "start": 15.847917,
+          "end": 16.197917
+        },
+        {
+          "word": "still",
+          "start": 16.197917,
+          "end": 16.487917
+        },
+        {
+          "word": "led",
+          "start": 16.487917,
+          "end": 16.847917
+        },
+        {
+          "word": "by",
+          "start": 16.847917,
+          "end": 17.027917
+        },
+        {
+          "word": "twenty",
+          "start": 17.027917,
+          "end": 17.347917
+        },
+        {
+          "word": "seven",
+          "start": 17.347917,
+          "end": 17.707917
+        },
+        {
+          "word": "to",
+          "start": 17.707917,
+          "end": 17.807917
+        },
+        {
+          "word": "one",
+          "start": 17.807917,
+          "end": 18.192917
+        }
+      ]
+    },
+    {
+      "file": "06.wav",
+      "sha256": "492eb2dd4397099efa7cceb8274f426ae3f247d838bcc72827e7fb7fe4db2b29",
+      "words": [
+        {
+          "word": "explore",
+          "start": 0.065,
+          "end": 0.48
+        },
+        {
+          "word": "all",
+          "start": 0.48,
+          "end": 0.81
+        },
+        {
+          "word": "one",
+          "start": 0.81,
+          "end": 1.05
+        },
+        {
+          "word": "thousand",
+          "start": 1.05,
+          "end": 1.43
+        },
+        {
+          "word": "papers",
+          "start": 1.43,
+          "end": 1.87
+        },
+        {
+          "word": "in",
+          "start": 1.87,
+          "end": 1.98
+        },
+        {
+          "word": "big",
+          "start": 1.98,
+          "end": 2.17
+        },
+        {
+          "word": "paper",
+          "start": 2.17,
+          "end": 2.46
+        },
+        {
+          "word": "audit",
+          "start": 2.46,
+          "end": 2.91
+        },
+        {
+          "word": "on",
+          "start": 2.91,
+          "end": 3.07
+        },
+        {
+          "word": "git",
+          "start": 3.07,
+          "end": 3.23
+        },
+        {
+          "word": "hub",
+          "start": 3.23,
+          "end": 3.53
+        }
+      ]
+    }
+  ]
+}

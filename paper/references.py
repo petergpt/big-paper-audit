@@ -44,6 +44,8 @@ DOCUMENTS = {
     "NOTICES.md": ("credits", "Rights and credits"),
     "src/film/narration/CREDIT.md": ("narration-credit", "Narration attribution"),
     "src/film/narration/caption-cues.json": ("film-cues", "Caption cues"),
+    "src/film/narration/chart-cues.json": ("film-chart-cues", "Timing for chart changes"),
+    "src/film/narration/word-cues.json": ("film-word-cues", "Word timing"),
     "src/film/narration/script.json": ("film-script", "Narration script"),
     "src/film/narration/timings.json": ("film-timing", "Narration timing"),
     "src/film/film-assets/Geist-OFL.txt": ("geist-license", "Geist license"),
@@ -292,8 +294,8 @@ def render_references(register, mark, prior_html, selected_ids=()):
                for path, (anchor, label) in DOCUMENTS.items()
                if path != "NOTICES.md"}
     credits = source_document("NOTICES.md", "credits")
-    for key in ("narration-credit", "film-cues", "film-script", "film-timing", "geist-license",
-                "newsreader-license", "sourcesans-license", "mit-license"):
+    for key in ("narration-credit", "film-script", "film-cues", "film-chart-cues", "film-word-cues",
+                "film-timing", "geist-license", "newsreader-license", "sourcesans-license", "mit-license"):
         credits += sources.pop(key)
     sources["credits"] = fold("credits", "Rights and credits", credits)
     archive += sources.pop("methods-reference") + sources.pop("audit-guide")

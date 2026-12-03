@@ -1,0 +1,176 @@
+{
+  "scenes": [
+    [
+      {
+        "start": 0.065,
+        "end": 1.79,
+        "text": "We audited 1,000 papers"
+      },
+      {
+        "start": 1.79,
+        "end": 4.59,
+        "text": "with GPT-6.2 Astra and Sol."
+      },
+      {
+        "start": 4.967208,
+        "end": 7.692208,
+        "text": "855 had at least a minor error."
+      },
+      {
+        "start": 8.144792,
+        "end": 11.319792,
+        "text": "446 had a material or critical error."
+      },
+      {
+        "start": 11.723083,
+        "end": 14.888083,
+        "text": "In 97, an error undermined a main conclusion."
+      }
+    ],
+    [
+      {
+        "start": 0.065,
+        "end": 1.59,
+        "text": "Of those 1,000 papers,"
+      },
+      {
+        "start": 1.59,
+        "end": 4.79,
+        "text": "180 had at least 10,000 citations each."
+      },
+      {
+        "start": 5.152042,
+        "end": 8.267042,
+        "text": "78 of those had a material or critical error."
+      }
+    ],
+    [
+      {
+        "start": 0.065,
+        "end": 2.66,
+        "text": "Two economists asked how much of the income gap"
+      },
+      {
+        "start": 2.66,
+        "end": 4.44,
+        "text": "between countries comes from adopting"
+      },
+      {
+        "start": 4.44,
+        "end": 6.25,
+        "text": "technologies like railways later."
+      },
+      {
+        "start": 6.617292,
+        "end": 7.232292,
+        "text": "They reported"
+      },
+      {
+        "start": 7.232292,
+        "end": 8.152292,
+        "text": "at least a quarter."
+      },
+      {
+        "start": 8.858042,
+        "end": 10.228042,
+        "text": "Their own spreadsheet gives"
+      },
+      {
+        "start": 10.228042,
+        "end": 11.838042,
+        "text": "15.5%."
+      }
+    ],
+    [
+      {
+        "start": 0.065,
+        "end": 0.99,
+        "text": "Chemists reported"
+      },
+      {
+        "start": 0.99,
+        "end": 3.6,
+        "text": "over 10 billion possible new materials."
+      },
+      {
+        "start": 4.319667,
+        "end": 6.359667,
+        "text": "Their code counted the same combination"
+      },
+      {
+        "start": 6.359667,
+        "end": 8.339667,
+        "text": "of four ions on different lists."
+      },
+      {
+        "start": 8.702375,
+        "end": 10.887375,
+        "text": "Counting each combination once left"
+      },
+      {
+        "start": 10.887375,
+        "end": 13.647375,
+        "text": "5.7 billion distinct candidates."
+      }
+    ],
+    [
+      {
+        "start": 0.07,
+        "end": 1.81,
+        "text": "Could a distant planet have a moon?"
+      },
+      {
+        "start": 2.191083,
+        "end": 4.171083,
+        "text": "In one test, astronomers reported"
+      },
+      {
+        "start": 4.171083,
+        "end": 6.361083,
+        "text": "that the starlight data favoured the moon model"
+      },
+      {
+        "start": 6.361083,
+        "end": 8.046083,
+        "text": "by over 7,000 to 1."
+      },
+      {
+        "start": 8.404333,
+        "end": 9.804333,
+        "text": "That was an earlier result."
+      },
+      {
+        "start": 10.560708,
+        "end": 12.980708,
+        "text": "In the final calculation, the planet alone"
+      },
+      {
+        "start": 12.980708,
+        "end": 14.770708,
+        "text": "fitted the data better than before."
+      },
+      {
+        "start": 15.507917,
+        "end": 16.847917,
+        "text": "The moon model still led,"
+      },
+      {
+        "start": 16.847917,
+        "end": 18.192917,
+        "text": "by 27 to 1."
+      }
+    ],
+    [
+      {
+        "start": 0.065,
+        "end": 1.87,
+        "text": "Explore all 1,000 papers"
+      },
+      {
+        "start": 1.87,
+        "end": 3.53,
+        "text": "in Big Paper Audit on GitHub."
+      }
+    ]
+  ]
+}
