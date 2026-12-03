@@ -67,7 +67,7 @@ function makeSequence(data) {
     ctx.fillRect(0, 0, 1280, 720);
     if (i === 0) opening(ctx, t);
     else if (i === 1) drawDots(ctx, t, scene);
-    else if (i === 2 || i === 3) drawPaper(ctx, i, t, scene);
+    else if (i >= 2 && i < 2 + caseTitles.length) drawPaper(ctx, i, t, scene);
     else M.text(ctx, "github.com/petergpt/big-paper-audit", 640, 318, 57,
       {align: "center", weight: 670});
 

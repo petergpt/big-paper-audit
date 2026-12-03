@@ -1,10 +1,11 @@
-"""Export the README overview charts and the two case figures from the published film."""
+"""Export the README overview charts and settled case figures from the film."""
 
 import argparse
 from html import escape
 import json
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 
 from build_film import CASE_IDS, paper_data
 
@@ -75,32 +76,39 @@ def mobile_overview(papers):
     return '\n'.join(parts) + '\n'
 
 
-def export(ffmpeg):
+def export(ffmpeg, finding=None):
     media = ROOT / "media"
     figures = media / "figures"
     figures.mkdir(exist_ok=True)
-    rows = paper_data(json.loads((ROOT / "data/register.json").read_bytes()))
-    (figures / "audit-overview.svg").write_text(overview(rows), encoding="utf-8")
-    (figures / "audit-overview-mobile.svg").write_text(mobile_overview(rows), encoding="utf-8")
-
     player = (media / "launch.html").read_text(encoding="utf-8")
     marker = "const filmData = "
     timeline, _ = json.JSONDecoder().raw_decode(player, player.index(marker) + len(marker))
     case_scenes = [scene for scene in timeline["scenes"] if scene.get("findingId") is not None]
     if sorted(scene["findingId"] for scene in case_scenes) != sorted(CASE_IDS):
         raise ValueError(f"Expected one film scene for each finding in {CASE_IDS}")
+    if finding is None:
+        rows = paper_data(json.loads((ROOT / "data/register.json").read_bytes()))
+        (figures / "audit-overview.svg").write_text(overview(rows), encoding="utf-8")
+        (figures / "audit-overview-mobile.svg").write_text(mobile_overview(rows), encoding="utf-8")
+    else:
+        case_scenes = [scene for scene in case_scenes if scene["findingId"] == finding]
     for scene in case_scenes:
         fid = scene["findingId"]
         # Two frames before each cut, the chart is settled and narration has finished.
         frame = scene["startFrame"] + scene["frames"] - 2
-        subprocess.run([ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error",
-                        "-abort_on", "empty_output", "-y",
-                        "-i", str(media / "launch.mp4"), "-vf",
-                        f"select=eq(n\\,{frame}),crop=iw:590:0:0",
-                        "-frames:v", "1", str(figures / f"finding-{fid}.png")], check=True)
+        name = f"finding-{fid}.png"
+        with TemporaryDirectory(dir=figures) as staging:
+            output = Path(staging) / name
+            subprocess.run([ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error",
+                            "-abort_on", "empty_output", "-i", str(media / "launch.mp4"),
+                            "-vf", f"select=eq(n\\,{frame}),crop=iw:590:0:0",
+                            "-frames:v", "1", str(output)], check=True)
+            output.replace(figures / name)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ffmpeg", default="ffmpeg")
-    export(parser.parse_args().ffmpeg)
+    parser.add_argument("--finding", type=int, choices=CASE_IDS, help="Export only this case figure")
+    args = parser.parse_args()
+    export(args.ffmpeg, args.finding)

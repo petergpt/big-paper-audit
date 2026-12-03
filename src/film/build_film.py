@@ -30,10 +30,10 @@ from PIL import ImageFont
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "film-assets"
 CAPTION_FONT = "SourceSans3[wght].ttf"
-SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "paper-plot.js", "paper-dots.js", "sequence.js")
+SCRIPTS = ("motion.js", "case-pair.js", "case-trio.js", "case-astronomy.js", "paper-plot.js", "paper-dots.js", "sequence.js")
 FPS = 24
-SCENES = ("The audit", "The papers by citation count", "Economics", "Materials science", "Explore the audit")
-CASE_IDS = (56, 67)
+SCENES = ("The audit", "The papers by citation count", "Economics", "Materials science", "Astronomy", "Explore the audit")
+CASE_IDS = (56, 67, 154)
 REPO = "https://github.com/petergpt/big-paper-audit"
 
 
@@ -136,7 +136,7 @@ def narration(directory, audio):
     if hashlib.sha256(script).hexdigest() != timing["script_sha256"]:
         raise ValueError("Narration script digest differs from timings.json")
     if len(rows) != len(SCENES) or len(captions) != len(rows) or json.loads(script) != [r["text"] for r in rows]:
-        raise ValueError("Narration, captions and script must describe the same five scenes")
+        raise ValueError("Narration, captions and script must describe the same six scenes")
 
     credit_file = directory / "CREDIT.md"
     credit = credit_file.read_text(encoding="utf-8").strip() if credit_file.is_file() else timing.get("credit", "")
@@ -165,7 +165,9 @@ def narration(directory, audio):
                 if len(pcm) != samples * 2:
                     raise ValueError(f"Incomplete PCM: {path}")
             duration = samples / rate
-            lead = 0.65 if i in (2, 3) else 0.18
+            case_index = i - 2
+            is_case = 0 <= case_index < len(CASE_IDS)
+            lead = 0.65 if is_case else 0.18
             tail = 2.6 if i == len(rows) - 1 else 1.05
             frames = math.ceil((lead + duration + tail) * FPS)
             scene_captions = []
@@ -184,8 +186,8 @@ def narration(directory, audio):
             transcript.extend([f"**{stamp(clock / FPS)[:8]} · {name}**", row["text"], ""])
             scenes.append(dict(name=name, frames=frames, startFrame=clock, lead=lead,
                                duration=duration, captions=scene_captions))
-            if i in (2, 3):
-                scenes[-1]["findingId"] = CASE_IDS[i - 2]
+            if is_case:
+                scenes[-1]["findingId"] = CASE_IDS[case_index]
             clock += frames
             track.writeframesraw(bytes(2 * round(lead * rate)))
             track.writeframesraw(pcm)

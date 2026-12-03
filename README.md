@@ -87,12 +87,13 @@ The register contains 3,764 accepted findings across all three scopes. Reporting
 
 In the November 2026 OpenAlex snapshot, 16 papers with at least 10,000 citations accounted for 26 critical findings. Each cell counts findings. Multiple findings can belong to the same paper, and papers without a verified citation count have their own row.
 
-## Two findings from the film
+## Three findings from the film
 
 | Paper | Field | Citations | What the audit found |
 | --- | --- | ---: | --- |
 | [Comin & Hobijn](docs/cases/56.md) | Economics | 904 | The authors studied when countries adopted technologies such as railways and telephones. They attributed at least 25% of the gap in income per person to those delays. Their spreadsheet records a share of 15.5%. Repeating the calculation with their data confirms that estimate. |
 | [Davies et al.](docs/cases/67.md) | Materials science | 225 | A search for possible new materials reported over 10 billion four-ion candidates. Its code could count the same four ions in the same proportions on several lists. Applying the same tests and counting each combination once gave 5.66 billion distinct candidates. |
+| [Teachey & Kipping](docs/cases/154.md) | Astronomy | 217 | Astronomers compared a distant planet with a moon to a planet crossing its star alone, earlier or later than expected. The paper reported that the starlight measurements favoured the moon model by 7,369 to 1 in one test. That figure matches an earlier calculation. In the final calculation, the planet-alone model gained support. The moon model still led, at 27 to 1. |
 
 ## Additional case records
 
@@ -100,7 +101,6 @@ In the November 2026 OpenAlex snapshot, 16 papers with at least 10,000 citations
 | --- | --- | ---: | --- |
 | [Gelfand & Smith](docs/cases/37.md) | Statistics | 7,968 | Two statisticians compared ways to estimate probabilities. The answer in one test was 5%. The paper reported 15% for a method it judged inaccurate. Its formula gives 4.99%, and the method ranks first at equal sampling cost. |
 | [Fehr & Gächter](docs/cases/54.md) | Social science | 6,554 | In 74% of punishments, the punisher had given more to the pot than the recipient. Both could still be below average. The paper said 74% went from above the group average to below it. Only 58% did. |
-| [Teachey & Kipping](docs/cases/154.md) | Astronomy | 217 | Astronomers tested whether a distant planet had a moon. One comparison favoured a moon by 7,369 to 1. That value matches an older fit. The final fit still favours a moon, at 27 to 1. |
 
 Citation counts are from OpenAlex on 28 November 2026. For a closer look at all five examples, see the figures in the [print paper](paper/big-paper-audit.pdf).
 

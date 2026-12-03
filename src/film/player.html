@@ -37,7 +37,7 @@ button {font: inherit; color: inherit; text-decoration: underline; text-underlin
 <body>
 <main>
 <h1 class="sr-only">Big Paper Audit</h1>
-<canvas id="film" width="1280" height="720" role="img" aria-label="Big Paper Audit. Audit results for 1,000 papers, followed by examples from economics and materials science."></canvas>
+<canvas id="film" width="1280" height="720" role="img" aria-label="Big Paper Audit. Audit results for 1,000 papers, followed by examples from economics, materials science and astronomy."></canvas>
 <div class="controls">
 <nav aria-label="Film controls">
 <audio id="narration" controls preload="auto" src="__AUDIO_URL__" aria-label="Play or seek through the narrated film"></audio>
@@ -102,9 +102,9 @@ function buildChapters() {
     if (i === 1) {
       const views = document.createElement("div");
       views.className = "chart-views";
-      const stops = [["Its colour", "View by error severity"], ["Even among", "View by citation count"]];
-      for (const [phrase, label] of stops) {
-        const onset = filmCue(scene, phrase);
+      const stops = [[filmCue(scene, "Each dot"), "View by error severity"],
+                     [paperDotTimes(scene).focusAt, "View by citation count"]];
+      for (const [onset, label] of stops) {
         const view = appendText(views, "button", label);
         view.type = "button";
         const frame = scene.startFrame + Math.ceil((scene.lead + onset) * filmData.fps);
@@ -125,10 +125,18 @@ function buildChapters() {
   });
 }
 
+const filmLabel = canvas.getAttribute("aria-label");
+let labelledScene = -1;
 window.renderFrame = function(frame) {
   const index = Math.max(0, Math.min(filmData.frames - 1, Math.floor(frame)));
   const sceneIndex = filmData.scenes.findLastIndex(s => s.startFrame <= index);
   const scene = filmData.scenes[sceneIndex];
+  if (sceneIndex !== labelledScene) {
+    canvas.setAttribute("aria-label", scene.findingId === 154
+      ? "Astronomy. The published comparison favoured a planet with a moon by over 7,000 to 1. In the final calculation the moon model’s evidence barely changed, while the planet-alone model gained support. The moon model still led by about 27 to 1."
+      : filmLabel);
+    labelledScene = sceneIndex;
+  }
   const t = (index - scene.startFrame) / filmData.fps - scene.lead;
   ctx.save();
   sequence.draw(ctx, sceneIndex, t, scene);

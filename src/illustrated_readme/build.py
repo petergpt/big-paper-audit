@@ -64,8 +64,11 @@ def public_url(path):
             return f"{PUBLIC}/raw/refs/heads/main/paper/big-paper-audit.pdf"
         if "kit" in name:
             return ""  # This workspace-only download is kept beside the standalone page.
-        if "paper" in name and "readme" not in name and "guide" not in name and "browser" not in name and not re.search(r"big-paper-audit-v\d+\.html",name):
-            return f"{PUBLIC}/blob/main/paper/index.html"
+        edition = re.fullmatch(r"big-paper-audit-(guide|paper)-v\d+\.html", name)
+        if edition:
+            return f"{PUBLIC}/raw/refs/heads/main/{edition[1]}/index.html"
+        if re.fullmatch(r"big-paper-audit-v\d+\.html", name):
+            return f"{PUBLIC}/raw/refs/heads/main/media/launch.html"
         return f"{PUBLIC}/blob/main/docs/offline.md"
     if path.as_posix() == "docs/audit-rounds.md":
         return ""
@@ -153,7 +156,7 @@ def build(args):
     opening_note=html(n for n in opening if n is not first and n is not overview and n is not hero_links)
     audit_title="Run your own audit"
     chart_title="The audit in charts"
-    case_title="Two findings from the film"
+    case_title="Three findings from the film"
     evidence_title=next(t for t in sections if t.startswith("Explore the "))
     run_id=slug(audit_title)
     case_id=slug(case_title)
@@ -182,7 +185,7 @@ def build(args):
     <track label="English" kind="captions" srclang="en" src="{vtt_uri}">
     <a href="{PUBLIC}/raw/refs/heads/main/media/launch.mp4">Watch the film (MP4)</a>
     </video>'''
-    player=f'''<section id="film" class="film"><div class="film-inside"><div class="film-heading"><h2>Watch the film</h2><a href="#{case_id}">Read the two cases <span aria-hidden="true">↓</span></a></div>
+    player=f'''<section id="film" class="film"><div class="film-inside"><div class="film-heading"><h2>Watch the film</h2><a href="#{case_id}">Read the three cases <span aria-hidden="true">↓</span></a></div>
     {native}
     <div class="film-extra"><details class="transcript"><summary>Read the transcript</summary><div>{trans}</div></details><div class="media-links">{"".join(secondary)}</div></div></div></section>'''
     rest=[]

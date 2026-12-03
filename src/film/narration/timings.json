@@ -2,10 +2,10 @@
   "voice_id": "openai/gpt-4o-mini-tts/coral",
   "channels": 1,
   "sample_rate_hz": 24000,
-  "total_seconds": 89.764,
-  "script_sha256": "11fa68218f6d5522d9ede2549c3604c020b9865e9e68b3b772017635f5403e5f",
-  "brief_sha256": "6fbd62bd2fcca259bc6326b5e85a0df9e2d81c1b5071c8eb0ea09e25fe843031",
-  "disclosure": "All five scenes use AI-generated narration by OpenAI’s GPT-4o mini TTS with the Coral voice.",
+  "total_seconds": 123.407,
+  "script_sha256": "9774c9429bbd3b96109e9bb92ece59e516088f0dcdbca26da5c6a31ee193384f",
+  "brief_sha256": "16101e89a18a0d46f5a0547d8f77182539565aebcace8e79e7e76ce3eacc8cb1",
+  "disclosure": "All six scenes use AI-generated narration by OpenAI’s GPT-4o mini TTS with the Coral voice.",
   "scenes": [
     {
       "file": "01.wav",
@@ -34,40 +34,35 @@
       "end_seconds": 13.22
     },
     {
-      "file": "02.wav",
-      "text": "Each dot is one paper. Its colour shows the most serious error we found. Watch the same papers move into groups by citation count. Even among the most cited papers, we found serious errors. Here are two examples from the audit.",
-      "sha256": "346f643a2b2beeada2c3a6028e053339acee1d7c9f1eec65b3713a168df5593f",
-      "frames": 377400,
-      "duration_seconds": 15.725,
+      "text": "Each dot is one paper. Its colour shows the most serious error we found. Even among papers cited ten thousand times or more, we found material or critical errors. Here are three examples from the full audit.",
+      "sha256": "21c6ba8b208455318fc40c6498ac733761e7ece0b252593438b4209442433ff5",
+      "frames": 349632,
+      "duration_seconds": 14.568,
       "sentence_cues": [
         {
           "text": "Each dot is one paper.",
-          "start_seconds": 0.08,
-          "end_seconds": 1.71
+          "start_seconds": 0.055,
+          "end_seconds": 2.02
         },
         {
           "text": "Its colour shows the most serious error we found.",
-          "start_seconds": 2.15,
-          "end_seconds": 5.03
+          "start_seconds": 2.33,
+          "end_seconds": 5.11
         },
         {
-          "text": "Watch the same papers move into groups by citation count.",
-          "start_seconds": 5.57,
-          "end_seconds": 8.67
+          "text": "Even among papers cited ten thousand times or more, we found material or critical errors.",
+          "start_seconds": 5.75,
+          "end_seconds": 11.57
         },
         {
-          "text": "Even among the most cited papers, we found serious errors.",
-          "start_seconds": 9.34,
-          "end_seconds": 12.95
-        },
-        {
-          "text": "Here are two examples from the audit.",
-          "start_seconds": 13.52,
-          "end_seconds": 15.63
+          "text": "Here are three examples from the full audit.",
+          "start_seconds": 12.12,
+          "end_seconds": 14.42
         }
       ],
+      "file": "02.wav",
       "start_seconds": 13.22,
-      "end_seconds": 28.945
+      "end_seconds": 27.788
     },
     {
       "file": "03.wav",
@@ -112,8 +107,8 @@
           "end_seconds": 31.2
         }
       ],
-      "start_seconds": 28.945,
-      "end_seconds": 60.26
+      "start_seconds": 27.788,
+      "end_seconds": 59.103
     },
     {
       "file": "04.wav",
@@ -148,11 +143,62 @@
           "end_seconds": 22.91
         }
       ],
-      "start_seconds": 60.26,
-      "end_seconds": 83.26
+      "start_seconds": 59.103,
+      "end_seconds": 82.103
     },
     {
+      "text": "Could a distant planet have a moon? Astronomers measured dips in starlight as the planet passed in front of its star. In one test, they compared a planet with a moon to a planet crossing alone, earlier or later than expected. The paper said the measurements favoured the moon model by over seven thousand to one. That number matches an earlier calculation. In the final calculation, the planet without a moon got more support. The moon model still led, but by twenty-seven to one. The paper overstated the strength of the evidence.",
+      "sha256": "3d380f0af2f392dfb9958f4a5ee9f21244053912587e9bb1d0a7b466aa12c7a0",
+      "frames": 835200,
+      "duration_seconds": 34.8,
+      "sentence_cues": [
+        {
+          "text": "Could a distant planet have a moon?",
+          "start_seconds": 0.53,
+          "end_seconds": 2.29
+        },
+        {
+          "text": "Astronomers measured dips in starlight as the planet passed in front of its star.",
+          "start_seconds": 2.92,
+          "end_seconds": 7.3
+        },
+        {
+          "text": "In one test, they compared a planet with a moon to a planet crossing alone, earlier or later than expected.",
+          "start_seconds": 7.94,
+          "end_seconds": 14.51
+        },
+        {
+          "text": "The paper said the measurements favoured the moon model by over seven thousand to one.",
+          "start_seconds": 15.03,
+          "end_seconds": 19.67
+        },
+        {
+          "text": "That number matches an earlier calculation.",
+          "start_seconds": 20.26,
+          "end_seconds": 22.61
+        },
+        {
+          "text": "In the final calculation, the planet without a moon got more support.",
+          "start_seconds": 23.25,
+          "end_seconds": 27.12
+        },
+        {
+          "text": "The moon model still led, but by twenty-seven to one.",
+          "start_seconds": 27.65,
+          "end_seconds": 31.01
+        },
+        {
+          "text": "The paper overstated the strength of the evidence.",
+          "start_seconds": 31.7,
+          "end_seconds": 34.17
+        }
+      ],
       "file": "05.wav",
+      "start_seconds": 82.103,
+      "end_seconds": 116.903
+    },
+    {
+      "file": "06.wav",
       "text": "You can explore the papers and check our calculations in Big Paper Audit on GitHub.",
       "sha256": "78d913ab6942f257ec38e65e1153aa2f6083837fe2ad563ca27cdce410341e86",
       "frames": 156096,
@@ -164,8 +210,8 @@
           "end_seconds": 6.36
         }
       ],
-      "start_seconds": 83.26,
-      "end_seconds": 89.764
+      "start_seconds": 116.903,
+      "end_seconds": 123.407
     }
   ]
 }

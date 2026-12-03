@@ -9,6 +9,11 @@ const caseTitles = [
     id: '10.1016/j.chempr.2016.09.010',
     title: 'Computational Screening of All Stoichiometric Inorganic Materials',
     author: 'Davies et al., 2016', journal: 'Chem', draw: drawMaterials
+  },
+  {
+    id: '10.1126/sciadv.aav1784',
+    title: 'Evidence for a large exomoon orbiting Kepler-1625b',
+    author: 'Teachey & Kipping, 2018', journal: 'Science Advances', draw: drawAstronomy
   }
 ];
 

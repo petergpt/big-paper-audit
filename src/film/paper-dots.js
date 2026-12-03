@@ -33,13 +33,19 @@ function makePaperDotLayout(papers) {
   return {dots, severityCounts, citationCounts, focusCount: dots.filter(d => d.focus).length, radius: 4.1};
 }
 
+function paperDotTimes(scene) {
+  return {
+    moveAt: filmCue(scene, "Even among papers cited 10,000 times or more,"),
+    focusAt: filmCue(scene, "we found material or critical errors.")
+  };
+}
+
 function makePaperDotScene(data) {
   const layout = makePaperDotLayout(data.papers);
   const {cobalt, red, coral} = M.c;
   const inks = ["#7886b4", cobalt, coral, red];
   const scene = data.scenes[1];
-  const moveAt = filmCue(scene, "Watch the same papers", "Now the same papers");
-  const focusAt = filmCue(scene, "Even among", "Of the 180 papers");
+  const {moveAt, focusAt} = paperDotTimes(scene);
   const {top, groupHeight, rows, pitch, left} = paperDotGrid;
   const centre = i => top + i * groupHeight + (rows - 1) * pitch / 2;
   const maxSourceSpan = Math.ceil(Math.max(...layout.severityCounts) / rows) * pitch;

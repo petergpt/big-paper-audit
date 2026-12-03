@@ -6,7 +6,7 @@
 
 The index embeds all four collections and works as a single file. External publications and data archives need an internet connection.
 
-Open the [interactive field guide](../guide/index.html) to watch the film in five chapters. The film follows two checks, on technology adoption and on the count of possible four-ion materials. The guide also includes three additional case records and the interactive charts. For deeper reading, the [print paper](../paper/big-paper-audit.pdf) illustrates all five examples. The [illustrated paper](../paper/index.html) is also available in HTML. The media folder contains the film, standalone player, case figures, captions and transcript.
+Open the [interactive field guide](../guide/index.html) to watch the film in six chapters. It follows three checks. How much of the income gap between countries did delays in adopting technology explain? How many distinct combinations of four ions passed a materials search? How strongly did telescope measurements favour a moon orbiting a distant planet? The guide also includes two additional case records and interactive charts. For deeper reading, the [print paper](../paper/big-paper-audit.pdf) illustrates all five examples. The [illustrated paper](../paper/index.html) is also available in HTML. The media folder contains the film, standalone player, case figures, captions and transcript.
 
 Open [the illustrated README](../readme/index.html) in a browser after extraction. The file includes the complete film, English captions, transcript, typeface and charts. The film plays when you press **Play**.
 
